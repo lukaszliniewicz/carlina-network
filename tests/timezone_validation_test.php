@@ -71,7 +71,8 @@ require_once $plugin_root . '/inc/services/class-meetings-service.php';
 
 assert_timezone_validation( iarf_is_valid_iana_timezone( 'UTC' ), 'UTC should be valid' );
 assert_timezone_validation( iarf_is_valid_iana_timezone( 'Europe/Warsaw' ), 'canonical IANA identifiers should be valid' );
-assert_timezone_validation( iarf_is_valid_iana_timezone( 'US/Eastern' ), 'persisted backwards-compatible aliases should remain valid' );
+// Some systems keep the older names in a package of their own, and PHP does not know them without it.
+assert_timezone_validation( iarf_is_valid_iana_timezone( 'US/Eastern' ) === ( false !== @timezone_open( 'US/Eastern' ) ), 'a stored older name should remain valid wherever PHP knows it' );
 assert_timezone_validation( iarf_is_valid_iana_timezone( 'Etc/GMT+5' ), 'IANA Etc zones should remain valid' );
 assert_timezone_validation( ! iarf_is_valid_iana_timezone( '+02:00' ), 'fixed offsets must not satisfy the IANA contract' );
 assert_timezone_validation( ! iarf_is_valid_iana_timezone( 'Made/Up' ), 'arbitrary timezone text must be rejected' );

@@ -42,11 +42,11 @@ function wp_delete_file( $file ): void {
 
 require_once dirname( __DIR__ ) . '/wp-content/plugins/iarf-network/inc/services/class-media-image-normaliser.php';
 
-const NORMALISER_SRGB = '/usr/share/color/icc/colord/sRGB.icc';
-
-/** The profile that goes into the pictures: a real sRGB one where the system has it, else a stand-in blob. */
+/** The smallest colour profile that the picture libraries accept: a header and no entries. */
 function normaliser_icc(): string {
-	return is_file( NORMALISER_SRGB ) ? (string) file_get_contents( NORMALISER_SRGB ) : str_repeat( "\x5A", 3000 );
+	$head = "TEST\2\x10\0\0mntrRGB XYZ " . pack( 'n6', 2026, 1, 1, 0, 0, 0 ) . 'acsp' . str_repeat( "\0", 28 )
+		. pack( 'N3', 0xF6D6, 0x10000, 0xD32D ) . str_repeat( "\0", 48 );
+	return pack( 'N', 4 + strlen( $head ) + 4 ) . $head . pack( 'N', 0 );
 }
 
 /** A 40 by 20 picture: red top left, green top right, blue bottom left, white bottom right. */
@@ -263,6 +263,9 @@ foreach ( $engines as $engine ) {
 		normaliser_assert( normaliser_has( $out['bytes'], 'iCCP' ), "A turned PNG lost its colour profile with $engine." );
 		normaliser_assert( normaliser_quadrants( $out['bytes'] ) === [ 'blue', 'red', 'white', 'green' ], "A PNG turned by $engine is not upright." );
 	}
+	// A damaged colour profile does not stand in the way of the turn.
+	$out = normaliser_run( $dir, 'damaged-profile-png-' . $engine, normaliser_camera_png( normaliser_gd_quadrants(), 6, 'no profile' ), $engine );
+	normaliser_assert( is_array( $out ) && normaliser_quadrants( $out['bytes'] ) === [ 'blue', 'red', 'white', 'green' ], "A PNG with a damaged colour profile was not turned by $engine." );
 
 	// Turned still WebP: the EXIF chunk goes, the profile stays, the size is turned.
 	$webp = normaliser_camera_webp( normaliser_gd_quadrants(), 6, $icc );
@@ -333,17 +336,13 @@ if ( in_array( 'imagick', $engines, true ) ) {
 
 // An animated PNG keeps its animation chunks as they are.
 if ( in_array( 'imagick', $engines, true ) ) {
-	$frames = new Imagick();
-	foreach ( [ 'red', 'blue' ] as $colour ) {
-		$frame = new Imagick();
-		$frame->newImage( 40, 20, new ImagickPixel( $colour ) );
-		$frame->setImageDelay( 10 );
-		$frame->setImageFormat( 'APNG' );
-		$frames->addImage( $frame );
-	}
-	$apng = $frames->getImagesBlob();
-	$frames->clear();
-	$frames->destroy();
+	// Put together here, because ImageMagick needs ffmpeg to write one.
+	$chunk = static fn( string $type, string $data ): string => pack( 'N', strlen( $data ) ) . $type . $data . pack( 'N', crc32( $type . $data ) );
+	$control = static fn( int $number ): string => $chunk( 'fcTL', pack( 'N5n2C2', $number, 40, 20, 0, 0, 10, 100, 0, 0 ) );
+	$pixels = static fn( string $colour ): string => (string) gzcompress( str_repeat( "\0" . str_repeat( $colour, 40 ), 20 ) );
+	$apng = "\x89PNG\r\n\x1a\n" . $chunk( 'IHDR', pack( 'N2C5', 40, 20, 8, 2, 0, 0, 0 ) ) . $chunk( 'acTL', pack( 'N2', 2, 0 ) )
+		. $control( 0 ) . $chunk( 'IDAT', $pixels( "\xff\0\0" ) )
+		. $control( 1 ) . $chunk( 'fdAT', pack( 'N', 2 ) . $pixels( "\0\0\xff" ) ) . $chunk( 'IEND', '' );
 	$out = normaliser_run( $dir, 'apng-upright', $apng, 'auto' );
 	normaliser_assert( is_array( $out ) && normaliser_has( $out['bytes'], 'acTL' ) && normaliser_has( $out['bytes'], 'fcTL' ), 'An upright APNG lost its animation.' );
 }

@@ -41,7 +41,7 @@ jobs:
   frontend:
     name: Network frontend quality
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     defaults:
       run:
         working-directory: frontend
@@ -214,6 +214,11 @@ jobs:
           extensions: gd, mysqli, pdo_sqlite, zip, exif, intl, mbstring, xml, xsl, fileinfo, imagick
           tools: composer:2.10.2
           coverage: none
+
+      - name: Install what the picture tests and the Python tests need
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes webp python3-lxml python3-yaml
 
       - name: Install PHP analysis dependencies
         run: composer --working-dir=tools/php-quality install --no-interaction --prefer-dist

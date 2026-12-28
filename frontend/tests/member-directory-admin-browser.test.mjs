@@ -531,7 +531,9 @@ for (const width of [1280, 390]) {
             await choose(page, 'Chapter', 'British Chapter');
             await choose(page, 'Organisation', 'ANZUUA');
             await choose(page, 'Member type', 'Staff');
-            assert.deepEqual(await chosen(page), ['India', 'British Chapter', 'ANZUUA', 'Staff']);
+            await expect
+                .poll(() => chosen(page))
+                .toEqual(['India', 'British Chapter', 'ANZUUA', 'Staff']);
             await page.waitForFunction(() => document.body.textContent.includes('2 members found'));
             const last = () =>
                 requested(requests.filter((r) => r.url.includes('/directory/members')).at(-1).url);
@@ -756,7 +758,7 @@ test('unaffiliated directory uses configured keys and removes only unavailable s
         );
         await page.getByRole('button', { name: 'Remove unavailable filters' }).click();
         await page.getByText('Directory result 1', { exact: true }).first().waitFor();
-        assert.deepEqual(await chosen(page), ['Northern community']);
+        await expect.poll(() => chosen(page)).toEqual(['Northern community']);
         assert.equal(await menu(page, 'Country').count(), 0);
         await menu(page, 'Member type').getByRole('button').click();
         assert.deepEqual(await page.getByRole('radio').count(), 1);
@@ -775,7 +777,7 @@ test('unaffiliated directory uses configured keys and removes only unavailable s
         directorySchema.filters[0].label = 'Community area';
         await page.reload();
         await expect(menu(page, 'Community area')).toHaveCount(1);
-        assert.deepEqual(await chosen(page), ['Northern community']);
+        await expect.poll(() => chosen(page)).toEqual(['Northern community']);
         assert.deepEqual(errors, []);
     } finally {
         await page.close();

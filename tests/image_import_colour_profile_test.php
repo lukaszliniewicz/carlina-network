@@ -64,7 +64,8 @@ $photo->setImageFormat( 'jpeg' );
 $photo->setImageProfile( 'icc', $profile );
 // A minimal TIFF block that says the camera make is TestCam.
 $make = "TestCam\0";
-$exif = "II*\0" . pack( 'V', 8 ) . pack( 'v', 1 )
+// ImageMagick 6 reads it only behind the header that a JPEG file has there.
+$exif = "Exif\0\0II*\0" . pack( 'V', 8 ) . pack( 'v', 1 )
     . pack( 'v', 0x010F ) . pack( 'v', 2 ) . pack( 'V', strlen( $make ) ) . pack( 'V', 26 )
     . pack( 'V', 0 ) . $make;
 $photo->setImageProfile( 'exif', $exif );

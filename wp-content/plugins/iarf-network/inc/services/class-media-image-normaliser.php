@@ -515,8 +515,17 @@ final class IARF_Media_Image_Normaliser {
 		$orientation = self::orientation( $format, $items );
 		$lossless = 'webp' === $format && in_array( 'VP8L', array_column( $items, 'id' ), true );
 		return 'imagick' === $chosen
-			? self::turn_with_imagick( $format, $bytes, $orientation, $icc, $animated, $lossless )
+			? self::turn_with_imagick( $format, $bytes, $orientation, self::usable_icc( $icc ), $animated, $lossless )
 			: self::turn_with_gd( $format, $bytes, $orientation, $icc );
+	}
+
+	/**
+	 * The colour profile without padding, or nothing for a damaged one: ImageMagick refuses to write a picture
+	 * with a profile whose header is wrong, and the turn matters more.
+	 */
+	private static function usable_icc( string $icc ): string {
+		$size = strlen( $icc ) >= 132 ? unpack( 'N', $icc )[1] : 0;
+		return $size >= 132 && $size <= strlen( $icc ) && 'acsp' === substr( $icc, 36, 4 ) ? substr( $icc, 0, $size ) : '';
 	}
 
 	/** Whether ImageMagick is loaded with the calls a turn needs. */
@@ -595,7 +604,8 @@ final class IARF_Media_Image_Normaliser {
 					}
 				}
 				if ( '' !== $icc && ! in_array( 'icc', $frame->getImageProfiles( '*', false ), true ) ) {
-					$frame->profileImage( 'icc', $icc );
+					// Attached as it is. profileImage() checks it first, and ImageMagick 6 then refuses the picture.
+					$frame->setImageProfile( 'icc', $icc );
 				}
 				$frame->setImagePage( 0, 0, 0, 0 );
 				$frame->setImageFormat( $target );

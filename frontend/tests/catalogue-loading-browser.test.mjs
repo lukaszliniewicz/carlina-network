@@ -4,6 +4,7 @@ import { before, after, test } from 'node:test';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { expect } from '@playwright/test';
 import { chromium } from 'playwright';
 import { collectStaticAssets } from '../scripts/bundle-report.mjs';
 
@@ -588,7 +589,9 @@ for (const width of [1440, 390]) {
                         ?.closest('div')
                         ?.querySelector('button')?.disabled === false,
             );
-            assert.equal(state.languages.find((item) => item.code === 'pl').enabled, false);
+            await expect
+                .poll(() => state.languages.find((item) => item.code === 'pl').enabled)
+                .toBe(false);
             await row.getByRole('button', { name: 'Make default', exact: true }).click();
             await page.waitForFunction(() => document.querySelectorAll('button').length > 0);
             await page
