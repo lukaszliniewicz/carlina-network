@@ -12,8 +12,8 @@
     "test": "node --test test/dependency-compatibility.test.js test/listeners.test.js test/presence.test.js test/security.test.js test/thread-events.test.js"
   },
   "dependencies": {
-    "dotenv": "^18.0.1",
-    "ioredis": "^6.0.0",
+    "dotenv": "^18.0.10",
+    "ioredis": "^6.2.0",
     "jsonwebtoken": "^9.0.3",
     "socket.io": "^4.8.3"
   },
