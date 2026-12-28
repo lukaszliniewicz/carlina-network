@@ -1,18 +1,65 @@
 version: 2
+
+# Minor and patch updates come as one pull request for each part, because every pull request runs all the checks. A major
+# version comes on its own and gets a closer look.
 updates:
   - package-ecosystem: npm
     directory: /frontend
     schedule:
       interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      frontend-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
   - package-ecosystem: npm
     directory: /socket-server
     schedule:
       interval: weekly
-  - package-ecosystem: composer
-    directory: /tools/php-quality
-    schedule:
-      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      relay-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
   - package-ecosystem: composer
     directory: /wp-content/plugins/iarf-network
     schedule:
       interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      plugin-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+  - package-ecosystem: composer
+    directory: /tools/php-quality
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      php-tools-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      actions-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
