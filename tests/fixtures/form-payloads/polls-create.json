@@ -1,0 +1,100 @@
+{
+  "form": "scheduling poll create (iarf-polls/v1/polls), as PollCreateModal sends it",
+  "method": "POST",
+  "route": "/iarf-polls/v1/polls",
+  "cases": [
+    {
+      "name": "poll in a group",
+      "body": {
+        "title": "Termin spotkania",
+        "description": "",
+        "poll_options": [
+          {
+            "value": "2027-01-12T18:00:00+01:00",
+            "label": "wtorek 18:00",
+            "start_at": "2027-01-12T18:00:00+01:00"
+          }
+        ],
+        "bp_group_id": 7,
+        "settings": {
+          "require_login": false,
+          "allow_vote_editing": true,
+          "timezone": "Europe/Warsaw"
+        }
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "poll outside any group",
+      "body": {
+        "title": "Termin spotkania",
+        "description": "",
+        "poll_options": [
+          {
+            "value": "2027-01-12T18:00:00+01:00",
+            "label": "wtorek 18:00",
+            "start_at": "2027-01-12T18:00:00+01:00"
+          }
+        ],
+        "bp_group_id": 0,
+        "settings": {
+          "require_login": false,
+          "allow_vote_editing": true,
+          "timezone": "Europe/Warsaw"
+        }
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "group id sent as null",
+      "body": {
+        "title": "Termin spotkania",
+        "description": "",
+        "poll_options": [
+          {
+            "value": "2027-01-12T18:00:00+01:00",
+            "label": "wtorek 18:00",
+            "start_at": "2027-01-12T18:00:00+01:00"
+          }
+        ],
+        "bp_group_id": null,
+        "settings": {
+          "require_login": false,
+          "allow_vote_editing": true,
+          "timezone": "Europe/Warsaw"
+        }
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "title missing",
+      "body": {
+        "description": "",
+        "poll_options": [
+          {
+            "value": "2027-01-12T18:00:00+01:00",
+            "label": "wtorek 18:00",
+            "start_at": "2027-01-12T18:00:00+01:00"
+          }
+        ],
+        "bp_group_id": 7,
+        "settings": {
+          "require_login": false,
+          "allow_vote_editing": true,
+          "timezone": "Europe/Warsaw"
+        }
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_missing_callback_param"
+      }
+    }
+  ]
+}

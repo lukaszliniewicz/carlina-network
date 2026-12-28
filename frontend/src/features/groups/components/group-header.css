@@ -1,0 +1,98 @@
+/*
+   Group header (N-01): the one-line identity bar, the sticky bar and nav
+   strip, and the Tasks route taking the full app frame width. On phones the
+   Tasks route cancels the app frame side padding (10px, then 24px from
+   640px, matching the frame in Layout and the plugin frame CSS) so the
+   board runs edge to edge. No motion is added here, and reduced motion
+   switches transitions off outright.
+*/
+.iarf-network .iarf-group-sticky-header {
+    background: var(--iarf-appearance-surface, #fff);
+}
+
+.iarf-network .iarf-group-identity-bar {
+    align-items: center;
+    background: var(--iarf-appearance-surface, #fff);
+    display: flex;
+    gap: 0.75rem;
+    height: 48px;
+    min-height: 48px;
+    padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+    .iarf-network .iarf-group-identity-bar {
+        padding-inline: 1.5rem;
+    }
+}
+
+.iarf-network .iarf-group-identity-bar__avatar {
+    background: var(--iarf-ui-surface-muted, #f9fafb);
+    border-radius: 0.5rem;
+    flex: none;
+    height: 28px;
+    object-fit: cover;
+    width: 28px;
+}
+
+.iarf-network .iarf-group-identity-bar__title {
+    flex: 1 1 auto;
+    font-size: 1rem;
+    line-height: 1.25;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.iarf-network .iarf-group-identity-bar__status {
+    display: inline-flex;
+    flex: none;
+}
+
+.iarf-network .iarf-group-identity-bar__search-label,
+.iarf-network .iarf-group-identity-bar__details-label {
+    display: none;
+}
+
+@media (min-width: 640px) {
+    .iarf-network .iarf-group-identity-bar__search-label,
+    .iarf-network .iarf-group-identity-bar__details-label {
+        display: inline;
+    }
+}
+
+/*
+   Space between the header (full or identity bar, with the tab strip) and
+   the content. The bordered header card used to give it with mb-6; N-01
+   took the card away and the gap went with it. The margin sits on the
+   content, below the sentinel, so both header states keep the same gap and
+   the collapse moves nothing. Tasks keeps less, so the board starts high.
+*/
+.iarf-network .iarf-group-view > .group-body {
+    margin-top: 1.5rem;
+}
+
+.iarf-network .iarf-group-view--tasks > .group-body {
+    margin-top: 1rem;
+}
+
+@media (max-width: 639px) {
+    .iarf-network .iarf-group-view--tasks {
+        margin-inline: -10px;
+    }
+}
+
+@media (min-width: 640px) and (max-width: 767px) {
+    .iarf-network .iarf-group-view--tasks {
+        margin-inline: -24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .iarf-network .iarf-group-sticky-header,
+    .iarf-network .iarf-group-identity-bar {
+        animation: none;
+        transition: none;
+    }
+}

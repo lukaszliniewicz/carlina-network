@@ -1,0 +1,137 @@
+name: Release
+
+# Builds the plugin from a tag and publishes it with its checksums, its list of components and a proof of where it was
+# built. Runs in the public repository only: a tag pushed to a private copy does nothing.
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to release, for example v1.2.3"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and publish the release
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Check out the tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
+          persist-credentials: false
+
+      - name: Refuse a tag that does not match the plugin version
+        working-directory: wp-content/plugins/iarf-network
+        run: |
+          set -Eeuo pipefail
+          header="$(grep -Po '^ \* Version: \K\S+' iarf-network.php)"
+          constant="$(grep -Po "^define\( 'IARF_NETWORK_VERSION', '\K[^']+" iarf-network.php)"
+          if [ -z "$header" ] || [ "$header" != "$constant" ] || [ "$RELEASE_TAG" != "v$header" ]; then
+            printf 'The tag is %s, the header says "%s" and the constant "%s".\n' "$RELEASE_TAG" "$header" "$constant" >&2
+            exit 1
+          fi
+
+      - name: Set up Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: "24.18.0"
+          package-manager-cache: false
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # v2
+        with:
+          php-version: "8.5"
+          extensions: gd, mysqli, pdo_sqlite, zip, exif, intl, mbstring, xml, xsl, fileinfo
+          tools: composer:2.10.2
+          coverage: none
+
+      - name: Install gettext
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes gettext
+
+      - name: Install verified WP-CLI
+        run: |
+          set -euo pipefail
+          cli_path="$RUNNER_TEMP/iarf-wp-cli-2.12.0.phar"
+          curl --fail --show-error --location --proto '=https' --proto-redir '=https' --tlsv1.2 \
+            --output "$cli_path" \
+            'https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar'
+          printf '%s  %s\n' 'ce34ddd838f7351d6759068d09793f26755463b4a4610a5a5c0a97b68220d85c' "$cli_path" | sha256sum --check
+          printf 'IARF_WP_CLI=%s\n' "$cli_path" >> "$GITHUB_ENV"
+
+      - name: Pin npm
+        run: npm install --global npm@11.16.0
+
+      - name: Install the locked dependencies
+        run: |
+          npm ci
+          composer --working-dir=../wp-content/plugins/iarf-network install --no-dev --no-interaction --no-progress --prefer-dist
+
+      - name: Build the plugin archive
+        run: |
+          npm run check:appearance
+          npm run i18n:compile
+          npm run build
+          node build-zip.js
+        env:
+          IARF_SKIP_VERSION_BUMP: "1"
+
+      - name: Verify the plugin archive
+        run: npm run check:artifact
+
+      - name: Collect the files of the release
+        working-directory: .
+        run: mkdir dist && cp iarf-network.zip dist/
+
+      - name: List the components
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          path: .
+          format: cyclonedx-json
+          output-file: dist/iarf-network.sbom.cdx.json
+          upload-artifact: false
+          upload-release-assets: false
+          dependency-snapshot: false
+
+      - name: Write the checksums
+        working-directory: .
+        run: |
+          (cd dist/ && sha256sum -- *) > sums
+          mv sums dist/SHA256SUMS.txt
+
+      - name: Attest where the files were built
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/iarf-network.zip
+            dist/iarf-network.sbom.cdx.json
+          create-storage-record: false
+
+      - name: Publish the release
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$RELEASE_TAG" --verify-tag --title "$RELEASE_TAG" --generate-notes dist/*

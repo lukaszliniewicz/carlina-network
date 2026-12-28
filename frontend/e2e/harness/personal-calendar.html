@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal calendar visual harness</title>
+    <script>
+      window.IARF_Settings = {
+        root: '/wp-json/',
+        nonce: 'visual-harness',
+        app_root: '/network',
+        base_path: '/',
+        user_id: 7,
+        user_name: 'Calendar Owner',
+        timezone: 'Europe/Warsaw',
+        approval_status: 'approved'
+      };
+    </script>
+  </head>
+  <body class="bg-gray-50">
+    <div id="root"></div>
+    <script type="module" src="/personal-calendar.tsx"></script>
+  </body>
+</html>

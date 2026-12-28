@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkiarf_calendar||=[]).push([[430],{3191(e,t,a){a.r(t),a.d(t,{default:()=>x});var x={code:"ja",prevText:"前",nextText:"次",todayText:"今日",yearText:"年",monthText:"月",weekTextLong:"週",dayText:"日",listText:"予定リスト",allDayText:"終日",moreLinkText:e=>"他 "+e+" 件",noEventsText:"表示する予定はありません"}}}]);

@@ -1,0 +1,42 @@
+{
+  "name": "s7-branch-outputs-subtitles",
+  "recorded_from": "Pandrator 0.17.0 (local disposable instance, see tools/pandrator/README.md)",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/translation-branches/776a7daa-c03d-4a2a-808f-b9971a13260b/outputs?kind=subtitles",
+    "headers": {
+      "Authorization": "<redacted>"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Cache-Control": "private, no-store",
+      "Connection": "close",
+      "Content-Length": "351",
+      "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-qYBygtv9nqnPJ07c6RM+L0lk4dMUfq6Na1kIZ2QXvW8='",
+      "Content-Type": "application/json",
+      "Permissions-Policy": "camera=(), geolocation=(), microphone=(self)",
+      "Referrer-Policy": "no-referrer",
+      "Server": "waitress",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "SAMEORIGIN",
+      "X-Request-Id": "ef218b09-7fde-428a-8ec5-f2cf61e0f992"
+    },
+    "body": {
+      "items": [
+        {
+          "artifact_id": "7f89338e-e265-4315-8a13-dc1fa2b4e9e5",
+          "created_at": "2026-12-14T23:36:27.809750+00:00",
+          "kind": "subtitles",
+          "operation_id": null,
+          "sha256": "96ac203fd8e13c390940e394ed22ea110e19f5dbbee210ccb3f082e6341963ff",
+          "size_bytes": 225,
+          "source_translation_artifact_id": "09b8541e-7733-4586-bc2a-446f8031c22b",
+          "source_translation_revision": 3
+        }
+      ]
+    }
+  }
+}

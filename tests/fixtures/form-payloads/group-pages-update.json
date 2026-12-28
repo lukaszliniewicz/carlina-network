@@ -1,0 +1,85 @@
+{
+  "form": "group page save (group-pages/{id}), as updateGroupPage sends it: the revision is the SHA-256 the server returned",
+  "method": "POST",
+  "route": "/iarf/v1/group-pages/{id}",
+  "cases": [
+    {
+      "name": "page saved with a new title",
+      "body": {
+        "title": "Zasady współpracy (2027)",
+        "content": "<p>Krótki tekst.</p>",
+        "code_mode": false,
+        "parent_id": 0,
+        "page_type": "standard",
+        "custom_link": "",
+        "status": "publish",
+        "expected_revision": "b9c84442e8659310c4e83f79990f72f18dd29f36aa4ac8aa2a127dde03c5232c"
+      },
+      "expect": {
+        "status": 200
+      },
+      "url": {
+        "id": "12"
+      }
+    },
+    {
+      "name": "page saved with a navigation slug",
+      "body": {
+        "title": "Zasady współpracy",
+        "content": "<p>Krótki tekst.</p>",
+        "code_mode": false,
+        "parent_id": 0,
+        "page_type": "standard",
+        "custom_link": "",
+        "status": "publish",
+        "navigation_slug": "zasady",
+        "expected_revision": "b9c84442e8659310c4e83f79990f72f18dd29f36aa4ac8aa2a127dde03c5232c"
+      },
+      "expect": {
+        "status": 200
+      },
+      "url": {
+        "id": "12"
+      }
+    },
+    {
+      "name": "revision sent as a number",
+      "body": {
+        "title": "Zasady współpracy",
+        "content": "<p>Krótki tekst.</p>",
+        "code_mode": false,
+        "parent_id": 0,
+        "page_type": "standard",
+        "custom_link": "",
+        "status": "publish",
+        "expected_revision": 4
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "12"
+      }
+    },
+    {
+      "name": "revision missing",
+      "body": {
+        "title": "Zasady współpracy",
+        "content": "<p>Krótki tekst.</p>",
+        "code_mode": false,
+        "parent_id": 0,
+        "page_type": "standard",
+        "custom_link": "",
+        "status": "publish"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_missing_callback_param"
+      },
+      "url": {
+        "id": "12"
+      }
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+/* A member's page: a cover across the whole window, then everything on one 1100 px column.
+   The first-paint styles in iarf-network.php keep the same measures. */
+.iarf-network .iarf-member-frame {
+    max-width: none;
+    padding: 0;
+}
+
+.iarf-network .profile-column {
+    padding-inline: max(1rem, calc((100% - 1100px) / 2));
+}
+
+.iarf-network .profile-header,
+.iarf-network .profile-tabs {
+    background: var(--iarf-appearance-surface, #fff);
+}
+
+.iarf-network .profile-header .profile-cover {
+    height: clamp(9.375rem, 17vw, 18.125rem);
+}
+
+.iarf-network .profile-cover__change {
+    position: absolute;
+    inset: auto 0 0.75rem;
+    display: flex;
+    justify-content: flex-end;
+    pointer-events: none;
+}
+
+.iarf-network .profile-cover__change .iarf-ui-button {
+    pointer-events: auto;
+}
+
+/* On a picture, a button needs ground of its own. */
+.iarf-network
+    :is(.profile-cover__change .iarf-ui-button, .profile-photo__change, .profile-photo__remove) {
+    border-color: var(--iarf-appearance-control-border, #788391) !important;
+    background-color: var(--iarf-appearance-surface, #fff) !important;
+}
+
+.iarf-network
+    :is(
+        .profile-cover__change .iarf-ui-button,
+        .profile-photo__change,
+        .profile-photo__remove
+    ):hover {
+    background-color: var(--iarf-appearance-sunken, #f1f4f7) !important;
+}
+
+.iarf-network .profile-identity {
+    display: grid;
+    padding-bottom: 1.25rem;
+}
+
+.iarf-network .profile-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 0.5rem;
+}
+
+.iarf-network .profile-row h1 {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    font-family: var(--iarf-ui-font-heading);
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.iarf-network .profile-row a {
+    color: var(--iarf-appearance-text, #343a40);
+    text-decoration: none;
+}
+
+.iarf-network .profile-row a:hover {
+    text-decoration: underline;
+}
+
+.iarf-network .profile-photo-frame {
+    position: relative;
+    justify-self: start;
+    margin-top: -3.625rem;
+}
+
+.iarf-network .profile-photo__change {
+    --iarf-ui-button-radius: 50%;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+}
+
+.iarf-network .profile-photo__remove {
+    --iarf-ui-button-radius: 50%;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+}
+
+.iarf-network .profile-photo {
+    display: block;
+    box-sizing: border-box;
+    width: 7rem;
+    height: 7rem;
+    border: 0.25rem solid var(--iarf-appearance-surface, #fff);
+    border-radius: 50%;
+    background: var(--iarf-appearance-surface, #fff);
+    object-fit: cover;
+}
+
+.iarf-network .profile-photo--initials {
+    display: grid;
+    place-items: center;
+    background: var(--iarf-appearance-selection, #dcecff);
+    color: var(--iarf-appearance-selection-text, #17395f);
+    font: 500 2.25rem/1 var(--iarf-ui-font-heading);
+}
+
+.iarf-network .profile-identity__text {
+    min-width: 0;
+    padding-top: 0.625rem;
+}
+
+.iarf-network .profile-identity__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.125rem 0.75rem;
+}
+
+.iarf-network .profile-identity__name h1 {
+    margin: 0;
+    color: var(--iarf-appearance-text, #343a40);
+    font-family: var(--iarf-ui-font-heading);
+    font-size: 1.625rem;
+    letter-spacing: -0.015em;
+}
+
+.iarf-network .profile-pronouns {
+    color: var(--iarf-appearance-muted, #5f6872);
+}
+
+.iarf-network .profile-badge {
+    align-self: center;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.3125rem;
+    background: var(--iarf-appearance-selection, #dcecff);
+    color: var(--iarf-appearance-selection-text, #17395f);
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+
+.iarf-network .profile-role {
+    margin: 0.375rem 0 0;
+    font-size: 1rem;
+}
+
+.iarf-network .profile-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0.625rem 0 0;
+    padding: 0;
+    color: var(--iarf-appearance-muted, #5f6872);
+    list-style: none;
+}
+
+.iarf-network .profile-facts li {
+    display: flex;
+    align-items: center;
+    gap: 0.4375rem;
+    margin: 0;
+}
+
+.iarf-network .profile-facts svg {
+    flex: none;
+}
+
+.iarf-network .profile-facts a {
+    color: var(--iarf-appearance-link, #1a5494);
+    text-decoration: underline;
+    text-underline-offset: 0.1875rem;
+}
+
+.iarf-network .profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    padding-top: 1rem;
+}
+
+.iarf-network .profile-actions .iarf-ui-button {
+    --iarf-ui-button-height: 2.75rem;
+    --iarf-ui-button-padding-x: 1.125rem;
+    flex: 1 1 auto;
+}
+
+.iarf-network .profile-actions .iarf-ui-button--default,
+.iarf-network .profile-about__main .iarf-ui-button--default {
+    border-color: var(--iarf-appearance-control-border, #788391) !important;
+}
+
+.iarf-network .profile-tabs {
+    position: sticky;
+    z-index: 20;
+    top: 72px;
+    border-bottom: 1px solid var(--iarf-appearance-border, #d4dae1);
+}
+
+/* The first tab's words, not its padding, line up with the name above. */
+.iarf-network .profile-tabs nav {
+    margin-inline-start: -0.75rem;
+}
+
+.iarf-network .profile-tabs__count {
+    min-width: 1.25rem;
+    padding: 0.125rem 0.375rem;
+    border-radius: 999px;
+    background: var(--iarf-appearance-action, #246fbd);
+    color: var(--iarf-appearance-on-action, #fff);
+    font-size: 0.75rem;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.iarf-network .profile-body {
+    padding-block: 1.5rem 2rem;
+}
+
+@media (min-width: 640px) {
+    .iarf-network .profile-column {
+        padding-inline: max(1.5rem, calc((100% - 1100px) / 2));
+    }
+
+    .iarf-network .profile-tabs nav {
+        margin-inline-start: -1rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .iarf-network .profile-identity {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        column-gap: 1.75rem;
+        align-items: start;
+        padding-bottom: 1.625rem;
+    }
+
+    .iarf-network .profile-photo {
+        width: 10.5rem;
+        height: 10.5rem;
+        border-width: 0.3125rem;
+    }
+
+    .iarf-network .profile-photo-frame {
+        margin-top: -4.75rem;
+    }
+
+    .iarf-network .profile-photo__change {
+        right: 0.5rem;
+        bottom: 0.5rem;
+    }
+
+    .iarf-network .profile-photo__remove {
+        left: 0.5rem;
+        bottom: 0.5rem;
+    }
+
+    .iarf-network .profile-photo--initials {
+        font-size: 3.375rem;
+    }
+
+    .iarf-network .profile-identity__text {
+        padding-top: 1.25rem;
+    }
+
+    .iarf-network .profile-identity__name h1 {
+        font-size: 2rem;
+    }
+
+    .iarf-network .profile-role {
+        font-size: 1.125rem;
+    }
+
+    .iarf-network .profile-actions {
+        flex-wrap: nowrap;
+        padding-top: 1.375rem;
+    }
+
+    .iarf-network .profile-tabs {
+        position: relative;
+        top: auto;
+    }
+
+    .iarf-network .profile-body {
+        padding-top: 2rem;
+    }
+}

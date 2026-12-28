@@ -1,0 +1,37 @@
+/* "Back to where I was": held above the page while the recording plays. A quiet raised pill,
+   not a filled button: the page keeps one filled action. */
+.iarf-network .course-return-to-reading {
+    position: fixed;
+    z-index: 45;
+    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: max-content;
+    min-height: 2.75rem;
+    max-width: calc(100vw - 2.5rem);
+    padding: 0.5rem 1.125rem;
+    border: 1px solid var(--iarf-appearance-border, var(--course-border, #d0d7de));
+    border-radius: 999px;
+    background: var(--iarf-appearance-elevated, var(--course-surface, #fff));
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.18);
+    color: var(--iarf-appearance-text, var(--course-text, #1f2328));
+    font-size: 0.9375rem;
+    font-weight: var(--font-weight-bold, 700);
+    line-height: 1.2;
+    transform: translateX(-50%);
+    cursor: pointer;
+}
+.iarf-network .course-return-to-reading:hover {
+    background: var(--iarf-appearance-sunken, var(--course-muted-surface));
+}
+.iarf-network .course-return-to-reading:focus-visible {
+    outline: 3px solid var(--iarf-appearance-focus, currentColor);
+    outline-offset: 3px;
+}
+.iarf-network .course-return-to-reading .iarf-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--iarf-appearance-link, var(--iarf-ui-primary));
+}

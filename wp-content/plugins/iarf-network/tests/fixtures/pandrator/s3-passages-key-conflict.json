@@ -1,0 +1,67 @@
+{
+  "name": "s3-passages-key-conflict",
+  "recorded_from": "Pandrator 0.17.0 (local disposable instance, see tools/pandrator/README.md)",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/translation-branches/2857c25d-d2ab-4997-bcdd-c6cb2957b620/passages",
+    "headers": {
+      "Authorization": "<redacted>",
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "Idempotency-Key": "d9909052-be65-43f6-af41-6517500a774f"
+    },
+    "body": {
+      "expected_head_artifact_id": "f2637aba-d310-476d-9ac4-0587eff7217d",
+      "expected_head_revision": 1,
+      "passages": [
+        {
+          "id": "p000001",
+          "expected_text_sha256": "67d67928bc38e259905d394729bbc92426cfee329ac4b033c9c195a215a27c88",
+          "text": "Konfliktowa."
+        },
+        {
+          "id": "p000002",
+          "expected_text_sha256": "3e7e17d9de792d57757a4801d432553b59ecb801ceb2a9277d02843bcc9262fb",
+          "text": "Druga poprawiona."
+        }
+      ],
+      "rebase": "passages",
+      "on_behalf_of": {
+        "system": "iarf-network",
+        "subject": "wp-user:123",
+        "name": "Gudrun",
+        "written_as": "person",
+        "accepted_by": null,
+        "worker": null
+      },
+      "note": "Inna notatka.",
+      "dry_run": false
+    }
+  },
+  "response": {
+    "status": 409,
+    "headers": {
+      "Cache-Control": "private, no-store",
+      "Connection": "close",
+      "Content-Length": "204",
+      "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-qYBygtv9nqnPJ07c6RM+L0lk4dMUfq6Na1kIZ2QXvW8='",
+      "Content-Type": "application/json",
+      "Permissions-Policy": "camera=(), geolocation=(), microphone=(self)",
+      "Referrer-Policy": "no-referrer",
+      "Server": "waitress",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "SAMEORIGIN",
+      "X-Request-Id": "f991ba7c-4436-408d-ac80-fb7184b7b879"
+    },
+    "body": {
+      "error": {
+        "code": "idempotency_key_conflict",
+        "details": {
+          "retryable": false
+        },
+        "message": "This idempotency key was already used with different arguments.",
+        "request_id": "f991ba7c-4436-408d-ac80-fb7184b7b879"
+      }
+    }
+  }
+}

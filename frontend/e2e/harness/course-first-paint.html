@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Course border first paint preview</title>
+        <script>
+            const mode = new URLSearchParams(location.search).get('mode');
+            if (mode === 'dark' || mode === 'light')
+                document.documentElement.setAttribute('data-iarf-mode', mode);
+        </script>
+        <link rel="stylesheet" href="/course-critical.css" />
+    </head>
+    <body>
+        <main
+            id="iarf-network-app-root"
+            class="iarf-network"
+            data-iarf-appearance="v1"
+            style="max-width: 1000px; margin: auto; padding: 16px"
+        >
+            <article class="iarf-course-view-shell" style="min-height: 400px">
+                <div style="padding: 32px">
+                    <h1>Course shell before split styles arrive</h1>
+                    <p>
+                        This is the production critical stylesheet. Load the full styles to compare
+                        the border.
+                    </p>
+                    <button id="load-styles" type="button">Load full styles</button
+                    ><output id="phase" style="display: block; margin-top: 16px"
+                        >Critical styles only</output
+                    >
+                </div>
+            </article>
+        </main>
+        <script type="module">
+            document.getElementById('load-styles').addEventListener('click', async () => {
+                await import('../../src/index.css');
+                await import('../../src/shared/appearance/appearance.css');
+                document.getElementById('phase').textContent = 'Full styles loaded';
+            });
+        </script>
+    </body>
+</html>

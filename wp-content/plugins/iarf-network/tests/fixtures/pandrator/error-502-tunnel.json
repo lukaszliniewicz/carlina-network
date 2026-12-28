@@ -1,0 +1,22 @@
+{
+  "name": "error-502-tunnel",
+  "recorded_from": "Hand-written: a tunnel's 502 in front of Pandrator (Cloudflare-style plain text, not JSON).",
+  "note": "hand-written: not a Pandrator response",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/translation-projects/2c5d6c49-b8f3-4670-8d4e-fbfa2d483ee2",
+    "headers": {
+      "Authorization": "<redacted>",
+      "Accept": "application/json"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 502,
+    "headers": {
+      "Content-Type": "text/plain; charset=UTF-8",
+      "Server": "cloudflare"
+    },
+    "body": "error code: 502\n"
+  }
+}

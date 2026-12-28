@@ -1,0 +1,46 @@
+{
+  "name": "iarf-calendar",
+  "version": "1.3.29",
+  "description": "Events calendar for BuddyPress and WordPress",
+  "main": "src/index.js",
+  "scripts": {
+    "build": "wp-scripts build src/index.js src/admin.js src/carousel.js",
+    "start": "wp-scripts start src/index.js src/admin.js src/carousel.js",
+    "test": "npm run test:phase2 && npm run test:search && npm run test:network && npm run test:locale && npm run test:worship && npm run test:delete && npm run test:subscribe && npm run test:notices && npm run test:browser",
+    "test:phase2": "node --test tests/phase2-contract.test.mjs tests/planning-admin-retired.test.mjs",
+    "test:delete": "node --test tests/event-delete-request.test.mjs",
+    "test:search": "node --test tests/search-provider-contract.test.mjs",
+    "test:network": "node --test tests/network-module-contract.test.mjs",
+    "test:locale": "node --test tests/rest-locale-contract.test.mjs tests/calendar-locale.test.mjs",
+    "test:worship": "node --test tests/worship-embed-contract.test.mjs tests/worship-build-contract.test.mjs tests/worship-list-behavior.test.mjs tests/worship-occurrence-form.test.mjs tests/worship-series-form.test.mjs tests/worship-grid-fields.test.mjs",
+    "lint:js": "wp-scripts lint-js",
+    "format": "wp-scripts format",
+    "zip": "npm run build && bestzip iarf-calendar.zip iarf-cal.php readme.txt includes/ build/ assets/",
+    "test:browser": "node --test tests/attendance-browser.test.mjs tests/month-grid-language-browser.test.mjs tests/icon-drawings.test.mjs tests/join-handler.test.mjs tests/description-escaping.test.mjs tests/card-action-links.test.mjs tests/event-picture-upload.test.mjs tests/event-picture-save-guard.test.mjs tests/event-form-contact-person.test.mjs tests/time-half-hours.test.mjs tests/search-include-past-browser.test.mjs tests/card-edit-course-browser.test.mjs tests/event-card-zone-browser.test.mjs tests/carousel-paging-browser.test.mjs tests/event-details-latest-click-browser.test.mjs tests/event-form-requests-browser.test.mjs tests/event-form-hidden-parts-browser.test.mjs tests/event-template-list-browser.test.mjs tests/admin-reject-browser.test.mjs tests/guest-reminders-browser.test.mjs tests/reminders-widget-member-browser.test.mjs tests/dialog-routine-browser.test.mjs tests/event-form-tabs-browser.test.mjs tests/worship-series-revision-errors-browser.test.mjs tests/taxonomy-list-browser.test.mjs tests/event-video-press.test.mjs",
+    "test:subscribe": "node --test tests/subscribe-link-email.test.mjs",
+    "test:notices": "node --test tests/webpack-notices.test.mjs tests/committed-notices.test.mjs"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^35.0.0",
+    "bestzip": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "dependencies": {
+    "@splidejs/splide": "4.1.4",
+    "date-fns": "^4.4.0",
+    "date-fns-tz": "^3.2.0",
+    "sortablejs": "^1.15.7",
+    "fullcalendar": "^7.1.0",
+    "temporal-polyfill": "^1.0.1"
+  },
+  "allowScripts": {
+    "core-js-pure@3.48.0": true,
+    "unrs-resolver@1.12.2": true,
+    "@parcel/watcher@2.6.0": true,
+    "core-js@3.50.0": true
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

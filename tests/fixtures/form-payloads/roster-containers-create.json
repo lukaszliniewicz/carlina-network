@@ -1,0 +1,189 @@
+{
+  "form": "roster container create (groups/{group_id}/containers), body from rosterContainerPayload",
+  "method": "POST",
+  "route": "/iarf-cal/v1/groups/{group_id}/containers",
+  "cases": [
+    {
+      "name": "schedule without a contact e-mail",
+      "body": {
+        "name": "Dyżury",
+        "container_type": "schedule",
+        "period_type": null,
+        "item_name_singular": "Item",
+        "item_name_plural": "Items",
+        "name_field_label": "Title",
+        "role_fields": [
+          "Host"
+        ],
+        "guest_role_map": "",
+        "guest_start_date": null,
+        "guest_end_date": null,
+        "one_per_weekend": false,
+        "enable_courses": false,
+        "notify_on_submission": false,
+        "enable_sharing": false,
+        "regenerate_token": false,
+        "contact_email": "",
+        "reminder_hours_before": 24
+      },
+      "expect": {
+        "status": 200
+      },
+      "url": {
+        "group_id": "7"
+      }
+    },
+    {
+      "name": "schedule with a contact e-mail and guest window",
+      "body": {
+        "name": "Dyżury",
+        "container_type": "schedule",
+        "period_type": null,
+        "item_name_singular": "Item",
+        "item_name_plural": "Items",
+        "name_field_label": "Title",
+        "role_fields": [
+          "Host"
+        ],
+        "guest_role_map": "",
+        "guest_start_date": "2027-03-01",
+        "guest_end_date": "2027-03-31",
+        "one_per_weekend": false,
+        "enable_courses": false,
+        "notify_on_submission": false,
+        "enable_sharing": false,
+        "regenerate_token": false,
+        "contact_email": "duty@example.test",
+        "reminder_hours_before": 24
+      },
+      "expect": {
+        "status": 200
+      },
+      "url": {
+        "group_id": "7"
+      }
+    },
+    {
+      "name": "duty roster on a weekly cadence",
+      "body": {
+        "name": "Dyżury",
+        "container_type": "duty_roster",
+        "period_type": "weekly",
+        "item_name_singular": "Item",
+        "item_name_plural": "Items",
+        "name_field_label": "Title",
+        "role_fields": [
+          "Host"
+        ],
+        "guest_role_map": "",
+        "guest_start_date": null,
+        "guest_end_date": null,
+        "one_per_weekend": false,
+        "enable_courses": false,
+        "notify_on_submission": false,
+        "enable_sharing": false,
+        "regenerate_token": false,
+        "contact_email": "",
+        "reminder_hours_before": 24
+      },
+      "expect": {
+        "status": 200
+      },
+      "url": {
+        "group_id": "7"
+      }
+    },
+    {
+      "name": "duty roster on a monthly cadence",
+      "body": {
+        "name": "Dyżury",
+        "container_type": "roster",
+        "period_type": "monthly",
+        "item_name_singular": "Item",
+        "item_name_plural": "Items",
+        "name_field_label": "Title",
+        "role_fields": [
+          "Host"
+        ],
+        "guest_role_map": "",
+        "guest_start_date": null,
+        "guest_end_date": null,
+        "one_per_weekend": false,
+        "enable_courses": false,
+        "notify_on_submission": false,
+        "enable_sharing": false,
+        "regenerate_token": false,
+        "contact_email": "",
+        "reminder_hours_before": 24
+      },
+      "expect": {
+        "status": 200
+      },
+      "url": {
+        "group_id": "7"
+      }
+    },
+    {
+      "name": "contact e-mail not an address",
+      "body": {
+        "name": "Dyżury",
+        "container_type": "schedule",
+        "period_type": null,
+        "item_name_singular": "Item",
+        "item_name_plural": "Items",
+        "name_field_label": "Title",
+        "role_fields": [
+          "Host"
+        ],
+        "guest_role_map": "",
+        "guest_start_date": null,
+        "guest_end_date": null,
+        "one_per_weekend": false,
+        "enable_courses": false,
+        "notify_on_submission": false,
+        "enable_sharing": false,
+        "regenerate_token": false,
+        "contact_email": "duty at example",
+        "reminder_hours_before": 24
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "group_id": "7"
+      }
+    },
+    {
+      "name": "cadence outside the list",
+      "body": {
+        "name": "Dyżury",
+        "container_type": "duty_roster",
+        "period_type": "yearly",
+        "item_name_singular": "Item",
+        "item_name_plural": "Items",
+        "name_field_label": "Title",
+        "role_fields": [
+          "Host"
+        ],
+        "guest_role_map": "",
+        "guest_start_date": null,
+        "guest_end_date": null,
+        "one_per_weekend": false,
+        "enable_courses": false,
+        "notify_on_submission": false,
+        "enable_sharing": false,
+        "regenerate_token": false,
+        "contact_email": "",
+        "reminder_hours_before": 24
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "group_id": "7"
+      }
+    }
+  ]
+}

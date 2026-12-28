@@ -1,0 +1,57 @@
+{
+  "name": "p2-get-branch-session",
+  "recorded_from": "Pandrator 0.17.0 (local disposable instance, see tools/pandrator/README.md)",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/sessions/5fd9dac2-dd86-4631-9350-921100bef28d",
+    "headers": {
+      "Authorization": "<redacted>"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Cache-Control": "private, no-store",
+      "Connection": "close",
+      "Content-Length": "747",
+      "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-qYBygtv9nqnPJ07c6RM+L0lk4dMUfq6Na1kIZ2QXvW8='",
+      "Content-Type": "application/json",
+      "Etag": "\"1\"",
+      "Permissions-Policy": "camera=(), geolocation=(), microphone=(self)",
+      "Referrer-Policy": "no-referrer",
+      "Server": "waitress",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "SAMEORIGIN",
+      "X-Request-Id": "d1888cab-236a-46e4-afd1-adb4b5595cad"
+    },
+    "body": {
+      "created_at": "2026-12-14T19:34:09.205356+00:00",
+      "id": "5fd9dac2-dd86-4631-9350-921100bef28d",
+      "included_stages_json": [
+        "translate",
+        "export"
+      ],
+      "interface_mode": "simple",
+      "name": "TR-63a1 fixture source d82c6c49 — pl",
+      "project_id": "36dfbb47-5f23-4fd3-86e2-fa0fc6629ae0",
+      "purge_after": null,
+      "revision": 1,
+      "source_language": "en",
+      "status": "idle",
+      "storage_key": "e421602c-6e4c-49e2-b29d-3fc000bc30cc",
+      "target_language": "pl",
+      "translation_project": {
+        "id": "2c5d6c49-b8f3-4670-8d4e-fbfa2d483ee2",
+        "name": "TR-63a1 fixture languages d82c6c49",
+        "role": "branch",
+        "source_session_id": "6e5da4ce-24f1-407d-8f1e-ec694903e9e3",
+        "target_language": "pl"
+      },
+      "trashed_at": null,
+      "updated_at": "2026-12-14T19:34:09.205362+00:00",
+      "workflow_kind": "subtitles",
+      "workflow_preset": "custom"
+    }
+  }
+}

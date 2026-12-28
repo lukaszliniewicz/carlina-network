@@ -1,0 +1,64 @@
+/* Join in the catalogue: from thirty minutes before a session, to the course's join address. */
+.iarf-network .catalogue-join-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    /* The card's actions share one height: 44 px, a touch target. */
+    min-height: 2.75rem;
+    padding: 0.375rem 0.875rem;
+    /* A transparent border still draws in forced colours. */
+    border: 1px solid transparent;
+    border-radius: 0.375rem;
+    background: var(--iarf-appearance-action, var(--iarf-ui-primary));
+    /* The host theme gives links a more specific colour rule. */
+    color: var(--iarf-appearance-on-action, #fff) !important;
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-bold, 700);
+    line-height: 1.2;
+    text-decoration: none !important;
+    white-space: nowrap;
+}
+.iarf-network .catalogue-join-button:hover {
+    background: var(--iarf-appearance-action-hover, var(--iarf-ui-primary-dark));
+}
+.iarf-network .catalogue-join-button .iarf-icon {
+    width: 1rem;
+    height: 1rem;
+}
+.iarf-network .catalogue-live-label {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--iarf-appearance-danger, #b42318);
+    font-weight: var(--font-weight-bold, 700);
+}
+.iarf-network .catalogue-live-label::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* The upcoming session's date on a card opens that session's page. */
+.iarf-network .catalogue-next-session-link {
+    color: inherit !important;
+    text-decoration: underline !important;
+    text-decoration-thickness: 1px !important;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent) !important;
+    text-underline-offset: 0.2em;
+    position: relative;
+}
+/* The line is small print; the target reaches 24 px without moving it. */
+.iarf-network .catalogue-next-session-link::after {
+    content: '';
+    position: absolute;
+    inset: -0.3125rem -0.25rem;
+}
+.iarf-network .catalogue-next-session-link:hover,
+.iarf-network .catalogue-next-session-link:focus-visible {
+    text-decoration-color: currentColor !important;
+}

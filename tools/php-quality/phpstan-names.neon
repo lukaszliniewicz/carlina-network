@@ -1,0 +1,40 @@
+# Names check: calls to functions, classes, methods and constants that do not
+# exist, over the whole plugin at level 0. It has no baseline and ignores nothing.
+# The WordPress hook and constant rules of the main run stay in phpstan.neon.
+# The -names stubs hold declarations that only this run reads (see their headers).
+parameters:
+    phpVersion: 80300
+    level: 0
+    tmpDir: ../../.cache/phpstan-names
+    parallel:
+        maximumNumberOfProcesses: 2
+    # Inline suppressions are written for the main run's level, where they match.
+    reportUnmatchedIgnoredErrors: false
+    # The bootstrap defines these with the test host's paths, which no file matches.
+    # The calendar constants have placeholder values in the shared stub, which the main
+    # run needs; here they are dynamic, so require_once paths built from them stay unresolved.
+    dynamicConstantNames:
+        - ABSPATH
+        - WP_CONTENT_DIR
+        - WP_PLUGIN_DIR
+        - WPMU_PLUGIN_DIR
+        - WP_LANG_DIR
+        - IARF_CAL_PLUGIN_DIR
+        - IARF_CAL_PLUGIN_URL
+    bootstrapFiles:
+        - vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
+        - vendor/szepeviktor/phpstan-wordpress/bootstrap.php
+        - ../../wp-content/plugins/iarf-network/vendor/autoload.php
+    scanFiles:
+        - ../../wp-content/plugins/iarf-network/vendor/woocommerce/action-scheduler/functions.php
+        - buddypress.stub
+        - buddypress-names.stub
+        - wp-cli.stub
+        - free-library.stub
+        - free-library-names.stub
+        - other-plugins-names.stub
+        - wp-mcp-connect.stub
+        - calendar.stub
+    paths:
+        - ../../wp-content/plugins/iarf-network/inc
+        - ../../wp-content/plugins/iarf-network/iarf-network.php

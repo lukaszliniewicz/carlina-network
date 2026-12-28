@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//IARF//IARF Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:105@www.example.org
+DTSTAMP:19700101T000000Z
+DTSTART:20270202T180000Z
+DTEND:20270202T190000Z
+SUMMARY:Session 2: Ethics
+DESCRIPTION:Session page: https://www.example.org/courses/ethics/session-2/
+ \n\nRead chapter 3.
+LOCATION:Online
+URL:https://www.example.org/courses/ethics/session-2/
+END:VEVENT
+END:VCALENDAR

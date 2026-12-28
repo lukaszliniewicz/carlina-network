@@ -1,0 +1,111 @@
+{
+  "name": "s2-branch-passages-for-s3",
+  "recorded_from": "Pandrator 0.17.0 (local disposable instance, see tools/pandrator/README.md)",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/translation-branches/2857c25d-d2ab-4997-bcdd-c6cb2957b620/passages?offset=0&limit=200",
+    "headers": {
+      "Authorization": "<redacted>"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Cache-Control": "private, no-store",
+      "Connection": "close",
+      "Content-Length": "2284",
+      "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-qYBygtv9nqnPJ07c6RM+L0lk4dMUfq6Na1kIZ2QXvW8='",
+      "Content-Type": "application/json",
+      "Permissions-Policy": "camera=(), geolocation=(), microphone=(self)",
+      "Referrer-Policy": "no-referrer",
+      "Server": "waitress",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "SAMEORIGIN",
+      "X-Request-Id": "beece4df-77d5-41b2-a3ac-3ca2968555cc"
+    },
+    "body": {
+      "branch_id": "2857c25d-d2ab-4997-bcdd-c6cb2957b620",
+      "head": {
+        "artifact_id": "f2637aba-d310-476d-9ac4-0587eff7217d",
+        "attribution": null,
+        "composition_hash": null,
+        "content_hash": "b99f41d95217b1e76662cb5c15243fc22f2484e1ca16cedea2e71fcf214db7cf",
+        "created_at": "2026-12-14T19:34:09.736535+00:00",
+        "revision": 1,
+        "revision_id": "aa6fca94-cffc-4810-8583-f87e6b780e13"
+      },
+      "limit": 200,
+      "media": {
+        "artifact_id": "84650823-564d-454e-8dda-afc008b987ca",
+        "kind": "video",
+        "media_edit_revision_id": null,
+        "mime_type": "video/mp4"
+      },
+      "offset": 0,
+      "passages": [
+        {
+          "end_ms": 2000,
+          "id": "p000001",
+          "ordinal": 0,
+          "review_note": "",
+          "review_state": "clear",
+          "source_sha256": "96d4b01f1fd9fcbaebafe923a0870d88c3e78e75b6ca068e93f623cae1048494",
+          "source_text": "Hello from the source.",
+          "speaker": null,
+          "start_ms": 500,
+          "text": "Witaj ze źródła.",
+          "text_sha256": "67d67928bc38e259905d394729bbc92426cfee329ac4b033c9c195a215a27c88"
+        },
+        {
+          "end_ms": 5000,
+          "id": "p000002",
+          "ordinal": 1,
+          "review_note": "",
+          "review_state": "clear",
+          "source_sha256": "a7295052b375e15fd00eb762e47b24042ca6dd2e1d86f2e69a1a5ba7bf8c5260",
+          "source_text": "A second source line.",
+          "speaker": null,
+          "start_ms": 3000,
+          "text": "Druga linijka źródłowa.",
+          "text_sha256": "3e7e17d9de792d57757a4801d432553b59ecb801ceb2a9277d02843bcc9262fb"
+        },
+        {
+          "end_ms": 8000,
+          "id": "p000003",
+          "ordinal": 2,
+          "review_note": "",
+          "review_state": "clear",
+          "source_sha256": "6b30cf15c3efbbbfadba5d12ebf3d98fa1c0f1ebfabe6cc9fcfde9175249f00e",
+          "source_text": "The third source line.",
+          "speaker": null,
+          "start_ms": 6000,
+          "text": "Trzecia linijka źródłowa.",
+          "text_sha256": "ba7fade2e150ee42ed4e44fe84e1a19d203c2cc347cca3f258e091c0e5673cd1"
+        },
+        {
+          "end_ms": 9000,
+          "id": "p000004",
+          "ordinal": 3,
+          "review_note": "",
+          "review_state": "clear",
+          "source_sha256": "b57800f26df5dd8eb3b98bd1c191e70df1b1d7268edb81eb86c7ad66aa7b3246",
+          "source_text": "The fourth source line.",
+          "speaker": null,
+          "start_ms": 8500,
+          "text": "Czwarta linijka źródłowa.",
+          "text_sha256": "261d669fd7433da19680a1c14a4040de6d23888b009ba6c5c14490e4ed9c5875"
+        }
+      ],
+      "project_id": "2c5d6c49-b8f3-4670-8d4e-fbfa2d483ee2",
+      "session_id": "5fd9dac2-dd86-4631-9350-921100bef28d",
+      "source": {
+        "artifact_id": "1a883261-b9d4-44c8-b805-2e4aa8da71f8",
+        "content_hash": "9c4527c55aa2a8237d3d48785dcccaccf283bf2d9cafd4e246062ec4856a11f1"
+      },
+      "source_language": "en",
+      "target_language": "pl",
+      "total": 4
+    }
+  }
+}

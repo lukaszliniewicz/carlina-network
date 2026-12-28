@@ -1,0 +1,6 @@
+/* The shared heading has no space around it of its own. The rule outranks a theme's rule for headings,
+   and stands before the utilities so that a spacing class on the heading itself is heard. */
+:where(.iarf-network, .iarf-app--network, [data-iarf-app='network'])
+    .iarf-ui-heading.iarf-ui-heading {
+    margin: 0;
+}

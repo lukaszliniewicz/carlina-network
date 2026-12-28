@@ -1,0 +1,10 @@
+import { createRoot } from 'react-dom/client';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MemoryRouter } from 'react-router';
+import '../../src/index.css';
+import ActivityReplyForm from '../../src/features/activity/components/ActivityReplyForm';
+import FeedbackHost from '../../src/shared/feedback/FeedbackHost';
+import ScopedPortal from '../../src/shared/components/ScopedPortal';
+import type { Activity } from '../../src/types';
+const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
+createRoot(document.getElementById('root')!).render(<QueryClientProvider client={client}><MemoryRouter><main className="iarf-network mx-auto max-w-2xl p-4"><ActivityReplyForm rootItem={{ id: 17, component: 'activity' } as Activity} /><ScopedPortal><FeedbackHost /></ScopedPortal></main></MemoryRouter></QueryClientProvider>);

@@ -1,0 +1,56 @@
+/* The on/off switch of the settings tabs. It comes with the control, so a tab that uses one shows it. */
+.iarf-network .iarf-notify-switch {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--notify-control-border);
+    cursor: pointer;
+    transition: background-color 150ms ease;
+}
+.iarf-network .iarf-notify-switch__thumb {
+    position: absolute;
+    top: 0.1875rem;
+    left: 0.1875rem;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 9999px;
+    background: var(--notify-surface);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+    transition: transform 150ms ease;
+}
+.iarf-network .iarf-notify-switch[aria-checked='true'] {
+    background: var(--notify-action);
+}
+.iarf-network .iarf-notify-switch[aria-checked='true'] .iarf-notify-switch__thumb {
+    background: var(--notify-on-action);
+    transform: translateX(1.25rem);
+}
+.iarf-network .iarf-notify-switch:focus-visible {
+    outline: 2px solid var(--notify-focus);
+    outline-offset: 2px;
+}
+/* A disabled switch keeps an outline, so it stays visible on dark surfaces. */
+.iarf-network .iarf-notify-switch:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+.iarf-network .iarf-notify-switch:disabled[aria-checked='false'] {
+    background: var(--notify-sunken);
+    box-shadow: inset 0 0 0 1px var(--notify-control-border);
+}
+.iarf-network .iarf-notify-switch:disabled[aria-checked='false'] .iarf-notify-switch__thumb {
+    background: var(--notify-control-border);
+    box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .iarf-network .iarf-notify-switch,
+    .iarf-network .iarf-notify-switch__thumb {
+        transition: none;
+    }
+}

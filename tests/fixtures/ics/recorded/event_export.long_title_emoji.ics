@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//IARF//IARF Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:106@www.example.org
+DTSTAMP:19700101T000000Z
+DTSTART:20270505T090000Z
+DTEND:20270505T100000Z
+SUMMARY:Worship and study together Worship and study together Worship and s
+ tudy together Worship and study together Worship and study together Worshi
+ p and study together Żółw 🐢 café: ‘quoted’ éééééééééé
+ éééééééééé
+DESCRIPTION:For more details\, visit: https://www.example.org/event/long-ti
+ tle/\n\nShort text.
+LOCATION:Garden
+URL:https://www.example.org/event/long-title/
+END:VEVENT
+END:VCALENDAR

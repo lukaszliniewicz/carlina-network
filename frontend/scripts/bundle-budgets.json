@@ -1,0 +1,329 @@
+{
+    "schema": 1,
+    "sourceCommit": "e57eb02350875596dc65e5bb250e455ba37a71ea",
+    "policy": "Ceilings catch material loading regressions, not byte-level drift. Each ceiling is the measured size plus 3% (at least 2 KiB), rounded up to a KiB. When a change is meant to grow a bundle past its ceiling, set that ceiling again by the same rule in the same commit and say why in the commit message; the checker prints the value. The raw JavaScript ceilings of the three entries and the single-chunk ceiling are the original limits and stay fixed, except the shell's, raised in Network 1.1.874 for the guard against losing unsaved text, which every page needs. Gzip uses the zlib default per asset. Earlier ceilings and the reasons for each change are in this file's history.",
+    "singleJavaScriptRawBytes": 1536000,
+    "entries": {
+        "index.html": {
+            "javascript": {
+                "rawBytes": 870400,
+                "gzipBytes": 273408
+            },
+            "css": {
+                "rawBytes": 616448,
+                "gzipBytes": 65536
+            }
+        },
+        "shell.html": {
+            "javascript": {
+                "rawBytes": 568320,
+                "gzipBytes": 191488
+            },
+            "css": {
+                "rawBytes": 379904,
+                "gzipBytes": 34816
+            }
+        },
+        "early.html": {
+            "javascript": {
+                "rawBytes": 23552,
+                "gzipBytes": 12288
+            },
+            "css": {
+                "rawBytes": 0,
+                "gzipBytes": 0
+            }
+        },
+        "search.html": {
+            "javascript": {
+                "rawBytes": 102400,
+                "gzipBytes": 5120
+            },
+            "css": {
+                "rawBytes": 0,
+                "gzipBytes": 0
+            }
+        }
+    },
+    "routes": {
+        "course-view": {
+            "key": "src/features/lms/pages/CourseView/index.tsx",
+            "alreadyLoaded": ["index.html"],
+            "javascript": {
+                "rawBytes": 627712,
+                "gzipBytes": 191488
+            },
+            "css": {
+                "rawBytes": 63488,
+                "gzipBytes": 10240
+            }
+        },
+        "course-catalogue": {
+            "key": "src/features/lms/pages/CourseCatalog/index.tsx",
+            "alreadyLoaded": ["index.html"],
+            "javascript": {
+                "rawBytes": 239616,
+                "gzipBytes": 75776
+            },
+            "css": {
+                "rawBytes": 15360,
+                "gzipBytes": 4096
+            }
+        },
+        "group-discussion": {
+            "key": "src/features/groups/pages/GroupDiscussion.tsx",
+            "alreadyLoaded": ["index.html"],
+            "javascript": {
+                "rawBytes": 351232,
+                "gzipBytes": 113664
+            },
+            "css": {
+                "rawBytes": 4096,
+                "gzipBytes": 3072
+            }
+        },
+        "group-members": {
+            "key": "src/features/groups/pages/GroupMembers.tsx",
+            "alreadyLoaded": ["index.html"],
+            "javascript": {
+                "rawBytes": 164864,
+                "gzipBytes": 52224
+            },
+            "css": {
+                "rawBytes": 0,
+                "gzipBytes": 0
+            }
+        },
+        "group-notifications": {
+            "key": "src/features/groups/pages/GroupEmailSettings.tsx",
+            "alreadyLoaded": ["index.html"],
+            "javascript": {
+                "rawBytes": 142336,
+                "gzipBytes": 41984
+            },
+            "css": {
+                "rawBytes": 0,
+                "gzipBytes": 0
+            }
+        },
+        "group-library": {
+            "key": "src/features/groups/pages/GroupLibrary.tsx",
+            "alreadyLoaded": ["index.html"],
+            "javascript": {
+                "rawBytes": 146432,
+                "gzipBytes": 43008
+            },
+            "css": {
+                "rawBytes": 0,
+                "gzipBytes": 0
+            }
+        },
+        "course-management": {
+            "key": "src/features/lms/pages/CourseManagementWorkspace/index.tsx",
+            "alreadyLoaded": ["index.html"],
+            "javascript": {
+                "rawBytes": 1161216,
+                "gzipBytes": 355328
+            },
+            "css": {
+                "rawBytes": 10240,
+                "gzipBytes": 5120
+            }
+        },
+        "text-editor": {
+            "key": "src/features/lms/pages/textEditor/PageEditorScreen.tsx",
+            "alreadyLoaded": [
+                "index.html",
+                "src/features/lms/pages/CourseManagementWorkspace/index.tsx"
+            ],
+            "javascript": {
+                "rawBytes": 97280,
+                "gzipBytes": 33792
+            },
+            "css": {
+                "rawBytes": 22528,
+                "gzipBytes": 6144
+            }
+        },
+        "translation-target-settings": {
+            "key": "src/features/lms/pages/CourseWizard/components/TranslationTargetSettings.tsx",
+            "alreadyLoaded": [
+                "index.html",
+                "src/features/lms/pages/CourseManagementWorkspace/index.tsx"
+            ],
+            "javascript": {
+                "rawBytes": 7168,
+                "gzipBytes": 4096
+            },
+            "css": {
+                "rawBytes": 0,
+                "gzipBytes": 0
+            }
+        },
+        "subtitle-workspace": {
+            "key": "src/features/lms/pages/CourseWizard/components/SubtitleWorkspace.tsx",
+            "alreadyLoaded": [
+                "index.html",
+                "src/features/lms/pages/CourseManagementWorkspace/index.tsx"
+            ],
+            "javascript": {
+                "rawBytes": 22528,
+                "gzipBytes": 8192
+            },
+            "css": {
+                "rawBytes": 0,
+                "gzipBytes": 0
+            }
+        },
+        "translation-invitation-panel": {
+            "key": "src/features/lms/pages/CourseWizard/components/TranslationInvitationPanel.tsx",
+            "alreadyLoaded": [
+                "index.html",
+                "src/features/lms/pages/CourseManagementWorkspace/index.tsx"
+            ],
+            "javascript": {
+                "rawBytes": 11264,
+                "gzipBytes": 4096
+            },
+            "css": {
+                "rawBytes": 0,
+                "gzipBytes": 0
+            }
+        },
+        "push-registration": {
+            "key": "src/shared/push/registerPushDevice.ts",
+            "alreadyLoaded": ["index.html"],
+            "javascript": {
+                "rawBytes": 6144,
+                "gzipBytes": 4096
+            },
+            "css": {
+                "rawBytes": 0,
+                "gzipBytes": 0
+            }
+        },
+        "translation-media-manager": {
+            "key": "src/features/lms/pages/CourseWizard/components/TranslationMediaManager.tsx",
+            "alreadyLoaded": ["index.html"],
+            "javascript": {
+                "rawBytes": 193536,
+                "gzipBytes": 58368
+            },
+            "css": {
+                "rawBytes": 0,
+                "gzipBytes": 0
+            }
+        },
+        "member-profile": {
+            "key": "src/features/directory/components/member-tabs/MemberProfile.tsx",
+            "alreadyLoaded": ["index.html"],
+            "javascript": {
+                "rawBytes": 167936,
+                "gzipBytes": 50176
+            },
+            "css": {
+                "rawBytes": 7168,
+                "gzipBytes": 4096
+            }
+        },
+        "member-activity": {
+            "key": "src/features/directory/components/member-tabs/MemberActivity.tsx",
+            "alreadyLoaded": ["index.html"],
+            "javascript": {
+                "rawBytes": 320512,
+                "gzipBytes": 98304
+            },
+            "css": {
+                "rawBytes": 4096,
+                "gzipBytes": 3072
+            }
+        },
+        "member-groups": {
+            "key": "src/features/directory/components/member-tabs/MemberGroups.tsx",
+            "alreadyLoaded": ["index.html"],
+            "javascript": {
+                "rawBytes": 154624,
+                "gzipBytes": 44032
+            },
+            "css": {
+                "rawBytes": 0,
+                "gzipBytes": 0
+            }
+        },
+        "member-friends": {
+            "key": "src/features/directory/components/member-tabs/MemberFriends.tsx",
+            "alreadyLoaded": ["index.html"],
+            "javascript": {
+                "rawBytes": 151552,
+                "gzipBytes": 47104
+            },
+            "css": {
+                "rawBytes": 0,
+                "gzipBytes": 0
+            }
+        },
+        "member-bookmarks": {
+            "key": "src/features/directory/components/member-tabs/MemberLibrary.tsx",
+            "alreadyLoaded": ["index.html"],
+            "javascript": {
+                "rawBytes": 139264,
+                "gzipBytes": 40960
+            },
+            "css": {
+                "rawBytes": 0,
+                "gzipBytes": 0
+            }
+        },
+        "member-meetings": {
+            "key": "src/features/directory/components/member-tabs/MemberMeetings.tsx",
+            "alreadyLoaded": ["index.html"],
+            "javascript": {
+                "rawBytes": 237568,
+                "gzipBytes": 73728
+            },
+            "css": {
+                "rawBytes": 5120,
+                "gzipBytes": 3072
+            }
+        },
+        "member-notifications": {
+            "key": "src/features/directory/components/member-tabs/MemberNotifications.tsx",
+            "alreadyLoaded": ["index.html"],
+            "javascript": {
+                "rawBytes": 144384,
+                "gzipBytes": 43008
+            },
+            "css": {
+                "rawBytes": 0,
+                "gzipBytes": 0
+            }
+        },
+        "member-settings": {
+            "key": "src/features/directory/components/member-tabs/MemberPrivacySettings.tsx",
+            "alreadyLoaded": ["index.html"],
+            "javascript": {
+                "rawBytes": 153600,
+                "gzipBytes": 47104
+            },
+            "css": {
+                "rawBytes": 11264,
+                "gzipBytes": 4096
+            }
+        },
+        "member-profile-editor": {
+            "key": "src/features/directory/components/member-tabs/MemberEditProfile.tsx",
+            "alreadyLoaded": [
+                "index.html",
+                "src/features/directory/components/member-tabs/MemberProfile.tsx"
+            ],
+            "javascript": {
+                "rawBytes": 33792,
+                "gzipBytes": 13312
+            },
+            "css": {
+                "rawBytes": 8192,
+                "gzipBytes": 4096
+            }
+        }
+    }
+}

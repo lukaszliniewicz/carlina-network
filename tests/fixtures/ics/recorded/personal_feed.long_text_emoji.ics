@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Generic Community//Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Fixture calendar
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:member17@example.org
+DTSTAMP:19700101T000000Z
+SEQUENCE:0
+DTSTART:20270808T070000Z
+DTEND:20270808T080000Z
+SUMMARY:Worship and study together Worship and study together Worship and s
+ tudy together Worship and study together Worship and study together Worshi
+ p and study together Żółw 🐢 café: ‘quoted’ éééééééééé
+ éééééééééé
+DESCRIPTION:Line one\nline two\, with\; semicolons \\ and emoji 🎵\n\nhtt
+ ps://www.example.org/event/long/
+LOCATION:Café & garden\, Kraków
+URL:https://www.example.org/event/long/
+CATEGORIES:Worship\, music
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,85 @@
+{
+  "form": "member profile fields (members/{id}/profile), as updateMemberProfile sends them",
+  "method": "POST",
+  "route": "/iarf/v1/members/{id}/profile",
+  "cases": [
+    {
+      "name": "profile fields with visibility and tokens",
+      "body": {
+        "fields": {
+          "bio": "Krótko o mnie",
+          "city": "Kraków"
+        },
+        "visibility": {
+          "bio": "members"
+        },
+        "catalogue_revision": "af26fc9f0d9e65175b51dcf1f6129678d3bf451bdce229287bb65dec207a6be1",
+        "native_signature": "ef89fa862b6f793c1a4915c4616d87c50086d46ba4791cc978412fb184c91c5f"
+      },
+      "expect": {
+        "status": 200
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "profile fields without tokens",
+      "body": {
+        "fields": {
+          "bio": "Krótko o mnie"
+        }
+      },
+      "expect": {
+        "status": 200
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "fields sent as text",
+      "body": {
+        "fields": "bio"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "fields missing",
+      "body": {
+        "visibility": {
+          "bio": "members"
+        }
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_missing_callback_param"
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "catalogue revision sent as null",
+      "body": {
+        "fields": {
+          "bio": "x"
+        },
+        "catalogue_revision": null
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "7"
+      }
+    }
+  ]
+}

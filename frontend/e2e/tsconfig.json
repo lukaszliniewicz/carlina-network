@@ -1,0 +1,28 @@
+{
+    // Type-checks the end-to-end files that CI runs, and what they import. It runs
+    // after the app check in "npm run typecheck".
+    //
+    // Left out: tests/lms-media-delivery.spec.ts, which CI runs through test:lms-playback
+    // but which has 64 type errors in element typing, and the specs that no CI step runs.
+    // docs/TEST_AND_QUALITY_MAP.md lists both groups with their reasons.
+    "extends": "../tsconfig.json",
+    "compilerOptions": {
+        "lib": ["ES2022", "DOM", "DOM.Iterable"]
+    },
+    "include": [
+        "playwright.config.ts",
+        "playwright.reliability.config.ts",
+        "appearance.config.ts",
+        "vite.config.ts",
+        "vite.appearance.config.ts",
+        "tests/course-workspace.smoke.spec.ts",
+        "tests/sidebar-performance.spec.ts",
+        "tests/translation-draft.spec.ts",
+        "tests/learning-telemetry.spec.ts",
+        "tests/push-reconciliation.spec.ts",
+        "tests/translations.spec.ts",
+        "tests/appearance-meetings.spec.ts",
+        "tests/appearance-controls.spec.ts",
+        "tests/meeting-poll.spec.ts"
+    ]
+}

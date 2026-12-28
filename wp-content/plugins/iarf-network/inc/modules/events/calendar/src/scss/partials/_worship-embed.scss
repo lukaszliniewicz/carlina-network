@@ -1,0 +1,399 @@
+// Embedded worship scope.
+//
+// The containing page owns the shared search/organisation/category filters.
+// Calendar keeps its native view/date/timezone controls and personal actions;
+// bulk subscription and event-creation controls are not exposed here.
+
+.iarf-cal-container[data-iarf-cal-embedded="1"] {
+    .iarf-cal-action-buttons,
+    .iarf-cal-filter-row,
+    .iarf-cal-active-filters,
+    .iarf-cal-load-past,
+    .iarf-cal-notification-btn {
+        display: none !important;
+    }
+
+    .iarf-cal-action-display-row {
+        justify-content: flex-end;
+    }
+
+    // Shared worship URL state is calendar|list. Cards is not a supported
+    // embedded state, so do not expose an action that cannot round-trip.
+    .iarf-cal-view-btn[data-view="cards"] {
+        display: none !important;
+    }
+
+    // One compact indicator, with direct links to the existing timezone
+    // chooser and the event's original zone. The detailed native announcement
+    // is intentionally not rendered for this embedded scope.
+    .iarf-cal-embedded-timezone {
+        align-items: center;
+        color: var(--color-text-muted);
+        display: flex;
+        flex-wrap: wrap;
+        font-size: 13px;
+        gap: 6px 12px;
+        margin: 0 0 12px;
+
+        > .iarf-cal-icon {
+            color: var(--color-primary);
+        }
+
+        .iarf-cal-embedded-tz-name {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        .iarf-cal-link-btn {
+            white-space: nowrap;
+        }
+    }
+}
+
+// Embedded worship is the only scope where the FullCalendar palette is
+// expected to follow the containing v1 appearance in dark mode. The classic
+// theme only switches its own palette through [data-color-scheme="dark"], so
+// map every neutral role to the existing Calendar tokens here.
+.iarf-cal-container[data-iarf-cal-embedded="1"][data-iarf-cal-preset="worship"] {
+    #iarf-fullcalendar {
+        --fc-classic-background: var(--color-white);
+        --fc-classic-faint: var(--color-bg-alt);
+        --fc-classic-muted: var(--color-bg-alt);
+        --fc-classic-strong: var(--color-border);
+        --fc-classic-foreground: var(--color-text);
+        --fc-classic-faint-foreground: var(--color-text-muted);
+        --fc-classic-muted-foreground: var(--color-text-muted);
+        --fc-classic-border: var(--color-border);
+        --fc-classic-strong-border: var(--color-border);
+        --fc-classic-button: var(--color-bg-alt);
+        --fc-classic-button-border: var(--color-border);
+        --fc-classic-button-strong: var(--color-primary-subtle);
+        --fc-classic-button-strong-border: var(--color-primary-light);
+        --fc-classic-button-foreground: var(--color-text);
+        --fc-classic-button-outline: var(--color-primary-light);
+        --fc-classic-primary: var(--color-primary);
+        --fc-classic-primary-foreground: var(--color-text-on-primary);
+        --fc-classic-event: var(--color-primary);
+        --fc-classic-event-contrast: var(--color-text-on-primary);
+        --fc-classic-highlight: var(--color-primary-subtle);
+        --fc-classic-today: var(--color-primary-subtle);
+        --fc-classic-now: var(--color-danger);
+
+        .fc,
+        .fc .fc-scrollgrid,
+        .fc .fc-scrollgrid-section > td,
+        .fc .fc-daygrid-body,
+        .fc .fc-daygrid-day,
+        .fc .fc-daygrid-day-frame,
+        .fc .fc-timegrid-slot,
+        .fc .fc-timegrid-col,
+        .fc .fc-timegrid-axis {
+            background-color: var(--fc-classic-background);
+            color: var(--fc-classic-foreground);
+        }
+
+        .fc-theme-standard td,
+        .fc-theme-standard th,
+        .fc-theme-standard .fc-scrollgrid {
+            border-color: var(--fc-classic-border);
+        }
+
+        .fc .fc-col-header-cell {
+            background-color: var(--fc-classic-faint);
+        }
+
+        .fc .fc-col-header-cell-cushion,
+        .fc .fc-daygrid-day-number,
+        .fc .fc-timegrid-slot-label-cushion {
+            color: var(--fc-classic-foreground);
+        }
+
+        .fc .fc-day-today {
+            background-color: var(--fc-classic-today) !important;
+        }
+
+        .fc .fc-day-other .fc-daygrid-day-top {
+            opacity: 0.55;
+        }
+
+        .fc .fc-button {
+            background-color: var(--fc-classic-button);
+            border-color: var(--fc-classic-button-border);
+            color: var(--fc-classic-button-foreground);
+        }
+
+        .fc .fc-button:hover,
+        .fc .fc-button:focus-visible {
+            background-color: var(--fc-classic-button-strong);
+            border-color: var(--fc-classic-button-strong-border);
+            color: var(--fc-classic-button-foreground);
+        }
+
+        .fc .fc-button-primary:not(:disabled).fc-button-active,
+        .fc .fc-button-primary:not(:disabled):active {
+            background-color: var(--fc-classic-primary);
+            border-color: var(--fc-classic-primary);
+            color: var(--fc-classic-primary-foreground);
+        }
+
+        .fc .fc-toolbar-title,
+        .iarf-fc-toolbar-title {
+            color: var(--fc-classic-foreground);
+        }
+
+        // FullCalendar 7 sets --fc-event-contrast-color on .iarf-fc-event.
+        // Keep the custom inner time/title markup on that contrast role rather
+        // than inheriting the legacy hardcoded white from the base stylesheet.
+        .iarf-fc-event-main {
+            color: var(
+                --fc-event-contrast-color,
+                var(--color-text-on-primary)
+            );
+        }
+
+        .iarf-fc-event-main .iarf-fc-event-time,
+        .iarf-fc-event-main .iarf-fc-event-title {
+            color: inherit;
+        }
+
+        .fc .fc-daygrid-more-link,
+        .iarf-fc-more-link {
+            color: var(--fc-classic-muted-foreground);
+        }
+    }
+}
+
+.iarf-cal-embedded-status {
+    margin: 16px 0;
+    padding: 14px 16px;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-alt);
+    font-size: 14px;
+
+    &.is-error {
+        border-color: var(--color-error, var(--color-border));
+    }
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.iarf-cal-worship-catalogue {
+    margin-top: 24px;
+
+    .iarf-cal-worship-offering {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 12px 0;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .iarf-cal-worship-catalogue-link,
+    .iarf-cal-worship-offering-title {
+        font-weight: 600;
+        color: var(--color-link);
+        text-decoration: none;
+    }
+
+    .iarf-cal-worship-catalogue-link:hover {
+        color: var(--color-link-hover);
+        text-decoration: underline;
+    }
+
+    .iarf-cal-worship-offering-meta {
+        font-size: 13px;
+        color: var(--color-text-muted, var(--color-text));
+    }
+
+    .iarf-cal-worship-catalogue-back {
+        align-self: flex-start;
+        margin-top: 4px;
+        font-size: 13px;
+        color: var(--color-link);
+    }
+
+    .iarf-cal-worship-catalogue-back:hover {
+        color: var(--color-link-hover);
+    }
+}
+
+// A date list is the default worship view. Keep the existing Calendar visual
+// language, with compact text rows and no image placeholders or dead filters.
+.iarf-cal-container[data-iarf-cal-embedded="1"][data-iarf-cal-preset="worship"] {
+    .iarf-cal-results {
+        position: relative;
+    }
+
+    .iarf-cal-loading.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 112px;
+        padding: 24px;
+        background: var(--color-white);
+    }
+
+    .iarf-cal-content[aria-busy="true"] {
+        opacity: 0.45;
+    }
+
+    .iarf-cal-view-btn {
+        gap: 7px;
+        min-height: 40px;
+    }
+
+    .iarf-cal-worship-list-summary {
+        margin: 0 0 12px;
+        color: var(--color-text-muted);
+        font-size: 13px;
+    }
+
+    .iarf-cal-list-item {
+        align-items: flex-start;
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .iarf-cal-list-item:nth-child(even) {
+        background: var(--color-bg-alt);
+    }
+
+    .iarf-cal-list-date-block {
+        flex-basis: 58px;
+
+        .year {
+            color: var(--color-text-muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+    }
+
+    .iarf-cal-list-title {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        line-height: 1.4;
+        order: -1;
+    }
+
+    .iarf-cal-list-title-button {
+        display: inline;
+        background: none;
+        border: 0;
+        border-radius: 2px;
+        padding: 0;
+        margin: 0;
+        color: var(--color-text);
+        font: inherit;
+        text-align: start;
+        cursor: pointer;
+
+        &:hover {
+            color: var(--color-link-hover);
+            text-decoration: underline;
+        }
+    }
+
+    .iarf-cal-list-meta {
+        gap: 6px 14px;
+        line-height: 1.5;
+
+        span {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .iarf-cal-organiser-inline-list {
+            flex-wrap: wrap;
+        }
+    }
+
+    .iarf-cal-list-icon-actions {
+        button,
+        a {
+            min-width: 36px;
+            min-height: 36px;
+        }
+    }
+
+    .iarf-cal-worship-list-more {
+        display: flex;
+        justify-content: center;
+        padding-top: 16px;
+    }
+
+    .iarf-cal-load-more-worship-btn,
+    .iarf-cal-retry-btn {
+        min-height: 40px;
+        padding: 8px 14px;
+        border: 1px solid var(--color-border);
+        border-radius: 4px;
+        background: var(--color-white);
+        color: var(--color-text);
+        font: inherit;
+        cursor: pointer;
+
+        &:hover {
+            background: var(--color-primary-subtle);
+            border-color: var(--color-primary);
+        }
+
+        &:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+    }
+
+    .iarf-cal-embedded-status:not([hidden]) {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 0;
+    }
+
+    .iarf-cal-list-title-button:focus-visible,
+    .iarf-cal-view-btn:focus-visible,
+    .iarf-cal-list-icon-actions button:focus-visible,
+    .iarf-cal-list-icon-actions a:focus-visible,
+    .iarf-cal-load-more-worship-btn:focus-visible,
+    .iarf-cal-retry-btn:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 3px;
+    }
+
+    @media (max-width: 768px) {
+        .iarf-cal-list-item {
+            display: grid;
+            grid-template-columns: 48px minmax(0, 1fr);
+            gap: 10px 14px;
+            padding: 14px 12px;
+        }
+
+        .iarf-cal-list-date-block {
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .iarf-cal-list-actions {
+            grid-column: 2;
+            border: 0;
+            padding: 0;
+            margin: 0;
+            justify-content: flex-start;
+        }
+
+        .iarf-cal-list-icon-actions {
+            margin-left: 0;
+
+            button,
+            a {
+                min-width: 40px;
+                min-height: 40px;
+            }
+        }
+    }
+}

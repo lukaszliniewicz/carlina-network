@@ -1,0 +1,74 @@
+/* What is to do, as plain rows with a hairline between them; the date and the action keep their own columns. */
+.iarf-network .my-course-work-list {
+    margin: 1rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--catalogue-border);
+    list-style: none;
+}
+.iarf-network .my-course-work-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.125rem 1rem;
+    min-height: 3.5rem;
+    padding: 0.75rem 0.25rem;
+    border-bottom: 1px solid var(--catalogue-border);
+    color: var(--catalogue-text);
+    text-decoration: none;
+}
+.iarf-network .my-course-work-row:hover {
+    background: var(--catalogue-muted-surface);
+}
+.iarf-network .my-course-work-row:focus-visible {
+    outline: 2px solid var(--iarf-ui-primary);
+    outline-offset: -2px;
+}
+.iarf-network .my-course-work-what {
+    min-width: 0;
+}
+.iarf-network .my-course-work-title,
+.iarf-network .my-course-work-course {
+    display: block;
+    overflow-wrap: anywhere;
+}
+.iarf-network .my-course-work-title {
+    font-weight: 600;
+    line-height: 1.4;
+}
+.iarf-network .my-course-work-course,
+.iarf-network .my-course-work-due {
+    color: var(--catalogue-muted);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
+.iarf-network .my-course-work-due {
+    grid-row: 2;
+    grid-column: 1;
+}
+.iarf-network .my-course-work-due.is-soon {
+    color: var(--iarf-appearance-danger, #b42318);
+    font-weight: 600;
+}
+.iarf-network .my-course-work-action {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    color: var(--iarf-ui-primary);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-align: end;
+}
+@media (min-width: 768px) {
+    .iarf-network .my-course-work-row {
+        grid-template-columns: minmax(0, 1fr) 15rem 9rem;
+        gap: 1.5rem;
+        padding-inline: 0.5rem;
+    }
+    .iarf-network .my-course-work-due {
+        grid-row: 1;
+        grid-column: 2;
+    }
+    .iarf-network .my-course-work-action {
+        grid-row: 1;
+        grid-column: 3;
+    }
+}

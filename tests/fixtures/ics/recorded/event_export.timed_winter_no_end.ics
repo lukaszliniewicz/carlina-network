@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//IARF//IARF Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:104@www.example.org
+DTSTAMP:19700101T000000Z
+DTSTART:20270110T170000Z
+DTEND:20270110T180000Z
+SUMMARY:Evening prayer
+DESCRIPTION:For more details\, visit: https://www.example.org/event/evening
+ -prayer/\n\n
+LOCATION:Hall\, Poland
+URL:https://www.example.org/event/evening-prayer/
+END:VEVENT
+END:VCALENDAR

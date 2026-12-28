@@ -1,0 +1,118 @@
+{
+  "form": "group page create (groups/{id}/pages), as createGroupPage sends it",
+  "method": "POST",
+  "route": "/iarf/v1/groups/{id}/pages",
+  "cases": [
+    {
+      "name": "standard page as a draft",
+      "body": {
+        "title": "Zasady współpracy",
+        "content": "<p>Krótki tekst.</p>",
+        "code_mode": false,
+        "parent_id": 0,
+        "page_type": "standard",
+        "custom_link": "",
+        "status": "draft"
+      },
+      "expect": {
+        "status": 200
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "standard page with a navigation slug",
+      "body": {
+        "title": "Zasady współpracy",
+        "content": "<p>Krótki tekst.</p>",
+        "code_mode": false,
+        "parent_id": 0,
+        "page_type": "standard",
+        "custom_link": "",
+        "status": "publish",
+        "navigation_slug": "zasady"
+      },
+      "expect": {
+        "status": 200
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "link page",
+      "body": {
+        "title": "Zasady współpracy",
+        "content": "",
+        "code_mode": false,
+        "parent_id": 0,
+        "page_type": "link",
+        "custom_link": "https://example.test/strona",
+        "status": "publish"
+      },
+      "expect": {
+        "status": 200
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "page type outside the list",
+      "body": {
+        "title": "Zasady współpracy",
+        "content": "<p>Krótki tekst.</p>",
+        "code_mode": false,
+        "parent_id": 0,
+        "page_type": "table",
+        "custom_link": "",
+        "status": "publish"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "parent sent as null",
+      "body": {
+        "title": "Zasady współpracy",
+        "content": "<p>Krótki tekst.</p>",
+        "code_mode": false,
+        "parent_id": null,
+        "page_type": "standard",
+        "custom_link": "",
+        "status": "publish"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "title missing",
+      "body": {
+        "content": "<p>Krótki tekst.</p>",
+        "code_mode": false,
+        "parent_id": 0,
+        "page_type": "standard",
+        "custom_link": "",
+        "status": "publish"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_missing_callback_param"
+      },
+      "url": {
+        "id": "7"
+      }
+    }
+  ]
+}

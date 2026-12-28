@@ -1,0 +1,50 @@
+{
+  "form": "activity-reply",
+  "method": "POST",
+  "route": "/iarf/v1/activity",
+  "cases": [
+    {
+      "name": "reply in a group topic with an attachment and an audience",
+      "body": {
+        "content": "<p>Odpowiedź: it's \\ 😀 &lt;3</p>",
+        "type": "activity_comment",
+        "primary_item_id": 1201,
+        "secondary_item_id": 1204,
+        "component": "groups",
+        "attachments": [{ "attachment_id": 18, "url": "https://example.test/files/notes.pdf", "name": "notatki.pdf" }],
+        "notification_subject": "Re: it's \\ 😀",
+        "notification_audience": { "mode": "except", "user_ids": [7] }
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "type": "activity_comment",
+          "content": "<p>Odpowiedź: it's \\ 😀 &lt;3</p>",
+          "primary_item_id": 1201,
+          "secondary_item_id": 1204,
+          "notification_subject": "Re: it's \\ 😀"
+        }
+      }
+    },
+    {
+      "name": "reply to the post itself with the optional fields left empty",
+      "body": {
+        "content": "<p>Dziękuję!</p>",
+        "type": "activity_comment",
+        "primary_item_id": 1201,
+        "secondary_item_id": 1201,
+        "component": "activity",
+        "attachments": []
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "type": "activity_comment",
+          "content": "<p>Dziękuję!</p>",
+          "primary_item_id": 1201,
+          "secondary_item_id": 1201
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1920 @@
+.iarf-network .iarf-course-item-frame {
+    max-width: none;
+    padding: 0;
+}
+/* The course's tokens, also on the Contents sheet, which is portalled out of the shell. */
+.iarf-network .iarf-course-view-shell,
+.iarf-network .course-outline-sheet {
+    --course-surface: var(--iarf-color-surface, var(--iarf-ui-surface));
+    --course-muted-surface: var(--iarf-ui-surface-muted);
+    --course-text: var(--iarf-ui-text);
+    --course-muted: var(--iarf-ui-muted);
+    --course-border: var(--iarf-ui-border);
+    /* The site's own column (the theme's header and footer: 1400 px with 2 rem padding), so a
+       course's banner text, tabs and body line up with the logo and the footer. */
+    --course-column: 1400px;
+    --course-gutter: clamp(1.25rem, 3.5vw, 2rem);
+    /* Running text keeps a reading measure inside a wider column. */
+    --course-measure: 46rem;
+}
+.iarf-network .iarf-course-view-shell {
+    background: var(--course-surface);
+    color: var(--course-text);
+    border: 0 !important;
+    border-radius: 0;
+    box-shadow: none;
+}
+.iarf-network .course-page-header,
+.iarf-network .course-page-tabs {
+    background: var(--course-surface);
+}
+.iarf-network .course-page-toolbar {
+    position: relative;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    min-height: 4rem;
+    padding: 0.625rem
+        max(var(--course-gutter), calc((100% - var(--course-column)) / 2 + var(--course-gutter)));
+    border-bottom: 1px solid var(--course-border);
+}
+.iarf-network .course-page-utilities,
+.iarf-network .course-timezone,
+.iarf-network .course-timezone-picker,
+.iarf-network .course-back-link,
+.iarf-network .course-utility-button,
+.iarf-network .course-manager-action,
+.iarf-network .course-cover-settings > summary,
+.iarf-network .course-cover-control {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.iarf-network .course-page-utilities {
+    min-width: 0;
+    grid-column: 3;
+    justify-content: flex-end;
+    gap: 0.25rem;
+}
+.iarf-network .course-back-link,
+.iarf-network .course-utility-button,
+.iarf-network .course-manager-action,
+.iarf-network .course-cover-settings > summary {
+    min-height: 2.5rem;
+    color: var(--course-text);
+    font-size: 0.8125rem;
+    font-weight: var(--font-weight-medium, 500);
+    line-height: 1.25;
+    text-decoration: none;
+}
+.iarf-network .course-back-link {
+    color: var(--course-muted);
+}
+.iarf-network .course-utility-button {
+    justify-content: center;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 0.375rem;
+    background: transparent;
+}
+.iarf-network .course-utility-button--icon {
+    flex-shrink: 0;
+    width: 2.5rem;
+    padding: 0;
+}
+.iarf-network .course-share-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+}
+.iarf-network .course-language-control {
+    min-width: 0;
+    max-width: 14rem;
+}
+/* Calendar and tour say what they are where the row has room, and keep their icons below that. */
+.iarf-network .course-utility-button--worded > span {
+    white-space: nowrap;
+}
+@media (max-width: 1199px) {
+    .iarf-network .course-utility-button--worded {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        padding: 0;
+    }
+    .iarf-network .course-utility-button--worded > span {
+        display: none;
+    }
+}
+.iarf-network .course-language-control > .course-language-code {
+    display: none;
+}
+.iarf-network .course-language-control > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.iarf-network .course-utility-button:hover,
+.iarf-network .course-manager-action:hover,
+.iarf-network .course-cover-settings > summary:hover {
+    background: var(--course-muted-surface);
+}
+.iarf-network .course-page-toolbar .iarf-icon,
+.iarf-network .course-hero-meta .iarf-icon,
+.iarf-network .course-session-outline .iarf-icon {
+    display: block;
+    flex-shrink: 0;
+}
+.iarf-network .course-page-toolbar .iarf-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+.iarf-network .course-utility-button--icon {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+}
+.iarf-network .course-timezone {
+    grid-column: 2;
+    justify-self: end;
+    color: var(--course-muted);
+    font-size: 0.75rem;
+}
+.iarf-network .course-timezone-label {
+    white-space: nowrap;
+    margin: 0;
+}
+.iarf-network .course-timezone-input {
+    width: 15rem;
+    height: 2.5rem;
+    padding: 0.5rem 1.75rem 0.5rem 0.5rem;
+    border: 0;
+    border-radius: 0.375rem;
+    background: transparent;
+    color: var(--course-text);
+    font-size: 0.75rem;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+}
+.iarf-network .course-timezone-input:hover {
+    background: var(--course-muted-surface);
+}
+.iarf-network .course-manager-menu {
+    position: relative;
+}
+.iarf-network .course-manager-panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    width: min(22rem, calc(100vw - 2.5rem));
+    max-height: 70dvh;
+    overflow-y: auto;
+    padding: 0.75rem;
+    border: 1px solid var(--course-border);
+    border-radius: 0.75rem;
+    background: var(--course-surface);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 15%);
+}
+.iarf-network .course-manager-panel[hidden] {
+    display: none;
+}
+.iarf-network .course-manager-panel .course-manager-action,
+.iarf-network .course-manager-panel .course-manager-action:visited,
+.iarf-network .course-manager-panel .course-manager-action:hover,
+.iarf-network .course-manager-panel .course-cover-settings > summary {
+    /* The host theme gives prose links a more specific color rule. */
+    color: var(--course-text) !important;
+}
+.iarf-network .course-manager-heading {
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    color: var(--course-muted);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.iarf-network .course-manager-action,
+.iarf-network .course-cover-settings > summary {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    gap: 0.75rem;
+    border-radius: 0.375rem;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+}
+.iarf-network .course-cover-settings {
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--course-border);
+}
+.iarf-network .course-cover-settings > summary {
+    list-style: none;
+}
+.iarf-network .course-cover-settings > summary::-webkit-details-marker {
+    display: none;
+}
+.iarf-network .course-cover-settings > summary > .iarf-icon:last-child {
+    margin-left: auto;
+}
+.iarf-network .course-cover-settings-panel {
+    padding: 0.75rem;
+}
+.iarf-network .course-cover-settings-panel label {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding-block: 0.4rem;
+    font-size: 0.8125rem;
+}
+.iarf-network .course-cover-settings-panel label.course-cover-fit-field {
+    display: block;
+}
+.iarf-network .course-cover-settings-panel button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+.iarf-network .course-cover-control {
+    justify-content: center;
+    min-height: 2.25rem;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--course-border);
+    border-radius: 0.375rem;
+    color: var(--course-text);
+    background: var(--course-surface);
+    font-size: 0.75rem;
+}
+.iarf-network .course-hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 20rem;
+    background: var(--course-muted-surface);
+}
+.iarf-network .course-hero--header {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+.iarf-network .course-hero-media,
+.iarf-network .course-hero-scrim {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+.iarf-network .course-hero-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.iarf-network .course-hero-scrim {
+    background:
+        linear-gradient(90deg, rgb(0 0 0 / 76%), rgb(0 0 0 / 12%)),
+        linear-gradient(0deg, rgb(0 0 0 / 55%), transparent 85%);
+}
+.iarf-network .course-hero-content {
+    width: 100%;
+    max-width: var(--course-column);
+    margin-inline: auto;
+    padding: 5rem var(--course-gutter) 3rem;
+}
+.iarf-network .course-hero-title {
+    max-width: 25ch;
+    margin: 0;
+    font-family: var(--iarf-ui-font-heading);
+    font-size: clamp(2rem, 3.6vw, 4rem);
+    font-weight: var(--font-weight-heading, 500);
+    line-height: 1.12;
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+}
+.iarf-network .course-hero-eyebrow {
+    font-size: 0.6875rem;
+    font-weight: var(--font-weight-bold, 700);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+.iarf-network .course-hero--compact {
+    min-height: 0;
+}
+.iarf-network .course-hero--compact .course-hero-content {
+    padding-block: 1.5rem;
+}
+.iarf-network .course-hero--compact .course-hero-title {
+    max-width: 40ch;
+    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    line-height: 1.2;
+}
+.iarf-network .course-recording-placeholder {
+    background: var(--course-muted-surface);
+    border-color: var(--course-border);
+    color: var(--course-muted);
+}
+.iarf-network .course-recording-plan-note,
+.iarf-network .course-recording-summary {
+    color: var(--course-muted);
+}
+.iarf-network .course-recording-summary {
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+.iarf-network .course-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    font-size: 0.8125rem;
+    color: var(--course-muted);
+}
+.iarf-network .course-hero-meta > span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.iarf-network .course-hero--image:not(.course-hero--split) .course-hero-title,
+.iarf-network .course-hero--image:not(.course-hero--split) .course-hero-eyebrow,
+.iarf-network .course-hero--image:not(.course-hero--split) .course-hero-meta,
+.iarf-network .course-hero--image:not(.course-hero--split) .course-hero-caption {
+    color: #fff !important;
+}
+.iarf-network .course-hero-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: 1.75rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgb(255 255 255 / 35%);
+    font-size: 0.875rem;
+}
+.iarf-network .course-hero-caption > span {
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: var(--font-weight-bold, 700);
+}
+/* Split preserves the complete artwork beside the title. */
+.iarf-network .course-hero--split {
+    display: grid;
+    grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+    background: var(--course-surface);
+}
+.iarf-network .course-hero--split .course-hero-media {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    grid-column: 2;
+    grid-row: 1;
+    background: var(--course-muted-surface);
+}
+.iarf-network .course-hero--split .course-hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.iarf-network .course-hero--split .course-hero-content {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    padding-block: 3rem;
+}
+.iarf-network .course-hero--split .course-hero-caption {
+    border-color: var(--course-border);
+    color: var(--course-muted);
+}
+.iarf-network .course-page-tabs {
+    width: 100%;
+    max-width: var(--course-column);
+    margin-inline: auto;
+    padding: 0.75rem var(--course-gutter) 0;
+}
+.iarf-network .course-page-tabs a {
+    text-decoration: none;
+}
+.iarf-network .course-content-layout {
+    width: 100%;
+    max-width: var(--course-column);
+    margin-inline: auto;
+    gap: 2.5rem;
+    padding: 2.75rem var(--course-gutter) 0;
+}
+.iarf-network .course-session-outline {
+    display: none;
+}
+.iarf-network .course-outline-title {
+    margin: 0 0 1rem;
+    font-family: var(--iarf-ui-font-heading);
+    font-size: 1.125rem;
+    font-weight: var(--font-weight-heading, 500);
+}
+.iarf-network .course-outline-progress {
+    margin-bottom: 1rem;
+}
+.iarf-network .course-outline-progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.375rem;
+    color: var(--course-muted);
+    font-size: 0.75rem;
+}
+.iarf-network .course-progress-track {
+    height: 0.25rem;
+    overflow: hidden;
+    background: var(--course-border);
+    border-radius: 1rem;
+}
+.iarf-network .course-progress-fill {
+    height: 100%;
+    background: var(--iarf-ui-primary);
+    border-radius: inherit;
+}
+/* One list in course order (lessons plan 6.2). The open row is marked by weight and tone,
+   not by a border. */
+.iarf-network .course-outline-list,
+.iarf-network .course-outline-slots {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.iarf-network .course-outline-list {
+    padding-bottom: 1rem;
+}
+/* "N earlier sessions": a quiet row in the list's own columns, above the first session shown. */
+.iarf-network .course-outline-earlier {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem;
+    border: 0;
+    border-radius: 0.375rem;
+    background: transparent;
+    color: var(--course-muted);
+    font-size: 0.875rem;
+    text-align: start;
+}
+.iarf-network .course-outline-earlier:hover {
+    color: var(--course-text);
+    background: var(--course-muted-surface);
+}
+.iarf-network .course-outline-earlier .iarf-icon {
+    transition: transform 150ms ease;
+}
+.iarf-network .course-outline-line {
+    display: flex;
+    align-items: stretch;
+}
+.iarf-network .course-outline-row {
+    display: flex;
+    flex: 1;
+    align-items: flex-start;
+    gap: 0.75rem;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.5rem;
+    border-radius: 0.375rem;
+    color: var(--course-text) !important;
+    text-decoration: none !important;
+}
+.iarf-network .course-outline-row:hover {
+    background: var(--course-muted-surface);
+}
+.iarf-network .course-outline-row.is-open {
+    background: var(--course-muted-surface);
+}
+.iarf-network .course-outline-row[aria-current='page'] .course-outline-name {
+    font-weight: var(--font-weight-bold, 700);
+}
+.iarf-network .course-outline-mark {
+    display: flex;
+    flex: 0 0 1.5rem;
+    align-items: center;
+    justify-content: center;
+    height: 1.375rem;
+    color: var(--course-muted);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+}
+.iarf-network .course-outline-mark.is-done {
+    color: var(--iarf-ui-primary-dark);
+}
+.iarf-network .course-outline-mark.is-locked {
+    opacity: 0.6;
+}
+.iarf-network .course-outline-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+}
+.iarf-network .course-outline-name {
+    font-size: 0.9375rem;
+    font-weight: var(--font-weight-medium, 500);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.iarf-network .course-outline-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    color: var(--course-muted);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+.iarf-network .course-outline-next {
+    color: var(--iarf-ui-primary-dark);
+    font-size: 0.6875rem;
+    font-weight: var(--font-weight-bold, 700);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.iarf-network .course-outline-toggle {
+    display: flex;
+    flex: 0 0 2.75rem;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    color: var(--course-muted);
+    border-radius: 0.375rem;
+    background: transparent;
+}
+.iarf-network .course-outline-toggle:hover {
+    color: var(--course-text);
+    background: var(--course-muted-surface);
+}
+.iarf-network .course-outline-toggle .iarf-icon {
+    transition: transform 150ms ease;
+}
+.iarf-network .course-outline-slots {
+    margin: 0.125rem 0 0.375rem 2.25rem;
+}
+.iarf-network .course-outline-row.is-slot {
+    min-height: 2.5rem;
+    padding-block: 0.5rem;
+}
+.iarf-network .course-outline-row.is-slot .course-outline-name {
+    font-size: 0.875rem;
+}
+.iarf-network .course-outline-row.is-slot .course-outline-mark {
+    flex-basis: 1.25rem;
+    font-size: 0.75rem;
+}
+.iarf-network .course-outline-row.is-slot.is-open:not([aria-current='page']) {
+    background: transparent;
+}
+/* A section's heading over its run of units (P7): the chevron sits in the number column, the
+   count of completed units at the end. A rule above it parts it from the rows before. */
+.iarf-network .course-outline-section-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.iarf-network .course-outline-list > li + .course-outline-section {
+    margin-top: 0.375rem;
+    padding-top: 0.375rem;
+    border-top: 1px solid var(--course-border);
+}
+/* The shared heading primitive, sized by the toggle inside it. */
+.iarf-network .course-outline-heading.iarf-ui-heading {
+    font-family: inherit !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+}
+.iarf-network .course-outline-section-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.5rem;
+    border: 0;
+    border-radius: 0.375rem;
+    background: transparent;
+    color: var(--course-text);
+    text-align: start;
+}
+.iarf-network .course-outline-section-toggle:hover {
+    background: var(--course-muted-surface);
+}
+.iarf-network .course-outline-section-toggle .iarf-icon {
+    transition: transform 150ms ease;
+}
+.iarf-network .course-outline-section-title {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--iarf-ui-font-heading);
+    font-size: 0.9375rem;
+    font-weight: var(--font-weight-bold, 700);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.iarf-network .course-outline-section-count {
+    flex: none;
+    padding-top: 0.125rem;
+    color: var(--course-muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+}
+/* "Contents" opens the outline below 1024 px. */
+.iarf-network .course-contents-bar {
+    margin-bottom: 1.5rem;
+}
+.iarf-network .course-contents-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--course-border);
+    border-radius: 0.375rem;
+    background: transparent;
+    color: var(--course-text);
+    font-size: 0.9375rem;
+    font-weight: var(--font-weight-bold, 700);
+}
+.iarf-network .course-contents-button:hover {
+    background: var(--course-muted-surface);
+}
+.iarf-network .course-outline-sheet {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(24rem, calc(100vw - 3rem));
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: var(--iarf-color-surface, var(--iarf-ui-surface, #fff));
+    color: var(--iarf-ui-text);
+    box-shadow: 0 0 2rem rgb(0 0 0 / 0.25);
+}
+.iarf-network .course-outline-sheet[open] {
+    display: flex;
+    flex-direction: column;
+}
+.iarf-network .course-outline-sheet::backdrop {
+    background: rgb(15 23 42 / 0.55);
+}
+.iarf-network .course-outline-sheet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+    border-bottom: 1px solid var(--iarf-ui-border);
+}
+.iarf-network .course-outline-sheet-header .course-outline-title {
+    margin: 0;
+}
+.iarf-network .course-outline-sheet-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.375rem;
+    color: var(--iarf-ui-muted);
+}
+.iarf-network .course-outline-sheet-close:hover {
+    background: var(--iarf-ui-surface-muted);
+}
+.iarf-network .course-outline-sheet-body {
+    flex: 1;
+    min-height: 0;
+    padding: 1rem 0.75rem 1.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+/* Every tab's body starts at the banner's edge (lessons plan, P1b) and fills the course column
+   (10 December: narrow bodies at the left left half the page empty). Lists and grids use the
+   whole width; running text keeps --course-measure; a feed takes two thirds with its controls
+   beside it, as the About tab does. */
+.iarf-network .course-tab-body {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--course-column);
+    margin-inline: auto;
+    padding: 2.75rem var(--course-gutter) 3rem;
+}
+.iarf-network .course-session-column .prose {
+    max-width: var(--course-measure);
+}
+/* Participants: as many columns as fit at about 21rem each. */
+.iarf-network .course-participant-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+    gap: 1rem;
+}
+/* The zones of a unit's page, one rhythm: a gap between them and a rule above each section. */
+.iarf-network .course-session-column > * + * {
+    margin-top: 2.5rem;
+}
+.iarf-network .course-session-column > * + .course-session-section {
+    padding-top: 2rem;
+    border-top: 1px solid var(--course-border);
+}
+.iarf-network .course-session-notice {
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+.iarf-network .course-material-list {
+    overflow: hidden;
+    border: 1px solid var(--course-border);
+    border-radius: 0.5rem;
+}
+.iarf-network .course-material-list > * + * {
+    border-top: 1px solid var(--course-border);
+}
+.iarf-network .course-material-subheading {
+    margin: 0 0 1rem;
+    color: var(--course-muted);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-bold, 700);
+}
+/* Below the zones: "Mark as complete" in the quiet form, then previous and next. The page's
+   one filled button stays in the banner. */
+.iarf-network .course-unit-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--course-border);
+}
+.iarf-network .course-complete-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--course-border);
+    border-radius: 0.375rem;
+    background: transparent;
+    color: var(--course-text);
+    font-size: 0.9375rem;
+    font-weight: var(--font-weight-bold, 700);
+}
+.iarf-network .course-complete-button:hover {
+    background: var(--course-muted-surface);
+}
+.iarf-network .course-complete-button.is-complete {
+    color: var(--iarf-ui-primary-dark);
+}
+.iarf-network .course-unit-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-left: auto;
+}
+.iarf-network .course-unit-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    max-width: 18rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    color: var(--course-text) !important;
+    text-decoration: none !important;
+}
+.iarf-network .course-unit-step:hover {
+    background: var(--course-muted-surface);
+}
+.iarf-network .course-unit-step.is-next {
+    text-align: right;
+}
+.iarf-network .course-unit-step-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.iarf-network .course-unit-step-label {
+    color: var(--course-muted);
+    font-size: 0.75rem;
+}
+.iarf-network .course-unit-step-title {
+    overflow: hidden;
+    font-size: 0.9375rem;
+    font-weight: var(--font-weight-bold, 700);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+@media (max-width: 639px) {
+    .iarf-network .course-unit-steps {
+        width: 100%;
+        justify-content: space-between;
+        margin-left: 0;
+    }
+    .iarf-network .course-unit-step {
+        max-width: calc(50% - 0.5rem);
+    }
+}
+/* A way back from an empty tab: a link, not a button. */
+.iarf-network .course-plain-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--iarf-ui-primary-dark) !important;
+    font-weight: var(--font-weight-bold, 700);
+    text-decoration: underline !important;
+    text-underline-offset: 0.2em;
+}
+.iarf-network .course-session-content {
+    padding: 0 0 3rem;
+    background: var(--course-surface);
+    container: course-session / inline-size;
+}
+.iarf-network .course-session-content .course-session-section-heading {
+    margin: 0 0 1.25rem !important;
+    color: var(--course-text) !important;
+}
+
+/*
+ * A session's meetings as rows (lessons plan 6.2, zone 1): the name and time on the left,
+ * Join as a quiet button and the passcode on the right, both on one centre line. Below the
+ * container's 36rem the actions go under the time.
+ */
+.iarf-network .course-meeting-rows {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--course-border);
+    list-style: none;
+}
+.iarf-network .course-meeting-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: center;
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--course-border);
+    color: var(--course-text);
+}
+.iarf-network .course-meeting-row:last-child {
+    border-bottom: 0;
+}
+@container course-session (min-width: 36rem) {
+    .iarf-network .course-meeting-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 1.5rem;
+    }
+}
+.iarf-network .course-meeting-row-main {
+    display: grid;
+    gap: 0.125rem;
+    min-width: 0;
+}
+.iarf-network .course-meeting-row-name {
+    margin: 0 !important;
+    color: var(--course-text) !important;
+    font-size: 1rem !important;
+    font-weight: var(--font-weight-bold, 700) !important;
+    line-height: 1.4 !important;
+}
+.iarf-network .course-meeting-row-name a {
+    color: inherit !important;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: 0.2em;
+}
+.iarf-network .course-meeting-row-name a:hover,
+.iarf-network .course-meeting-row-name a:focus-visible {
+    text-decoration-color: currentColor;
+}
+.iarf-network .course-meeting-row-when {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+}
+.iarf-network .course-meeting-row.is-past .course-meeting-row-when,
+.iarf-network .course-meeting-row-pending {
+    color: var(--course-muted);
+}
+.iarf-network .course-meeting-row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+}
+.iarf-network .course-meeting-row-pending {
+    font-size: 0.875rem;
+}
+/* Join as a quiet button: outlined, never filled; also the banner's on a session's own page. */
+.iarf-network .course-join-quiet {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--course-border);
+    border-radius: 0.375rem;
+    background: transparent;
+    /* The host theme gives links more specific colour rules. */
+    color: var(--course-text) !important;
+    font-size: 0.9375rem;
+    font-weight: var(--font-weight-bold, 700);
+    line-height: 1.2;
+    text-decoration: none !important;
+    white-space: nowrap;
+}
+.iarf-network .course-join-quiet:hover {
+    background: var(--course-muted-surface);
+}
+.iarf-network .course-join-quiet .iarf-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+.iarf-network .course-meeting-passcode {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    color: var(--course-muted);
+    font-size: 0.875rem;
+    line-height: 1.2;
+}
+.iarf-network .course-meeting-passcode .iarf-icon {
+    flex-shrink: 0;
+}
+.iarf-network .course-meeting-passcode-code {
+    color: var(--course-text);
+    font-family: var(--iarf-font-mono, ui-monospace, monospace);
+    font-weight: var(--font-weight-bold, 700);
+    word-break: break-all;
+    user-select: all;
+}
+.iarf-network .course-about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+}
+.iarf-network .course-about-main {
+    display: contents;
+}
+.iarf-network .course-about-main > section {
+    margin: 0;
+}
+.iarf-network .course-about-main > section:first-child {
+    order: 1;
+}
+.iarf-network .course-about-main > section:last-child {
+    order: 3;
+}
+.iarf-network .course-about-people {
+    order: 2;
+}
+.iarf-network .course-about-people:empty {
+    display: none;
+}
+.iarf-network .course-contributor-profile {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--course-border);
+}
+.iarf-network .course-contributors-page {
+    background: var(--course-surface);
+    color: var(--course-text);
+}
+.iarf-network
+    .course-contributors--editorial:not(.course-contributors--sidebar)
+    .course-contributor-profile {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1.75rem;
+    padding: 2.25rem 0;
+}
+.iarf-network .course-people > :first-child {
+    padding-top: 0;
+}
+.iarf-network .course-people > :last-child {
+    padding-bottom: 0;
+    border: 0;
+}
+/* A portrait without a photo: initials on a tint of the site's colour. */
+.iarf-network .course-person-initials {
+    background: color-mix(in srgb, var(--iarf-ui-primary) 12%, var(--course-surface, #fff));
+    color: var(--iarf-ui-primary-dark);
+    font-weight: var(--font-weight-bold, 700);
+    letter-spacing: 0.02em;
+    line-height: 1;
+}
+.iarf-network .course-person-initials.is-portrait {
+    background: color-mix(in srgb, var(--iarf-ui-primary) 12%, var(--course-surface, #fff));
+    color: var(--iarf-ui-primary-dark);
+    font-family: var(--iarf-ui-font-heading);
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+.iarf-network .course-person-portrait {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    align-self: start;
+    border-radius: 0.25rem;
+    overflow: hidden;
+    color: var(--course-muted);
+    background: var(--course-muted-surface);
+}
+.iarf-network .course-person-body {
+    min-width: 0;
+    max-width: 42rem;
+}
+.iarf-network .course-person-role {
+    margin: 0 0 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: var(--font-weight-bold, 700);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--course-muted);
+}
+.iarf-network .course-person-name {
+    margin: 0;
+    color: var(--course-text);
+    line-height: 1.3;
+}
+.iarf-network .course-person-name a {
+    color: inherit !important;
+}
+.iarf-network .course-person-body .prose {
+    color: var(--course-muted);
+    line-height: 1.75;
+}
+.iarf-network .course-person-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin-top: 1.25rem;
+    font-size: 0.8125rem;
+}
+.iarf-network .course-person-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+}
+.iarf-network
+    .course-contributors--compact:not(.course-contributors--sidebar)
+    .course-contributor-profile {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.5rem 0;
+}
+@media (max-width: 479px) {
+    .iarf-network
+        .course-contributors--editorial:not(.course-contributors--sidebar)
+        .course-contributor-profile {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+    .iarf-network .course-person-portrait {
+        width: 5rem;
+    }
+}
+.iarf-network .course-organiser-avatar {
+    display: inline-flex;
+    flex: 0 0 2.25rem;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    overflow: hidden;
+    border-radius: 50%;
+    color: var(--course-muted);
+    background: var(--course-muted-surface);
+}
+.iarf-network .course-organiser-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.iarf-network .course-organiser-avatar .iarf-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+.iarf-network .course-session-thumb {
+    display: none;
+}
+.iarf-network .course-page-header :focus-visible,
+.iarf-network .course-session-outline :focus-visible {
+    outline: 2px solid var(--iarf-appearance-focus, var(--iarf-ui-primary-dark));
+    outline-offset: 3px;
+}
+@media (min-width: 768px) {
+    .iarf-network .course-session-thumb {
+        position: relative;
+        display: block;
+        flex: 0 0 4.75rem;
+        height: 4.75rem;
+        min-height: 4.75rem;
+        align-self: center;
+        overflow: hidden;
+        border: 1px solid var(--course-border);
+        border-radius: 0.375rem;
+        background: var(--course-muted-surface);
+    }
+    .iarf-network .course-session-thumb img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+@media (min-width: 1024px) {
+    .iarf-network .course-about-grid {
+        grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+    }
+    .iarf-network .course-about-main {
+        display: block;
+    }
+    .iarf-network .course-about-main > section + section {
+        margin-top: 2.5rem;
+    }
+    .iarf-network .course-about-people {
+        grid-column: 2;
+        grid-row: 1;
+        padding-left: 2rem;
+        border-left: 1px solid var(--course-border);
+    }
+    /* The outline stays in view while the session scrolls, below the site's header and the
+       course's row (--course-covered-top, CourseStickyRow). */
+    .iarf-network .course-session-outline {
+        position: sticky;
+        top: calc(var(--course-covered-top, 0px) + 1.5rem);
+        display: flex;
+        flex: 0 0 19rem;
+        flex-direction: column;
+        align-self: flex-start;
+        max-height: calc(100vh - var(--course-covered-top, 0px) - 3rem);
+        padding-right: 1.5rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border-right: 1px solid var(--course-border);
+        scrollbar-gutter: stable;
+    }
+    /* The outline's scrollbar stays out of sight until the pointer or keyboard focus is in the
+       outline, and is a thin bar without arrows where it shows. Chrome draws arrow buttons
+       once scrollbar-color is set, so Chromium and Safari get the -webkit- parts and Firefox
+       the standard properties. */
+    .iarf-network .course-session-outline::-webkit-scrollbar {
+        width: 6px;
+    }
+    .iarf-network .course-session-outline::-webkit-scrollbar-track,
+    .iarf-network .course-session-outline::-webkit-scrollbar-thumb {
+        background-color: transparent;
+    }
+    .iarf-network .course-session-outline::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+    }
+    .iarf-network .course-session-outline::-webkit-scrollbar-button {
+        display: none;
+    }
+    .iarf-network .course-session-outline:is(:hover, :focus-within)::-webkit-scrollbar-thumb {
+        background-color: color-mix(in srgb, var(--course-muted) 55%, transparent);
+    }
+    /* Chrome repaints the -webkit- parts only when the outline's own style changes, so hover
+       changes a property of the outline that shows nowhere. */
+    .iarf-network .course-session-outline:is(:hover, :focus-within) {
+        caret-color: currentColor;
+    }
+    .iarf-network .course-session-outline::-webkit-scrollbar-thumb:hover {
+        background-color: var(--course-muted);
+    }
+    @supports not selector(::-webkit-scrollbar) {
+        .iarf-network .course-session-outline {
+            scrollbar-width: thin;
+            scrollbar-color: transparent transparent;
+        }
+        .iarf-network .course-session-outline:is(:hover, :focus-within) {
+            scrollbar-color: color-mix(in srgb, var(--course-muted) 55%, transparent) transparent;
+        }
+    }
+    /* Course discussion: the feed in two thirds, and the filter and New post beside it,
+       staying in view (as the About tab's people do). */
+    .iarf-network .course-discussion {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+        column-gap: 3rem;
+        align-items: start;
+    }
+    .iarf-network .course-discussion-controls {
+        position: sticky;
+        top: calc(var(--course-covered-top, 0px) + 1.5rem);
+        grid-column: 2;
+        grid-row: 1;
+    }
+    .iarf-network .course-discussion-feed {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    .iarf-network .course-contents-bar {
+        display: none;
+    }
+}
+@media (max-width: 1023px) {
+    .iarf-network .course-share-button > span {
+        display: none;
+    }
+    .iarf-network .course-page-toolbar {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 0.25rem 1rem;
+    }
+    .iarf-network .course-page-utilities {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    .iarf-network .course-timezone {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: start;
+    }
+    /* One top space on every tab below 1024 px, as in the skeleton. */
+    .iarf-network .course-content-layout,
+    .iarf-network .course-tab-body {
+        padding-top: 1.75rem;
+    }
+    .iarf-network .course-content-layout {
+        gap: 2rem;
+    }
+}
+@media (max-width: 767px) {
+    .iarf-network .course-back-link {
+        justify-content: center;
+        width: 2.5rem;
+    }
+    .iarf-network .course-back-link > span {
+        display: none;
+    }
+    .iarf-network .course-page-toolbar {
+        gap: 0.25rem;
+    }
+    .iarf-network .course-utility-button {
+        padding-inline: 0.5rem;
+    }
+    .iarf-network .course-utility-button--icon {
+        width: 2.25rem;
+        padding: 0;
+    }
+    .iarf-network .course-language-control {
+        max-width: 10rem;
+    }
+    .iarf-network .course-timezone {
+        justify-self: stretch;
+        min-width: 0;
+    }
+    .iarf-network .course-timezone-picker {
+        flex: 1;
+        min-width: 0;
+    }
+    .iarf-network .course-timezone-input {
+        flex: 1;
+        min-width: 0;
+        width: 100%;
+    }
+    .iarf-network .course-hero-content {
+        padding-block: 3.5rem 2rem;
+    }
+    .iarf-network .course-hero--split {
+        display: flex;
+    }
+    .iarf-network .course-hero--split .course-hero-content {
+        order: 1;
+    }
+    .iarf-network .course-overview {
+        padding-inline: var(--course-gutter);
+    }
+}
+@media (forced-colors: active) {
+    .iarf-network .course-hero-media,
+    .iarf-network .course-hero-scrim {
+        display: none;
+    }
+    .iarf-network .course-hero--split {
+        display: block;
+    }
+    .iarf-network .course-hero--image:not(.course-hero--split) .course-hero-title,
+    .iarf-network .course-hero--image:not(.course-hero--split) .course-hero-eyebrow,
+    .iarf-network .course-hero--image:not(.course-hero--split) .course-hero-meta,
+    .iarf-network .course-hero--image:not(.course-hero--split) .course-hero-caption {
+        color: CanvasText !important;
+    }
+}
+
+/*
+ * One banner on every course page, About included, so moving between tabs leaves the tabs where they are. With a
+ * cover its least height holds the tallest banner text, measured in Chrome on a session held at two
+ * times with the course's next one below: from 1024 px
+ * it follows the text, whose type grows with the window (23.5rem + 5vw, at most 29.5rem); 24rem
+ * from 768 px; 28rem on a phone, 38rem with the split layout's image under the text. Without a
+ * cover, 16rem. It still grows for a longer text. The other tabs keep a smaller title (--short):
+ * a session's title runs longer than the course's.
+ */
+.iarf-network .course-hero--header:not(.course-hero--compact) {
+    min-height: 16rem;
+}
+.iarf-network .course-hero--header:not(.course-hero--compact) .course-hero-content {
+    padding-block: 2.5rem 2rem;
+}
+.iarf-network .course-hero--short .course-hero-title {
+    font-size: clamp(1.75rem, 2.8vw, 3rem);
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+    .iarf-network .course-hero--header.course-hero--image,
+    .iarf-network .course-hero--split .course-hero-media {
+        min-height: 24rem;
+    }
+}
+@media (min-width: 1024px) {
+    .iarf-network .course-hero--header.course-hero--image,
+    .iarf-network .course-hero--split .course-hero-media {
+        min-height: min(23.5rem + 5vw, 29.5rem);
+    }
+    .iarf-network .course-hero--header:not(.course-hero--compact) .course-hero-content {
+        padding-block: 3.5rem 3rem;
+    }
+}
+@media (max-width: 767px) {
+    .iarf-network .course-hero--header.course-hero--image {
+        min-height: 28rem;
+    }
+    .iarf-network .course-hero--header:not(.course-hero--compact) .course-hero-content {
+        padding-block: 2rem 1.5rem;
+    }
+    /* The split layout stacks its image under the text: the text has the same 28rem and the
+       image at least 10rem, taking what the text leaves, so the banner keeps its height. */
+    .iarf-network .course-hero--header.course-hero--split {
+        min-height: 38rem;
+    }
+    .iarf-network .course-hero--split .course-hero-media {
+        order: 2;
+        flex: 1 0 auto;
+        width: 100%;
+        height: auto;
+        min-height: 10rem;
+    }
+    /* On a phone the row above the banner is one row: back, the time zone in a compact form
+       (its label kept for assistive technology), and the icons. */
+    .iarf-network .course-page-toolbar {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        min-height: 3.5rem;
+        padding-block: 0.375rem;
+    }
+    .iarf-network .course-timezone {
+        grid-column: 2;
+        grid-row: 1;
+        gap: 0.25rem;
+    }
+    .iarf-network .course-page-utilities {
+        grid-column: 3;
+    }
+    .iarf-network .course-timezone-picker {
+        gap: 0;
+    }
+    .iarf-network .course-timezone-label > span[aria-hidden='true'] {
+        display: none;
+    }
+    .iarf-network .course-timezone-input {
+        height: 2.75rem;
+        padding-inline: 0.25rem 1.5rem;
+    }
+    .iarf-network .course-back-link {
+        width: 2.75rem;
+        min-height: 2.75rem;
+        padding: 0;
+    }
+    /* The language's code beside its icon: a lone icon says nothing on a touch screen. */
+    .iarf-network .course-language-control {
+        gap: 0.25rem;
+        min-height: 2.75rem;
+        padding-inline: 0.375rem;
+    }
+    .iarf-network .course-language-control > .course-language-code {
+        display: inline;
+    }
+    .iarf-network .course-language-control > .course-language-name,
+    .iarf-network .course-language-control > .iarf-icon:last-child {
+        display: none;
+    }
+}
+
+/*
+ * "Watch the recording" brings the player into view: the root's scroll-padding-top
+ * (`--course-covered-top`, CourseStickyRow) clears the site's header and the row that follows
+ * the banner; this is the space under them.
+ */
+.iarf-network .course-session-recording,
+.iarf-network .course-unit-section {
+    scroll-margin-top: 1rem;
+}
+
+/* The course could not be loaded (it sits outside the course shell): what happened and a retry. */
+.iarf-network .course-load-failure {
+    box-sizing: border-box;
+    max-width: 36rem;
+    margin: 0 auto;
+    padding: 4rem 1.25rem;
+    color: var(--iarf-ui-text);
+    text-align: center;
+}
+.iarf-network .course-load-failure p {
+    margin: 0.5rem 0 0;
+    color: var(--iarf-ui-muted);
+}
+/* Inside a tab it starts at the tab body's left edge, like the tab's own content. */
+.iarf-network .course-tab-failure {
+    margin: 0;
+    padding: 0;
+    text-align: start;
+}
+.iarf-network .course-load-failure-retry {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    margin-top: 1.5rem;
+    padding: 0.5rem 1.25rem;
+    /* A transparent border still draws in forced colours. */
+    border: 1px solid transparent;
+    border-radius: 0.375rem;
+    background: var(--iarf-appearance-action, var(--iarf-ui-primary));
+    color: var(--iarf-appearance-on-action, #fff) !important;
+    font-weight: var(--font-weight-bold, 700);
+}
+.iarf-network .course-load-failure-retry:disabled {
+    opacity: 0.7;
+    cursor: progress;
+}
+.iarf-network .course-load-failure-retry:hover {
+    background: var(--iarf-appearance-action-hover, var(--iarf-ui-primary-dark));
+}
+
+/* Self-paced progression (lessons plan P10). */
+.iarf-network .course-outline-lock {
+    color: var(--course-muted);
+    font-style: italic;
+}
+.iarf-network .course-outline-section-minutes {
+    flex: none;
+    padding-top: 0.125rem;
+    color: var(--course-muted);
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+.iarf-network .course-progress-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 2rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--course-border);
+    border-radius: 0.75rem;
+    background: var(--course-surface);
+}
+.iarf-network .course-progress-strip-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+}
+.iarf-network .course-progress-strip-count {
+    color: var(--course-muted);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+}
+.iarf-network .course-progress-strip-line {
+    color: var(--course-text);
+    font-weight: var(--font-weight-medium, 500);
+    overflow-wrap: anywhere;
+}
+.iarf-network .course-progress-strip-action {
+    flex: none;
+    min-height: 2.75rem;
+}
+.iarf-network .course-unit-locked {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: 34rem;
+    margin: 3rem auto;
+    padding: 0 1rem;
+    text-align: center;
+}
+.iarf-network .course-unit-locked-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    color: var(--course-muted);
+    border-radius: 9999px;
+    background: var(--course-muted-surface);
+    font-size: 1.5rem;
+}
+.iarf-network .course-unit-locked-text {
+    color: var(--course-muted);
+}
+/* "Continue where you stopped" and "Resume from 12:34": this device's place (P10). */
+.iarf-network .course-text-resume,
+.iarf-network .course-recording-resume {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    margin-bottom: 1rem;
+    padding: 0.5rem 1rem;
+    color: var(--iarf-ui-primary-dark);
+    border: 1px solid var(--course-border);
+    border-radius: 9999px;
+    background: var(--course-surface);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-medium, 500);
+}
+.iarf-network .course-text-resume:hover,
+.iarf-network .course-recording-resume:hover {
+    background: var(--course-muted-surface);
+}
+
+/*
+ * A unit's sections (P11): a small icon on the heading's line, the heading, and one line under
+ * it saying what the section holds. The contents move the focus to a section; only a keyboard
+ * focus draws the ring.
+ */
+.iarf-network .course-unit-section:focus:not(:focus-visible) {
+    outline: none;
+}
+/* The icon and the heading share the first row, so the icon centres on the heading's line
+   whatever its size; the lead sits under the heading's text. */
+.iarf-network .course-unit-section-header {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    gap: 0.25rem 0.75rem;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+.iarf-network .course-unit-section-icon {
+    display: flex;
+    color: var(--course-muted);
+}
+.iarf-network .course-unit-section-icon .iarf-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+.iarf-network .course-session-content .course-unit-section-header .course-session-section-heading {
+    margin: 0 !important;
+}
+.iarf-network .course-unit-section-lead {
+    grid-column: 2;
+    margin: 0;
+    color: var(--course-muted);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+}
+@media (max-width: 479px) {
+    /* On a phone the lead takes the icon's column too. */
+    .iarf-network .course-unit-section-lead {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Meeting: a time slot's note on one line under its name, the slot page's whole note, the
+   calendar link and the other times. */
+.iarf-network .course-meeting-row-note {
+    margin: 0;
+    overflow: hidden;
+    color: var(--course-muted);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.iarf-network .course-meeting-note {
+    margin-top: 1rem;
+}
+.iarf-network .course-meeting-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.5rem;
+    margin-top: 0.5rem;
+}
+.iarf-network .course-meeting-plan-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 0.875rem;
+}
+.iarf-network .course-meeting-calendar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0;
+    border: 0;
+    background: transparent;
+    color: var(--iarf-ui-primary-dark);
+    font-size: 0.9375rem;
+    font-weight: var(--font-weight-bold, 700);
+}
+.iarf-network .course-meeting-calendar span {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+.iarf-network .course-meeting-others-heading {
+    margin-top: 1.75rem !important;
+}
+
+/* Readings: one row per text, with Read or Continue as a quiet button at the end. */
+.iarf-network .course-reading-rows {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--course-border);
+    list-style: none;
+}
+.iarf-network .course-reading-rows > li {
+    border-bottom: 1px solid var(--course-border);
+}
+.iarf-network .course-reading-row {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+    align-items: center;
+    min-height: 3.5rem;
+    padding-block: 0.875rem;
+    color: var(--course-text) !important;
+    text-decoration: none !important;
+}
+.iarf-network .course-reading-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--iarf-appearance-link, var(--iarf-ui-primary));
+}
+.iarf-network .course-reading-text {
+    display: grid;
+    gap: 0.125rem;
+    min-width: 0;
+}
+.iarf-network .course-reading-title {
+    font-size: 1rem;
+    font-weight: var(--font-weight-bold, 700);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.iarf-network .course-reading-row:hover .course-reading-title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+.iarf-network .course-reading-meta {
+    display: flex;
+    flex-wrap: wrap;
+    color: var(--course-muted);
+    font-size: 0.875rem;
+    line-height: 1.45;
+}
+.iarf-network .course-reading-place {
+    color: var(--iarf-ui-primary-dark);
+}
+.iarf-network .course-reading-action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.375rem 1rem;
+    border: 1px solid var(--course-border);
+    border-radius: 0.375rem;
+    font-size: 0.9375rem;
+    font-weight: var(--font-weight-bold, 700);
+    white-space: nowrap;
+}
+.iarf-network .course-reading-row:hover .course-reading-action {
+    background: var(--course-muted-surface);
+}
+.iarf-network .course-reading-row:focus-visible {
+    outline: 2px solid var(--iarf-appearance-focus, var(--iarf-ui-primary-dark));
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+}
+
+/* Recording: the recorded times of a session held at several, one at a time. */
+.iarf-network .course-recording-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+.iarf-network .course-recording-switch button {
+    min-height: 2.5rem;
+    padding: 0.375rem 1rem;
+    border: 1px solid var(--course-border);
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--course-text);
+    font-size: 0.9375rem;
+    font-weight: var(--font-weight-medium, 500);
+}
+.iarf-network .course-recording-switch button:hover {
+    background: var(--course-muted-surface);
+}
+.iarf-network .course-recording-switch button[aria-pressed='true'] {
+    border-color: var(--course-text);
+    background: var(--course-text);
+    color: var(--course-surface);
+}
+.iarf-network .course-recording-of {
+    margin: -0.5rem 0 0;
+    font-size: 0.875rem;
+}
+.iarf-network .course-recording-of a {
+    color: var(--iarf-ui-primary-dark) !important;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+.iarf-network .course-unit-people {
+    margin-top: 2rem;
+}
+
+/*
+ * The open unit's contents in the outline (P11): back to the whole list, where the unit sits
+ * and its title, its sections as links with what is under them, and the next unit at the foot.
+ */
+.iarf-network .course-unit-contents {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+}
+.iarf-network .course-unit-contents-back {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    margin-left: -0.25rem;
+    padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+    border: 0;
+    border-radius: 0.375rem;
+    background: transparent;
+    color: var(--course-muted);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-bold, 700);
+}
+.iarf-network .course-unit-contents-back:hover {
+    background: var(--course-muted-surface);
+    color: var(--course-text);
+}
+.iarf-network .course-unit-contents-head {
+    padding-inline: 0.5rem;
+}
+.iarf-network .course-unit-contents-position {
+    margin: 0 0 0.25rem;
+    color: var(--course-muted);
+    font-size: 0.8125rem;
+}
+.iarf-network .course-unit-contents-title {
+    margin: 0;
+    font-family: var(--iarf-ui-font-heading);
+    font-size: 1.125rem;
+    font-weight: var(--font-weight-heading, 500);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+.iarf-network .course-unit-contents-title a {
+    color: inherit !important;
+    text-decoration: none !important;
+}
+.iarf-network .course-unit-contents-title a:hover {
+    text-decoration: underline !important;
+    text-underline-offset: 0.2em;
+}
+.iarf-network .course-unit-contents-list,
+.iarf-network .course-unit-contents-sub {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.iarf-network .course-unit-contents-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.5rem;
+    border-radius: 0.375rem;
+    color: var(--course-text) !important;
+    font-size: 0.9375rem;
+    font-weight: var(--font-weight-medium, 500);
+    text-decoration: none !important;
+}
+.iarf-network .course-unit-contents-link:hover,
+.iarf-network .course-unit-contents-sublink:hover {
+    background: var(--course-muted-surface);
+}
+.iarf-network .course-unit-contents-icon {
+    width: 1rem;
+    height: 1rem;
+    color: var(--course-muted);
+}
+.iarf-network .course-unit-contents-label {
+    flex: 1;
+    min-width: 0;
+}
+.iarf-network .course-unit-contents-count {
+    color: var(--course-muted);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+}
+.iarf-network .course-unit-contents-sub {
+    margin-bottom: 0.25rem;
+    padding-left: 1.75rem;
+}
+.iarf-network .course-unit-contents-sublink {
+    display: flex;
+    flex-direction: column;
+    gap: 0.0625rem;
+    padding: 0.375rem 0.5rem;
+    border-radius: 0.375rem;
+    color: var(--course-text) !important;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-decoration: none !important;
+    overflow-wrap: anywhere;
+}
+/* In the phone's sheet every row is a full touch target. */
+.iarf-network .course-outline-sheet .course-unit-contents-sublink {
+    justify-content: center;
+    min-height: 2.75rem;
+}
+.iarf-network .course-unit-contents-sublink[aria-current='page'] {
+    background: var(--course-muted-surface);
+    font-weight: var(--font-weight-bold, 700);
+}
+.iarf-network .course-unit-contents-meta {
+    color: var(--course-muted);
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+.iarf-network .course-unit-contents-next {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        'label icon'
+        'title icon';
+    align-items: center;
+    column-gap: 0.5rem;
+    margin-top: 0.25rem;
+    padding: 0.875rem 0.5rem 0.5rem;
+    border-top: 1px solid var(--course-border);
+    color: var(--course-text) !important;
+    text-decoration: none !important;
+}
+.iarf-network .course-unit-contents-next:hover .course-unit-contents-next-title {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+.iarf-network .course-unit-contents-next-label {
+    grid-area: label;
+    color: var(--course-muted);
+    font-size: 0.75rem;
+}
+.iarf-network .course-unit-contents-next-title {
+    grid-area: title;
+    font-size: 0.9375rem;
+    font-weight: var(--font-weight-bold, 700);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.iarf-network .course-unit-contents-next .iarf-icon {
+    grid-area: icon;
+    color: var(--course-muted);
+}
+.iarf-network
+    .course-session-outline
+    :is(
+        .course-unit-contents-link,
+        .course-unit-contents-sublink,
+        .course-unit-contents-back,
+        .course-unit-contents-next
+    ):focus-visible {
+    outline-offset: -2px;
+}

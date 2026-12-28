@@ -1,0 +1,354 @@
+{
+    "schema_version": 1,
+    "contract_version": "2026-11-02.1",
+    "policies": {
+        "shared": {
+            "classification": "public",
+            "key_dimensions": [
+                "route",
+                "normalized_query",
+                "locale",
+                "representation",
+                "policy_version",
+                "entity_version"
+            ],
+            "browser_ttl": 60,
+            "shared_ttl": 300,
+            "stale_while_revalidate": 30,
+            "stale_if_error": 60,
+            "invalidation": [
+                "source_write",
+                "visibility_change",
+                "release"
+            ],
+            "stampede": {
+                "strategy": "single-flight",
+                "lock_ttl": 10
+            },
+            "validators": [
+                "etag"
+            ]
+        },
+        "private": {
+            "classification": "viewer-specific",
+            "key_dimensions": [
+                "route",
+                "normalized_query",
+                "viewer_user_id",
+                "relationship_version",
+                "locale",
+                "policy_version"
+            ],
+            "browser_ttl": 0,
+            "shared_ttl": 0,
+            "stale_while_revalidate": 0,
+            "stale_if_error": 0,
+            "invalidation": [
+                "viewer_logout",
+                "account_state_change",
+                "relationship_change",
+                "source_write"
+            ],
+            "stampede": {
+                "strategy": "request-coalescing",
+                "lock_ttl": 5
+            },
+            "validators": [
+                "etag"
+            ]
+        },
+        "no-store": {
+            "classification": "private-or-secret",
+            "key_dimensions": [],
+            "browser_ttl": 0,
+            "shared_ttl": 0,
+            "stale_while_revalidate": 0,
+            "stale_if_error": 0,
+            "invalidation": [
+                "not-applicable"
+            ],
+            "stampede": {
+                "strategy": "none",
+                "lock_ttl": 0
+            },
+            "validators": []
+        }
+    },
+    "resource_overrides": {
+        "activity": {
+            "entity_dimensions": [
+                "activity_id",
+                "visibility",
+                "activity_revision"
+            ],
+            "invalidation_events": [
+                "activity_created",
+                "activity_updated",
+                "activity_deleted",
+                "activity_visibility_changed",
+                "activity_reaction_changed"
+            ]
+        },
+        "activity_collection": {
+            "entity_dimensions": [
+                "topic_or_tag",
+                "visibility",
+                "collection_revision"
+            ],
+            "invalidation_events": [
+                "activity_created",
+                "activity_updated",
+                "activity_deleted",
+                "topic_index_rebuilt"
+            ]
+        },
+        "group": {
+            "entity_dimensions": [
+                "group_id",
+                "group_visibility",
+                "membership_version",
+                "group_revision"
+            ],
+            "invalidation_events": [
+                "group_updated",
+                "group_visibility_changed",
+                "membership_changed",
+                "group_avatar_changed",
+                "group_settings_changed"
+            ]
+        },
+        "group_collection": {
+            "entity_dimensions": [
+                "directory_filters",
+                "directory_revision",
+                "locale"
+            ],
+            "invalidation_events": [
+                "group_created",
+                "group_updated",
+                "group_visibility_changed"
+            ]
+        },
+        "meeting": {
+            "entity_dimensions": [
+                "meeting_id",
+                "group_id",
+                "meeting_revision",
+                "participant_status",
+                "viewer_user_id"
+            ],
+            "invalidation_events": [
+                "meeting_updated",
+                "meeting_deleted",
+                "meeting_participant_changed",
+                "group_membership_changed"
+            ]
+        },
+        "course": {
+            "entity_dimensions": [
+                "course_id",
+                "content_revision",
+                "publication_state",
+                "access_mode",
+                "viewer_enrollment_version"
+            ],
+            "invalidation_events": [
+                "course_published",
+                "course_updated",
+                "course_access_changed",
+                "enrollment_changed"
+            ]
+        },
+        "course_collection": {
+            "entity_dimensions": [
+                "catalog_filters",
+                "catalog_revision",
+                "locale",
+                "viewer_enrollment_version"
+            ],
+            "invalidation_events": [
+                "course_published",
+                "course_updated",
+                "course_access_changed",
+                "enrollment_changed"
+            ]
+        },
+        "member": {
+            "entity_dimensions": [
+                "member_id",
+                "profile_visibility_version",
+                "relationship_version",
+                "viewer_user_id"
+            ],
+            "invalidation_events": [
+                "profile_updated",
+                "profile_visibility_changed",
+                "relationship_changed",
+                "account_state_changed"
+            ]
+        },
+        "member_collection": {
+            "entity_dimensions": [
+                "directory_filters",
+                "directory_revision",
+                "viewer_user_id",
+                "relationship_version"
+            ],
+            "invalidation_events": [
+                "profile_updated",
+                "profile_visibility_changed",
+                "relationship_changed",
+                "account_state_changed"
+            ]
+        },
+        "settings_collection": {
+            "entity_dimensions": [
+                "settings_revision",
+                "locale",
+                "viewer_user_id"
+            ],
+            "invalidation_events": [
+                "settings_updated",
+                "capability_changed"
+            ]
+        },
+        "thread": {
+            "entity_dimensions": [
+                "thread_id",
+                "viewer_user_id",
+                "participant_set_version",
+                "message_cursor"
+            ],
+            "invalidation_events": [
+                "message_created",
+                "message_updated",
+                "message_deleted",
+                "participant_changed"
+            ]
+        }
+    },
+    "route_overrides": [
+        {
+            "path": "/iarf/v1/groups/(?P<id>\\d+)/avatar/(?P<profile>[a-z0-9_-]+)",
+            "shared_ttl": 3600,
+            "stale_while_revalidate": 300,
+            "stale_if_error": 86400,
+            "invalidation_events": [
+                "group_avatar_changed",
+                "group_visibility_changed"
+            ]
+        },
+        {
+            "path": "/iarf/v1/translations/settings",
+            "browser_ttl": 0,
+            "shared_ttl": 0,
+            "stale_while_revalidate": 0,
+            "stale_if_error": 0,
+            "validators": [],
+            "key_dimensions": [],
+            "invalidation": [
+                "not-applicable"
+            ],
+            "stampede": {
+                "strategy": "none",
+                "lock_ttl": 0
+            }
+        },
+        {
+            "path": "/iarf/v1/translations/activity/(?P<id>\\d+)",
+            "browser_ttl": 0,
+            "shared_ttl": 0,
+            "stale_while_revalidate": 0,
+            "stale_if_error": 0,
+            "validators": [],
+            "key_dimensions": [],
+            "invalidation": [
+                "not-applicable"
+            ],
+            "stampede": {
+                "strategy": "none",
+                "lock_ttl": 0
+            }
+        },
+        {
+            "path": "/iarf/v1/translations/activity/(?P<id>\\d+)/draft",
+            "browser_ttl": 0,
+            "shared_ttl": 0,
+            "stale_while_revalidate": 0,
+            "stale_if_error": 0,
+            "validators": [],
+            "key_dimensions": [],
+            "invalidation": [
+                "not-applicable"
+            ],
+            "stampede": {
+                "strategy": "none",
+                "lock_ttl": 0
+            }
+        },
+        {
+            "path": "/iarf/v1/translations/activity/(?P<id>\\d+)/transition",
+            "browser_ttl": 0,
+            "shared_ttl": 0,
+            "stale_while_revalidate": 0,
+            "stale_if_error": 0,
+            "validators": [],
+            "key_dimensions": [],
+            "invalidation": [
+                "not-applicable"
+            ],
+            "stampede": {
+                "strategy": "none",
+                "lock_ttl": 0
+            }
+        },
+        {
+            "path": "/iarf/v1/translations/runs",
+            "browser_ttl": 0,
+            "shared_ttl": 0,
+            "stale_while_revalidate": 0,
+            "stale_if_error": 0,
+            "validators": [],
+            "key_dimensions": [],
+            "invalidation": [
+                "not-applicable"
+            ],
+            "stampede": {
+                "strategy": "none",
+                "lock_ttl": 0
+            }
+        },
+        {
+            "path": "/iarf/v1/translations/runs/(?P<run_id>[a-f0-9-]{36})",
+            "browser_ttl": 0,
+            "shared_ttl": 0,
+            "stale_while_revalidate": 0,
+            "stale_if_error": 0,
+            "validators": [],
+            "key_dimensions": [],
+            "invalidation": [
+                "not-applicable"
+            ],
+            "stampede": {
+                "strategy": "none",
+                "lock_ttl": 0
+            }
+        },
+        {
+            "path": "/iarf/v1/translations/runs/(?P<run_id>[a-f0-9-]{36})/(?P<action>claim|get_batch|renew|release|submit|cancel)",
+            "browser_ttl": 0,
+            "shared_ttl": 0,
+            "stale_while_revalidate": 0,
+            "stale_if_error": 0,
+            "validators": [],
+            "key_dimensions": [],
+            "invalidation": [
+                "not-applicable"
+            ],
+            "stampede": {
+                "strategy": "none",
+                "lock_ttl": 0
+            }
+        }
+    ]
+}

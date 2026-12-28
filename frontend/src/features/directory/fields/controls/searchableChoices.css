@@ -1,0 +1,36 @@
+.iarf-network .searchable-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.iarf-network .searchable-choices li {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding-inline-start: 0.875rem;
+    border-radius: 999px;
+    background: var(--iarf-appearance-selection, #dcecff);
+    color: var(--iarf-appearance-selection-text, #17395f);
+    font-weight: 600;
+}
+
+.iarf-network .searchable-choices button {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.iarf-network .searchable-choices button:hover:enabled {
+    background: var(--iarf-appearance-selection-text, #17395f);
+    color: var(--iarf-appearance-selection, #dcecff);
+}

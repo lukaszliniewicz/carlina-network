@@ -1,0 +1,174 @@
+/*
+ * Chart colours. A theme sets --iarf-brand-chart-1 to -3 to use its own; the defaults pass the
+ * colour-vision and contrast checks beside each other on both surfaces.
+ */
+.iarf-chart,
+.iarf-chart-colours {
+    --iarf-chart-1: var(--iarf-brand-chart-1, #246fbd);
+    --iarf-chart-2: var(--iarf-brand-chart-2, #f47230);
+    --iarf-chart-3: var(--iarf-brand-chart-3, #00b894);
+}
+@supports (color: light-dark(#fff, #000)) {
+    .iarf-chart,
+    .iarf-chart-colours {
+        --iarf-chart-1: var(--iarf-brand-chart-1, light-dark(#246fbd, #338ced));
+        --iarf-chart-2: var(--iarf-brand-chart-2, light-dark(#f47230, #e76624));
+        --iarf-chart-3: var(--iarf-brand-chart-3, light-dark(#00b894, #00a888));
+    }
+}
+.iarf-chart {
+    margin: 0;
+    color: var(--iarf-appearance-text);
+}
+.iarf-chart [data-series='1'] {
+    --series: var(--iarf-chart-1);
+}
+.iarf-chart [data-series='2'] {
+    --series: var(--iarf-chart-2);
+}
+.iarf-chart [data-series='3'] {
+    --series: var(--iarf-chart-3);
+}
+.iarf-chart ul.iarf-chart__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+}
+.iarf-chart__legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+}
+.iarf-chart__legend li::before,
+.iarf-chart__tooltip [data-series]::before {
+    content: '';
+    flex: none;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 2px;
+    background: var(--series);
+}
+.iarf-chart__body {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.625rem;
+}
+.iarf-chart__scale {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin: -0.5rem 0;
+    color: var(--iarf-appearance-muted);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+}
+.iarf-chart__plot {
+    position: relative;
+    display: flex;
+    height: 12rem;
+    border-bottom: 1px solid var(--iarf-appearance-control-border);
+    background:
+        linear-gradient(var(--iarf-appearance-border), var(--iarf-appearance-border)) 0 0 / 100% 1px
+            no-repeat,
+        linear-gradient(var(--iarf-appearance-border), var(--iarf-appearance-border)) 0 50% / 100%
+            1px no-repeat;
+}
+.iarf-chart__slot {
+    display: flex;
+    flex: 1 1 0;
+    align-items: flex-end;
+    justify-content: center;
+    min-width: 0;
+    padding: 0 1px;
+}
+.iarf-chart__slot[data-active] {
+    background: var(--iarf-appearance-sunken);
+}
+.iarf-chart__column {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 2px;
+    width: 100%;
+    max-width: 1.5rem;
+    overflow: hidden;
+    border-radius: 4px 4px 0 0;
+}
+.iarf-chart__column span {
+    flex-basis: 0;
+    min-height: 2px;
+    background: var(--series);
+}
+.iarf-chart__tooltip {
+    position: absolute;
+    bottom: calc(100% - 2.5rem);
+    z-index: 1;
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--iarf-appearance-border);
+    border-radius: 0.5rem;
+    background: var(--iarf-appearance-elevated);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 14%);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.iarf-chart__tooltip span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.iarf-chart__tooltip b {
+    margin-inline-start: auto;
+    padding-inline-start: 1rem;
+    font-variant-numeric: tabular-nums;
+}
+.iarf-chart__labels {
+    position: relative;
+    grid-column: 2;
+    height: 1.25rem;
+    margin-top: 0.375rem;
+    color: var(--iarf-appearance-muted);
+    font-size: 0.75rem;
+}
+.iarf-chart__labels span {
+    position: absolute;
+    white-space: nowrap;
+    transform: translateX(-50%);
+}
+.iarf-chart__table {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+}
+.iarf-chart__table summary {
+    width: fit-content;
+    color: var(--iarf-appearance-link);
+    cursor: pointer;
+}
+.iarf-chart__table > div {
+    max-height: 18rem;
+    margin-top: 0.5rem;
+    overflow: auto;
+}
+.iarf-chart__table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.iarf-chart__table :is(th, td) {
+    padding: 0.375rem 0.75rem 0.375rem 0;
+    border-bottom: 1px solid var(--iarf-appearance-border);
+    font-weight: 400;
+    text-align: start;
+    font-variant-numeric: tabular-nums;
+}
+.iarf-chart__table thead th {
+    color: var(--iarf-appearance-muted);
+}

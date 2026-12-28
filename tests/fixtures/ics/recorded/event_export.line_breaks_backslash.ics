@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//IARF//IARF Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:107@www.example.org
+DTSTAMP:19700101T000000Z
+DTSTART:20270606T080000Z
+DTEND:20270606T090000Z
+SUMMARY:Breaks \\ slash
+DESCRIPTION:For more details\, visit: https://www.example.org/event/breaks/
+ \n\nOne\nTwo\nThree\nFour \\ back\, semi\; colon:
+LOCATION:Hall\, 2nd floor\;\nNorth wing\, Ireland
+URL:https://www.example.org/event/breaks/
+END:VEVENT
+END:VCALENDAR

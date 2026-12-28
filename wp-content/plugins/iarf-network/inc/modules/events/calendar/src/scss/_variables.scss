@@ -1,0 +1,53 @@
+// SASS variables based on the theme's palette for internal use.
+$color-primary: #246FBD;
+$color-primary-light: #4A8AD6;
+$color-primary-dark: #1A5494;
+$color-primary-subtle: #E8F2FF;
+$color-text: #343a40;
+$color-text-muted: #6c757d;
+$color-text-on-primary: #ffffff;
+$color-white: #ffffff;
+$color-bg-body: $color-white;
+$color-bg-alt: #f8f9fa;
+$color-border: #dee2e6;
+$color-danger: #f44336;
+$color-danger-dark: #d32f2f;
+
+// CSS custom properties scoped to the plugin container.
+// This makes the plugin self-contained and avoids conflicts,
+// while aligning with the theme's design tokens.
+.iarf-cal-root,
+.iarf-cal-container,
+.iarf-cal-modal, // Apply variables to modals too, for standalone display
+body.iarf-cal-individual-event-page, // Full page takeover
+body.iarf-cal-default-page,
+.iarf-cal-bp-card {
+	--iarf-cal-color-primary: var(--iarf-color-primary, var(--wp--preset--color--primary, #{$color-primary}));
+	--iarf-cal-color-primary-light: var(--iarf-color-primary-light, var(--wp--preset--color--primary-light, #{$color-primary-light}));
+	--iarf-cal-color-primary-dark: var(--iarf-color-primary-dark, var(--wp--preset--color--primary-dark, #{$color-primary-dark}));
+	--iarf-cal-color-primary-subtle: var(--iarf-color-primary-subtle, var(--wp--preset--color--primary-subtle, #{$color-primary-subtle}));
+	--iarf-cal-color-text: var(--iarf-color-text, var(--wp--preset--color--foreground, #{$color-text}));
+	--iarf-cal-color-text-muted: var(--iarf-color-muted, var(--wp--preset--color--text-muted, #{$color-text-muted}));
+	--iarf-cal-color-text-on-primary: var(--iarf-appearance-on-action, #{$color-text-on-primary});
+	--iarf-cal-color-surface: var(--iarf-color-surface, var(--wp--preset--color--white, #{$color-white}));
+	--iarf-cal-color-surface-muted: var(--iarf-color-surface-muted, var(--wp--preset--color--background-alt, #{$color-bg-alt}));
+	--iarf-cal-color-border: var(--iarf-color-border, var(--wp--preset--color--border, #{$color-border}));
+	--iarf-cal-color-danger: var(--iarf-color-danger, #{$color-danger});
+	--iarf-cal-color-danger-dark: #{$color-danger-dark};
+
+	--color-primary: var(--iarf-cal-color-primary);
+	--color-primary-light: var(--iarf-cal-color-primary-light);
+	--color-primary-dark: var(--iarf-cal-color-primary-dark);
+	--color-primary-subtle: var(--iarf-cal-color-primary-subtle);
+	--color-text: var(--iarf-cal-color-text);
+	--color-text-muted: var(--iarf-cal-color-text-muted);
+	--color-text-on-primary: var(--iarf-cal-color-text-on-primary);
+	--color-link: var(--color-primary);
+	--color-link-hover: var(--color-primary-dark);
+	--color-white: var(--iarf-cal-color-surface);
+	--color-bg-body: var(--color-white);
+	--color-bg-alt: var(--iarf-cal-color-surface-muted);
+	--color-border: var(--iarf-cal-color-border);
+	--color-danger: var(--iarf-cal-color-danger);
+	--color-danger-dark: var(--iarf-cal-color-danger-dark);
+}

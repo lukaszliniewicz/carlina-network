@@ -1,0 +1,61 @@
+{
+  "name": "error-503-maintenance",
+  "recorded_from": "Pandrator 0.17.0 (local disposable instance, see tools/pandrator/README.md)",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/translation-branches/2857c25d-d2ab-4997-bcdd-c6cb2957b620/passages",
+    "headers": {
+      "Authorization": "<redacted>",
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "Idempotency-Key": "7a7d13ad-7db9-45e9-b4c5-ce84ec8e2088"
+    },
+    "body": {
+      "expected_head_artifact_id": "8000681d-2862-462b-8ccf-3bc789d4d83f",
+      "expected_head_revision": 3,
+      "passages": [
+        {
+          "id": "p000001",
+          "expected_text_sha256": "55b6286c7f2725fecb83dd2e8ae164095fa7ed34ccd2bf0d69fe6d5caadb59ac",
+          "text": "Odmowa."
+        }
+      ],
+      "rebase": "none",
+      "on_behalf_of": {
+        "system": "iarf-network",
+        "subject": "wp-user:123",
+        "name": "Gudrun",
+        "written_as": "person",
+        "accepted_by": null,
+        "worker": null
+      },
+      "note": "Checked.",
+      "dry_run": false
+    }
+  },
+  "response": {
+    "status": 503,
+    "headers": {
+      "Cache-Control": "private, no-store",
+      "Connection": "close",
+      "Content-Length": "183",
+      "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-qYBygtv9nqnPJ07c6RM+L0lk4dMUfq6Na1kIZ2QXvW8='",
+      "Content-Type": "application/json",
+      "Permissions-Policy": "camera=(), geolocation=(), microphone=(self)",
+      "Referrer-Policy": "no-referrer",
+      "Server": "waitress",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "SAMEORIGIN",
+      "X-Request-Id": "843a2d26-416b-444b-9205-86d645323be4"
+    },
+    "body": {
+      "error": {
+        "code": "maintenance",
+        "details": null,
+        "message": "Pandrator is draining work for an update. Try again after it restarts.",
+        "request_id": "843a2d26-416b-444b-9205-86d645323be4"
+      }
+    }
+  },
+  "note": "Recorded with Pandrator's update-maintenance marker present in the disposable data directory."
+}

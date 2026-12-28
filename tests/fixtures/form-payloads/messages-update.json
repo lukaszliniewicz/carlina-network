@@ -1,0 +1,109 @@
+{
+  "form": "private message edit (the text and its attachment)",
+  "method": "POST",
+  "route": "/iarf/v1/messages/{id}",
+  "cases": [
+    {
+      "name": "text changed",
+      "body": {
+        "message": "Poprawka: czwartek, godz. 18."
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "message": "Poprawka: czwartek, godz. 18."
+        }
+      },
+      "url": {
+        "id": "57"
+      }
+    },
+    {
+      "name": "attachment cleared",
+      "body": {
+        "message": "Bez załącznika",
+        "attachment_id": null
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "message": "Bez załącznika",
+          "attachment_id": null
+        }
+      },
+      "url": {
+        "id": "57"
+      }
+    },
+    {
+      "name": "attachment set",
+      "body": {
+        "message": "Plik w załączniku",
+        "attachment_id": 9001
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "message": "Plik w załączniku",
+          "attachment_id": 9001
+        }
+      },
+      "url": {
+        "id": "57"
+      }
+    },
+    {
+      "name": "message null",
+      "body": {
+        "message": null
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "57"
+      }
+    },
+    {
+      "name": "message sent as a number",
+      "body": {
+        "message": 12
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "57"
+      }
+    },
+    {
+      "name": "attachment id not a number",
+      "body": {
+        "message": "Hi",
+        "attachment_id": "abc"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "57"
+      }
+    },
+    {
+      "name": "message id zero",
+      "body": {
+        "message": "Hi"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "site_hosts": ["video.example.org"],
+  "invalid_site_hosts": [
+    "https://bad.example/x",
+    "no-dot",
+    "a b.example",
+    "x.example/path",
+    "user@x.example.org",
+    "x.example:8443",
+    "*.example.org"
+  ],
+  "cases": [
+    {
+      "src": "https://video.example.org/embed/abc",
+      "accepted": true,
+      "note": "a host the site adds"
+    },
+    {
+      "src": "https://Video.Example.ORG/embed/abc",
+      "accepted": true,
+      "note": "a host the site adds, in capitals"
+    },
+    {
+      "src": "https://www.youtube.com/embed/abc",
+      "accepted": true,
+      "note": "a host of the vocabulary file, still allowed"
+    },
+    {
+      "src": "https://video.example.org.evil.example/embed/abc",
+      "accepted": false,
+      "note": "a longer name that starts with the added host"
+    },
+    {
+      "src": "https://video.example.org@evil.example/embed/abc",
+      "accepted": false,
+      "note": "a user part does not change the host"
+    },
+    {
+      "src": "http://video.example.org/embed/abc",
+      "accepted": false,
+      "note": "plain http is refused"
+    },
+    {
+      "src": "https://evil.example/embed/abc",
+      "accepted": false,
+      "note": "a host the site did not add"
+    }
+  ]
+}

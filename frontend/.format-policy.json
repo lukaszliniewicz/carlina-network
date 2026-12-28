@@ -1,0 +1,16 @@
+{
+    "schemaVersion": 1,
+    "paths": [
+        "src",
+        "scripts",
+        "tests",
+        ":(glob)*.json",
+        ":(glob)*.js",
+        ":(glob)*.ts",
+        ":(glob)*.cjs",
+        ":(exclude)package-lock.json",
+        ":(exclude).format-policy.json",
+        ":(exclude)tests/fixtures/catalogue-index"
+    ],
+    "baseline": {}
+}

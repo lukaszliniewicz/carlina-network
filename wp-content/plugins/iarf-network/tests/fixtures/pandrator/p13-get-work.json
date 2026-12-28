@@ -1,0 +1,151 @@
+{
+  "name": "p13-get-work",
+  "recorded_from": "Pandrator 0.17.0 (local disposable instance, see tools/pandrator/README.md)",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/work/1e083971-2cbf-4e12-bc1b-40bdc6ccfe19",
+    "headers": {
+      "Authorization": "<redacted>"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Cache-Control": "private, no-store",
+      "Connection": "close",
+      "Content-Length": "2931",
+      "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-qYBygtv9nqnPJ07c6RM+L0lk4dMUfq6Na1kIZ2QXvW8='",
+      "Content-Type": "application/json",
+      "Permissions-Policy": "camera=(), geolocation=(), microphone=(self)",
+      "Referrer-Policy": "no-referrer",
+      "Server": "waitress",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "SAMEORIGIN",
+      "X-Request-Id": "afb7a124-2c45-46ec-a7d1-4a3cf09ad860"
+    },
+    "body": {
+      "cancellable": false,
+      "created_at": "2026-12-14T19:34:11.194905Z",
+      "detail": "Export ready",
+      "error": null,
+      "finished_at": "2026-12-14T19:34:12.001068Z",
+      "id": "1e083971-2cbf-4e12-bc1b-40bdc6ccfe19",
+      "kind": "export.create",
+      "poll_after_ms": 0,
+      "progress": 1.0,
+      "result_summary": {
+        "artifact_ids": [
+          "b3a99fe4-7d4f-4e18-85be-6061e989032a"
+        ],
+        "paths": [
+          "sessions/e421602c-6e4c-49e2-b29d-3fc000bc30cc/exports/subtitles/TR-63a1_fixture_source_d82c6c49_pl_translation.srt"
+        ],
+        "subtitle_diagnostics": [
+          {
+            "artifact_id": "b3a99fe4-7d4f-4e18-85be-6061e989032a",
+            "language": "pl",
+            "subtitle_diagnostics": {
+              "clamp_overlaps": false,
+              "final": {
+                "cue_count": 4,
+                "invalid_duration_cues": 0,
+                "issues": [
+                  "[TRUNCATED]"
+                ],
+                "issues_total": 1,
+                "issues_truncated": false,
+                "line_length_violating_cues": 0,
+                "line_length_violating_lines": 0,
+                "max_duration_violating_cues": 0,
+                "max_lines_violating_cues": 0,
+                "min_duration_violating_cues": 1,
+                "observed_max_cps": 50.0,
+                "observed_max_units_per_line": 25.0,
+                "overlapping_cues": 0,
+                "overlaps": [],
+                "reading_speed_violating_cues": 1,
+                "semantics": "display units; strict greater-than limits; millisecond cue duration"
+              },
+              "input": {
+                "cue_count": 4,
+                "invalid_duration_cues": 0,
+                "issues": [
+                  "[TRUNCATED]"
+                ],
+                "issues_total": 1,
+                "issues_truncated": false,
+                "line_length_violating_cues": 0,
+                "line_length_violating_lines": 0,
+                "max_duration_violating_cues": 0,
+                "max_lines_violating_cues": 0,
+                "min_duration_violating_cues": 1,
+                "observed_max_cps": 50.0,
+                "observed_max_units_per_line": 25.0,
+                "overlapping_cues": 0,
+                "overlaps": [],
+                "reading_speed_violating_cues": 1,
+                "semantics": "display units; strict greater-than limits; millisecond cue duration"
+              },
+              "overlaps_clamped": 0,
+              "overlaps_unresolved": 0,
+              "profile": {
+                "language": "pl",
+                "language_defaults": {
+                  "causes": "[TRUNCATED]",
+                  "effective": "[TRUNCATED]",
+                  "origin": "[TRUNCATED]",
+                  "supplied": "[TRUNCATED]"
+                },
+                "language_origin": "artifact_metadata",
+                "limits": {
+                  "hard_gap_ms": "[TRUNCATED]",
+                  "max_chars_per_line": "[TRUNCATED]",
+                  "max_chars_per_second": "[TRUNCATED]",
+                  "max_duration_ms": "[TRUNCATED]",
+                  "max_lines": "[TRUNCATED]",
+                  "min_duration_ms": "[TRUNCATED]",
+                  "min_gap_ms": "[TRUNCATED]",
+                  "phrase_gap_ms": "[TRUNCATED]",
+                  "sentence_boundary_threshold": "[TRUNCATED]"
+                },
+                "warning": null
+              },
+              "text_integrity": {
+                "final_sha256": "23c72c923d69a846cf7accc372d17420cc32c6347a5bddc42bea7385ff6deffc",
+                "final_structure_valid": true,
+                "matches": true,
+                "normalization": "ASCII presentation whitespace and Han/kana layout; explicit speaker metadata excluded",
+                "source_sha256": "23c72c923d69a846cf7accc372d17420cc32c6347a5bddc42bea7385ff6deffc",
+                "source_structure_valid": true,
+                "units": "Unicode code points and required word/quote spaces",
+                "version": "subtitle-body-v1"
+              }
+            }
+          }
+        ],
+        "subtitle_issues": {
+          "issues": [
+            [
+              4,
+              8500,
+              9000,
+              "duration_below_minimum,reading_speed"
+            ]
+          ],
+          "issues_total": 1,
+          "overlapping_cues": 0,
+          "overlaps": []
+        }
+      },
+      "schema_version": "1",
+      "session_id": "5fd9dac2-dd86-4631-9350-921100bef28d",
+      "started_at": "2026-12-14T19:34:11.315191Z",
+      "state": "succeeded",
+      "target_session_id": null,
+      "type": "job",
+      "updated_at": "2026-12-14T19:34:12.001068Z",
+      "workflow_run_id": null
+    }
+  }
+}

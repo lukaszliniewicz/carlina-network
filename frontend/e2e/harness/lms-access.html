@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-iarf-mode="light">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>LMS visitor access preview</title>
+        <link rel="stylesheet" href="/course-critical.css" />
+        <style>
+            body {
+                margin: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <script>
+            window.IARF_Settings = {
+                root: '/wp-json/',
+                app_root: '/network',
+                user_id: 0,
+                locale: 'en',
+                login_url: '/login',
+                register_url: '/register',
+            };
+            const mode = new URLSearchParams(location.search).get('mode');
+            if (mode === 'dark') document.documentElement.setAttribute('data-iarf-mode', mode);
+        </script>
+        <main
+            id="root"
+            class="iarf-network"
+            data-iarf-app="network"
+            data-iarf-appearance="v1"
+            style="
+                --iarf-color-primary: #246fbd;
+                --iarf-color-primary-dark: #1a5494;
+                --iarf-color-primary-subtle: #e8f2ff;
+                max-width: 1200px;
+                margin: auto;
+                padding: 16px;
+            "
+        ></main>
+        <script type="module" src="./lms-access.tsx"></script>
+    </body>
+</html>

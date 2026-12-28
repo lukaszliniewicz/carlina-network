@@ -1,0 +1,573 @@
+{
+  "name": "p11-artifact-context",
+  "recorded_from": "Pandrator 0.17.0 (local disposable instance, see tools/pandrator/README.md)",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/artifacts/b3a99fe4-7d4f-4e18-85be-6061e989032a/context",
+    "headers": {
+      "Authorization": "<redacted>"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Cache-Control": "private, no-store",
+      "Connection": "close",
+      "Content-Length": "12049",
+      "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-qYBygtv9nqnPJ07c6RM+L0lk4dMUfq6Na1kIZ2QXvW8='",
+      "Content-Type": "application/json",
+      "Permissions-Policy": "camera=(), geolocation=(), microphone=(self)",
+      "Referrer-Policy": "no-referrer",
+      "Server": "waitress",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "SAMEORIGIN",
+      "X-Request-Id": "333f75ec-2b78-4841-9b51-df08b89fb0f0"
+    },
+    "body": {
+      "artifact": {
+        "content_hash": "96ac203fd8e13c390940e394ed22ea110e19f5dbbee210ccb3f082e6341963ff",
+        "created_at": "2026-12-14T19:34:11.919441+00:00",
+        "id": "b3a99fe4-7d4f-4e18-85be-6061e989032a",
+        "kind": "srt",
+        "metadata_json": {
+          "language": "pl",
+          "output_settings": {
+            "sections": {
+              "audio": {
+                "audio_verification_mode": "off",
+                "clause_silence_ms": 83,
+                "fade_enabled": false,
+                "fade_in_ms": 0,
+                "fade_out_ms": 0,
+                "in_segment_voice_change_silence_ms": 100,
+                "paragraph_silence_ms": 700,
+                "sentence_silence_ms": 250,
+                "synchronization_delay_ms": 800,
+                "synchronization_min_block_gap_ms": 100,
+                "synchronization_sentence_gap_ms": 100,
+                "synchronization_slowdown_enabled": true,
+                "synchronization_speed": 1.15,
+                "synchronization_trim_silence": true,
+                "voice_change_silence_ms": 0
+              },
+              "output": {
+                "album": "",
+                "artist": "",
+                "audio_match_source_duration": true,
+                "audio_mode": "preserve",
+                "bitrate": "192k",
+                "book_alignment": "center",
+                "book_alignment_engine": "auto",
+                "book_background": "#202427",
+                "book_cue_mode": "passages",
+                "book_font_path": "",
+                "book_font_size": 80,
+                "book_foreground": "#f0eade",
+                "book_heading_font_size": 44,
+                "book_max_lines": 4,
+                "book_max_seconds": 20,
+                "book_resolution": "1080p",
+                "book_show_heading": true,
+                "book_style": "reading",
+                "book_target_seconds": 12,
+                "book_text_mode": "auto",
+                "book_use_native_timings": true,
+                "burn_audio_bitrate": "192k",
+                "burn_audio_codec": "copy",
+                "burn_video_encoder": "libx264",
+                "burn_video_quality": 18,
+                "burn_video_resolution": "source",
+                "burn_video_speed": "balanced",
+                "cover_artifact_id": "",
+                "export_mode": "subtitles",
+                "format": "wav",
+                "genre": "Audiobook",
+                "include_sounds": true,
+                "language": "pl",
+                "mix_attack_ms": 25,
+                "mix_audio_bitrate": "192k",
+                "mix_ducking": "strong",
+                "mix_release_ms": 350,
+                "mix_source_gain_db": 0.0,
+                "mix_voice_gain_db": 0.0,
+                "mix_voice_lufs": -16.0,
+                "subtitle_format": "srt",
+                "subtitle_mode": "translation",
+                "subtitle_selection": "translation",
+                "subtitle_text_source": "current",
+                "title": "",
+                "video_tail_extension_policy": "ask",
+                "video_transcode": false
+              },
+              "subtitles": {
+                "boundary_correction_enabled": false,
+                "clamp_overlaps": false,
+                "hard_gap_ms": 1500,
+                "language_defaults": true,
+                "max_chars_per_line": 60,
+                "max_cps": 20.0,
+                "max_duration_ms": 7000,
+                "max_lines": 2,
+                "min_duration_ms": 833,
+                "min_gap_ms": 80,
+                "phrase_gap_ms": 900,
+                "sentence_boundary_threshold": 0.25
+              }
+            },
+            "settings_hash": "60b38bef42fcadef0beaccf48708a86eb8404a8b96a441cf75b9092af5ce89da",
+            "version": 1
+          },
+          "source_role": "translation",
+          "source_translation_artifact_id": "8000681d-2862-462b-8ccf-3bc789d4d83f",
+          "source_translation_revision": 3,
+          "subtitle_diagnostics": {
+            "clamp_overlaps": false,
+            "final": {
+              "cue_count": 4,
+              "invalid_duration_cues": 0,
+              "issues": [
+                {
+                  "cps": 50.0,
+                  "end_ms": 9000,
+                  "ordinal": 4,
+                  "reasons": [
+                    "duration_below_minimum",
+                    "reading_speed"
+                  ],
+                  "start_ms": 8500
+                }
+              ],
+              "issues_total": 1,
+              "issues_truncated": false,
+              "line_length_violating_cues": 0,
+              "line_length_violating_lines": 0,
+              "max_duration_violating_cues": 0,
+              "max_lines_violating_cues": 0,
+              "min_duration_violating_cues": 1,
+              "observed_max_cps": 50.0,
+              "observed_max_units_per_line": 25.0,
+              "overlapping_cues": 0,
+              "overlaps": [],
+              "reading_speed_violating_cues": 1,
+              "semantics": "display units; strict greater-than limits; millisecond cue duration"
+            },
+            "input": {
+              "cue_count": 4,
+              "invalid_duration_cues": 0,
+              "issues": [
+                {
+                  "cps": 50.0,
+                  "end_ms": 9000,
+                  "ordinal": 4,
+                  "reasons": [
+                    "duration_below_minimum",
+                    "reading_speed"
+                  ],
+                  "start_ms": 8500
+                }
+              ],
+              "issues_total": 1,
+              "issues_truncated": false,
+              "line_length_violating_cues": 0,
+              "line_length_violating_lines": 0,
+              "max_duration_violating_cues": 0,
+              "max_lines_violating_cues": 0,
+              "min_duration_violating_cues": 1,
+              "observed_max_cps": 50.0,
+              "observed_max_units_per_line": 25.0,
+              "overlapping_cues": 0,
+              "overlaps": [],
+              "reading_speed_violating_cues": 1,
+              "semantics": "display units; strict greater-than limits; millisecond cue duration"
+            },
+            "overlaps_clamped": 0,
+            "overlaps_unresolved": 0,
+            "profile": {
+              "language": "pl",
+              "language_defaults": {
+                "causes": [],
+                "effective": true,
+                "origin": "session_override",
+                "supplied": true
+              },
+              "language_origin": "artifact_metadata",
+              "limits": {
+                "hard_gap_ms": {
+                  "effective": 1500,
+                  "effective_origin": "builtin",
+                  "origin": "builtin",
+                  "supplied": 1500
+                },
+                "max_chars_per_line": {
+                  "effective": 60,
+                  "effective_origin": "automatic_language_default",
+                  "origin": "builtin",
+                  "supplied": 60
+                },
+                "max_chars_per_second": {
+                  "effective": 20.0,
+                  "effective_origin": "automatic_language_default",
+                  "origin": "builtin",
+                  "supplied": 20.0
+                },
+                "max_duration_ms": {
+                  "effective": 7000,
+                  "effective_origin": "builtin",
+                  "origin": "builtin",
+                  "supplied": 7000
+                },
+                "max_lines": {
+                  "effective": 2,
+                  "effective_origin": "builtin",
+                  "origin": "builtin",
+                  "supplied": 2
+                },
+                "min_duration_ms": {
+                  "effective": 833,
+                  "effective_origin": "builtin",
+                  "origin": "builtin",
+                  "supplied": 833
+                },
+                "min_gap_ms": {
+                  "effective": 80,
+                  "effective_origin": "builtin",
+                  "origin": "builtin",
+                  "supplied": 80
+                },
+                "phrase_gap_ms": {
+                  "effective": 900,
+                  "effective_origin": "builtin",
+                  "origin": "builtin",
+                  "supplied": 900
+                },
+                "sentence_boundary_threshold": {
+                  "effective": 0.25,
+                  "effective_origin": "builtin",
+                  "origin": "builtin",
+                  "supplied": 0.25
+                }
+              },
+              "warning": null
+            },
+            "text_integrity": {
+              "final_sha256": "23c72c923d69a846cf7accc372d17420cc32c6347a5bddc42bea7385ff6deffc",
+              "final_structure_valid": true,
+              "matches": true,
+              "normalization": "ASCII presentation whitespace and Han/kana layout; explicit speaker metadata excluded",
+              "source_sha256": "23c72c923d69a846cf7accc372d17420cc32c6347a5bddc42bea7385ff6deffc",
+              "source_structure_valid": true,
+              "units": "Unicode code points and required word/quote spaces",
+              "version": "subtitle-body-v1"
+            }
+          },
+          "title": "Polish"
+        },
+        "mime_type": "text/plain",
+        "relative_path": "sessions/e421602c-6e4c-49e2-b29d-3fc000bc30cc/exports/subtitles/TR-63a1_fixture_source_d82c6c49_pl_translation.srt",
+        "role": "export_subtitle_translation",
+        "session_id": "5fd9dac2-dd86-4631-9350-921100bef28d",
+        "size_bytes": 225,
+        "state": "current"
+      },
+      "children": [],
+      "parents": [
+        {
+          "content_hash": "96ac203fd8e13c390940e394ed22ea110e19f5dbbee210ccb3f082e6341963ff",
+          "created_at": "2026-12-14T19:34:10.496132+00:00",
+          "id": "8000681d-2862-462b-8ccf-3bc789d4d83f",
+          "kind": "srt",
+          "metadata_json": {
+            "composition_hash": "471d0c4f1c81b7adaed2bd28ce84a588d6c5cc649c50e7869419aa454862ea9c",
+            "composition_settings": {
+              "boundary_correction_enabled": false,
+              "clamp_overlaps": false,
+              "hard_gap_ms": 1500,
+              "language_defaults": true,
+              "max_chars_per_line": 60,
+              "max_cps": 20.0,
+              "max_duration_ms": 7000,
+              "max_lines": 2,
+              "min_duration_ms": 833,
+              "min_gap_ms": 80,
+              "phrase_gap_ms": 900,
+              "sentence_boundary_threshold": 0.25
+            },
+            "document_id": "c84e6b96-147d-4a24-8c51-8cd0b4080d9c",
+            "has_speaker_metadata": false,
+            "language": "pl",
+            "logical_passages": {
+              "display_content_hash": "96ac203fd8e13c390940e394ed22ea110e19f5dbbee210ccb3f082e6341963ff",
+              "display_revision_id": "256557bc-685b-45d5-be63-3e3c3bbbe536",
+              "items": [
+                {
+                  "end_ms": 2000,
+                  "evidence_cue_ids": [
+                    1
+                  ],
+                  "evidence_ids": [],
+                  "id": "p000001",
+                  "review_note": "",
+                  "review_state": "clear",
+                  "source_cue_ids": [
+                    "2d809553-1fd7-46d7-bd54-7cba9a6da71a"
+                  ],
+                  "source_passage_ids": [
+                    "u0001-000-004"
+                  ],
+                  "speaker": "",
+                  "start_ms": 500,
+                  "text": "Witaj poprawione.",
+                  "timing_basis": "source_passage_window",
+                  "uncertain_source_cue_ids": []
+                },
+                {
+                  "end_ms": 5000,
+                  "evidence_cue_ids": [
+                    2
+                  ],
+                  "evidence_ids": [],
+                  "id": "p000002",
+                  "review_note": "",
+                  "review_state": "clear",
+                  "source_cue_ids": [
+                    "d2ced303-ff26-448e-9ec3-d2eff9de4cb8"
+                  ],
+                  "source_passage_ids": [
+                    "u0002-000-004"
+                  ],
+                  "speaker": "",
+                  "start_ms": 3000,
+                  "text": "Druga poprawiona.",
+                  "timing_basis": "source_passage_window",
+                  "uncertain_source_cue_ids": []
+                },
+                {
+                  "end_ms": 8000,
+                  "evidence_cue_ids": [
+                    3
+                  ],
+                  "evidence_ids": [],
+                  "id": "p000003",
+                  "review_note": "",
+                  "review_state": "clear",
+                  "source_cue_ids": [
+                    "c7b7b507-dadf-4a26-8f3b-7ffa8e5d8532"
+                  ],
+                  "source_passage_ids": [
+                    "u0003-000-004"
+                  ],
+                  "speaker": "",
+                  "start_ms": 6000,
+                  "text": "Trzecia linijka źródłowa.",
+                  "timing_basis": "source_passage_window",
+                  "uncertain_source_cue_ids": []
+                },
+                {
+                  "end_ms": 9000,
+                  "evidence_cue_ids": [
+                    4
+                  ],
+                  "evidence_ids": [],
+                  "id": "p000004",
+                  "review_note": "",
+                  "review_state": "clear",
+                  "source_cue_ids": [
+                    "d589cd71-5735-4c6e-8b82-28d3092e0a65"
+                  ],
+                  "source_passage_ids": [
+                    "u0004-000-004"
+                  ],
+                  "speaker": "",
+                  "start_ms": 8500,
+                  "text": "Czwarta linijka źródłowa.",
+                  "timing_basis": "source_passage_window",
+                  "uncertain_source_cue_ids": []
+                }
+              ],
+              "policy_version": "source_provisional_v1",
+              "schema_version": 1,
+              "source_artifact_id": "cc9e8127-7af9-43ce-b651-db1e5b39c8cf",
+              "source_passage_settings": {
+                "cue_join_gap_ms": 650,
+                "diagnostic_span_ms": 8000,
+                "min_chars": 60,
+                "preferred_chars": 160,
+                "sentence_lookahead_chars": 20
+              },
+              "source_passage_settings_hash": "eae78d0f1523ab89558dbdc248f330760a2d248d1756c82dc0fdcb183ae9c67f",
+              "source_passage_settings_revision": null,
+              "source_revision_id": "a325f02e-b881-4629-bd28-b7d464e5542c"
+            },
+            "reviewed": true,
+            "revision_id": "256557bc-685b-45d5-be63-3e3c3bbbe536",
+            "saved_review": true,
+            "speaker_count": 0,
+            "stage": "translation",
+            "subtitle_diagnostics": {
+              "clamp_overlaps": false,
+              "final": {
+                "cue_count": 4,
+                "invalid_duration_cues": 0,
+                "issues": [
+                  {
+                    "cps": 50.0,
+                    "end_ms": 9000,
+                    "ordinal": 4,
+                    "reasons": [
+                      "duration_below_minimum",
+                      "reading_speed"
+                    ],
+                    "start_ms": 8500
+                  }
+                ],
+                "issues_total": 1,
+                "issues_truncated": false,
+                "line_length_violating_cues": 0,
+                "line_length_violating_lines": 0,
+                "max_duration_violating_cues": 0,
+                "max_lines_violating_cues": 0,
+                "min_duration_violating_cues": 1,
+                "observed_max_cps": 50.0,
+                "observed_max_units_per_line": 25.0,
+                "overlapping_cues": 0,
+                "overlaps": [],
+                "reading_speed_violating_cues": 1,
+                "semantics": "display units; strict greater-than limits; millisecond cue duration"
+              },
+              "input": {
+                "cue_count": 4,
+                "invalid_duration_cues": 0,
+                "issues": [
+                  {
+                    "cps": 50.0,
+                    "end_ms": 9000,
+                    "ordinal": 4,
+                    "reasons": [
+                      "duration_below_minimum",
+                      "reading_speed"
+                    ],
+                    "start_ms": 8500
+                  }
+                ],
+                "issues_total": 1,
+                "issues_truncated": false,
+                "line_length_violating_cues": 0,
+                "line_length_violating_lines": 0,
+                "max_duration_violating_cues": 0,
+                "max_lines_violating_cues": 0,
+                "min_duration_violating_cues": 1,
+                "observed_max_cps": 50.0,
+                "observed_max_units_per_line": 25.0,
+                "overlapping_cues": 0,
+                "overlaps": [],
+                "reading_speed_violating_cues": 1,
+                "semantics": "display units; strict greater-than limits; millisecond cue duration"
+              },
+              "overlaps_clamped": 0,
+              "overlaps_unresolved": 0,
+              "profile": {
+                "language": "pl",
+                "language_defaults": {
+                  "causes": [],
+                  "effective": true,
+                  "origin": "unknown/historical_snapshot",
+                  "supplied": true
+                },
+                "language_origin": "reviewed_document",
+                "limits": {
+                  "hard_gap_ms": {
+                    "effective": 1500,
+                    "effective_origin": "unknown/historical_snapshot",
+                    "origin": "unknown/historical_snapshot",
+                    "supplied": 1500
+                  },
+                  "max_chars_per_line": {
+                    "effective": 60,
+                    "effective_origin": "automatic_language_default",
+                    "origin": "unknown/historical_snapshot",
+                    "supplied": 60
+                  },
+                  "max_chars_per_second": {
+                    "effective": 20.0,
+                    "effective_origin": "automatic_language_default",
+                    "origin": "unknown/historical_snapshot",
+                    "supplied": 20.0
+                  },
+                  "max_duration_ms": {
+                    "effective": 7000,
+                    "effective_origin": "unknown/historical_snapshot",
+                    "origin": "unknown/historical_snapshot",
+                    "supplied": 7000
+                  },
+                  "max_lines": {
+                    "effective": 2,
+                    "effective_origin": "unknown/historical_snapshot",
+                    "origin": "unknown/historical_snapshot",
+                    "supplied": 2
+                  },
+                  "min_duration_ms": {
+                    "effective": 833,
+                    "effective_origin": "unknown/historical_snapshot",
+                    "origin": "unknown/historical_snapshot",
+                    "supplied": 833
+                  },
+                  "min_gap_ms": {
+                    "effective": 80,
+                    "effective_origin": "unknown/historical_snapshot",
+                    "origin": "unknown/historical_snapshot",
+                    "supplied": 80
+                  },
+                  "phrase_gap_ms": {
+                    "effective": 900,
+                    "effective_origin": "unknown/historical_snapshot",
+                    "origin": "unknown/historical_snapshot",
+                    "supplied": 900
+                  },
+                  "sentence_boundary_threshold": {
+                    "effective": 0.25,
+                    "effective_origin": "unknown/historical_snapshot",
+                    "origin": "unknown/historical_snapshot",
+                    "supplied": 0.25
+                  }
+                },
+                "warning": null
+              },
+              "text_integrity": {
+                "final_sha256": "23c72c923d69a846cf7accc372d17420cc32c6347a5bddc42bea7385ff6deffc",
+                "final_structure_valid": true,
+                "matches": true,
+                "normalization": "ASCII presentation whitespace and Han/kana layout; explicit speaker metadata excluded",
+                "source_sha256": "23c72c923d69a846cf7accc372d17420cc32c6347a5bddc42bea7385ff6deffc",
+                "source_structure_valid": true,
+                "units": "Unicode code points and required word/quote spaces",
+                "version": "subtitle-body-v1"
+              }
+            },
+            "uncertain_segment_count": 0
+          },
+          "mime_type": "text/plain",
+          "relative_path": "sessions/e421602c-6e4c-49e2-b29d-3fc000bc30cc/reviewed_translation_r3_6f915ceb286e48eaa0d784bd58eba8bb.srt",
+          "role": "translation",
+          "session_id": "5fd9dac2-dd86-4631-9350-921100bef28d",
+          "size_bytes": 225,
+          "state": "current"
+        }
+      ],
+      "usage": {
+        "cached_input_tokens": 0,
+        "commercial": false,
+        "estimated": false,
+        "event_count": 0,
+        "has_unpriced_usage": false,
+        "input_tokens": 0,
+        "model_ids": [],
+        "output_tokens": 0,
+        "priced_event_count": 0,
+        "stages": [],
+        "total_cost_usd": null,
+        "total_tokens": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Generic Community//Meetings//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:meeting-203@www.example.org
+DTSTAMP:19700101T000000Z
+DTSTART:20270505T090000Z
+DTEND:20270505T100000Z
+SUMMARY:Worship and study together Worship and study together Worship and s
+ tudy together Worship and study together Worship and study together Worshi
+ p and study together Żółw 🐢 café: ‘quoted’ éééééééééé
+ éééééééééé
+DESCRIPTION:Line one\nline two & more
+LOCATION:
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

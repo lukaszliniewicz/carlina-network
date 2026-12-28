@@ -1,0 +1,83 @@
+{
+  "name": "s4-branch-revisions",
+  "recorded_from": "Pandrator 0.17.0 (local disposable instance, see tools/pandrator/README.md)",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/translation-branches/2857c25d-d2ab-4997-bcdd-c6cb2957b620/revisions?offset=0&limit=50",
+    "headers": {
+      "Authorization": "<redacted>"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Cache-Control": "private, no-store",
+      "Connection": "close",
+      "Content-Length": "1015",
+      "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-qYBygtv9nqnPJ07c6RM+L0lk4dMUfq6Na1kIZ2QXvW8='",
+      "Content-Type": "application/json",
+      "Permissions-Policy": "camera=(), geolocation=(), microphone=(self)",
+      "Referrer-Policy": "no-referrer",
+      "Server": "waitress",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "SAMEORIGIN",
+      "X-Request-Id": "a4af7a79-798a-404f-b5cc-5b0192e2d11c"
+    },
+    "body": {
+      "items": [
+        {
+          "artifact_id": "8000681d-2862-462b-8ccf-3bc789d4d83f",
+          "attribution": {
+            "actor": {
+              "token_id": "3a8efbd3-b613-4ff6-9599-a2f76060c2cc",
+              "user_id": "3ae4caaa-7f00-447f-9522-a81cd4aace63",
+              "via": "token"
+            },
+            "note": "Checked.",
+            "on_behalf_of": {
+              "accepted_by": null,
+              "name": "Gudrun",
+              "subject": "wp-user:123",
+              "system": "iarf-network",
+              "worker": null,
+              "written_as": "person"
+            }
+          },
+          "created_at": "2026-12-14T19:34:10.496132+00:00",
+          "revision": 3,
+          "selected": true
+        },
+        {
+          "artifact_id": "cc9e8127-7af9-43ce-b651-db1e5b39c8cf",
+          "attribution": {
+            "actor": {
+              "token_id": "3a8efbd3-b613-4ff6-9599-a2f76060c2cc",
+              "user_id": "3ae4caaa-7f00-447f-9522-a81cd4aace63",
+              "via": "token"
+            },
+            "note": "Checked.",
+            "on_behalf_of": {
+              "accepted_by": null,
+              "name": "Gudrun",
+              "subject": "wp-user:123",
+              "system": "iarf-network",
+              "worker": null,
+              "written_as": "person"
+            }
+          },
+          "created_at": "2026-12-14T19:34:10.305568+00:00",
+          "revision": 2,
+          "selected": false
+        },
+        {
+          "artifact_id": "f2637aba-d310-476d-9ac4-0587eff7217d",
+          "attribution": null,
+          "created_at": "2026-12-14T19:34:09.736535+00:00",
+          "revision": 1,
+          "selected": false
+        }
+      ]
+    }
+  }
+}

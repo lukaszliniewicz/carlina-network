@@ -1,0 +1,445 @@
+@use '../../appearance/scope';
+
+/* Shared control geometry and states. Keep host-protection importance here;
+   dark mode changes palette roles, never a second set of component rules. */
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button {
+    --iarf-ui-button-height: 2rem;
+    --iarf-ui-button-padding-x: 0.75rem;
+    --iarf-ui-button-gap: 0.375rem;
+    --iarf-ui-button-font-size: 0.875rem;
+    --iarf-ui-button-radius: var(--iarf-ui-radius-control, 0.375rem);
+    align-items: center !important;
+    appearance: none !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--iarf-ui-button-radius) !important;
+    box-shadow: none !important;
+    color: var(--network-control-text, var(--color-gray-700, #374151)) !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    flex-shrink: 0 !important;
+    font-family: var(--iarf-ui-font-body) !important;
+    font-size: var(--iarf-ui-button-font-size) !important;
+    font-weight: 600 !important;
+    gap: var(--iarf-ui-button-gap) !important;
+    height: var(--iarf-ui-button-height) !important;
+    justify-content: center !important;
+    letter-spacing: 0 !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    min-height: var(--iarf-ui-button-height) !important;
+    outline: none !important;
+    padding: 0 var(--iarf-ui-button-padding-x) !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease,
+        box-shadow 150ms ease,
+        opacity 150ms ease !important;
+    white-space: nowrap !important;
+    width: auto !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button:hover,
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button:focus-visible {
+    background-color: var(--network-control-elevated, #fff) !important;
+    border-color: var(--network-control-border, var(--color-blue-100, #dbeafe)) !important;
+    color: var(--network-control-text, var(--iarf-ui-primary)) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button:disabled {
+    cursor: not-allowed !important;
+    opacity: 0.6 !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button--compact {
+    --iarf-ui-button-height: 1.625rem;
+    --iarf-ui-button-padding-x: 0.375rem;
+    --iarf-ui-button-gap: 0.25rem;
+    --iarf-ui-button-font-size: 0.75rem;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button--xs {
+    --iarf-ui-button-height: 1.75rem;
+    --iarf-ui-button-padding-x: 0.5rem;
+    --iarf-ui-button-gap: 0.25rem;
+    --iarf-ui-button-font-size: 0.75rem;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button--sm {
+    --iarf-ui-button-height: 2rem;
+    --iarf-ui-button-padding-x: 0.625rem;
+    --iarf-ui-button-gap: 0.375rem;
+    --iarf-ui-button-font-size: 0.8125rem;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button--md {
+    --iarf-ui-button-height: 2.5rem;
+    --iarf-ui-button-padding-x: 0.875rem;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button--icon-only {
+    padding: 0 !important;
+    width: var(--iarf-ui-button-height) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button--round {
+    border-radius: 9999px !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button--full {
+    width: 100% !important;
+}
+
+/* Meeting actions fill narrow cards and modal footers, then return to their
+   natural control width once the layout has room for side-by-side actions. */
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-meetings-responsive-action {
+    width: 100% !important;
+}
+
+@media (min-width: 640px) {
+    :is(.iarf-network, .iarf-app--network, [data-iarf-app='network'])
+        .iarf-meetings-responsive-action {
+        width: auto !important;
+    }
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button--primary {
+    background-color: var(--iarf-ui-primary) !important;
+    border-color: var(--iarf-ui-primary) !important;
+    color: var(--network-control-on-action, #fff) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button--primary:hover,
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network'])
+    .iarf-ui-button--primary:focus-visible {
+    background-color: var(--network-control-action-hover, var(--iarf-ui-primary-dark)) !important;
+    border-color: var(--network-control-action-hover, var(--iarf-ui-primary-dark)) !important;
+    color: var(--network-control-on-action, #fff) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button--outline {
+    background-color: var(--network-control-surface, #fff) !important;
+    border-color: var(--network-control-border, var(--color-gray-300, #d1d5db)) !important;
+}
+
+/* A dialog takes focus as a whole when it opens; the ring belongs on its controls. */
+[data-iarf-dialog]:focus {
+    outline: none;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button--soft,
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button--selected {
+    background-color: color-mix(
+        in srgb,
+        var(--network-control-selection, #eff6ff) 45%,
+        var(--network-control-surface, #fff)
+    ) !important;
+    border-color: var(--network-control-border, var(--color-blue-200, #bfdbfe)) !important;
+    color: var(--network-control-selection-text, var(--iarf-ui-primary)) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button--ghost {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    color: var(--network-control-muted, var(--color-gray-600, #4b5563)) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button--header {
+    background-color: rgb(255 255 255 / 0.1) !important;
+    border-color: transparent !important;
+    color: var(--network-control-text, #fff) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button--header:hover,
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network'])
+    .iarf-ui-button--header:focus-visible {
+    background-color: var(--network-control-elevated, rgb(255 255 255 / 0.2)) !important;
+    color: var(--network-control-text, #fff) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button--liked {
+    background-color: var(
+        --network-control-danger-surface,
+        var(--color-red-50, #fef2f2)
+    ) !important;
+    border-color: var(--network-control-border, var(--color-red-100, #fee2e2)) !important;
+    color: var(--network-control-danger, var(--color-red-600, #dc2626)) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button--warning {
+    background-color: var(
+        --network-control-warning-surface,
+        var(--color-yellow-50, #fefce8)
+    ) !important;
+    border-color: var(--network-control-border, var(--color-yellow-200, #fef08a)) !important;
+    color: var(--network-control-warning, var(--color-yellow-700, #a16207)) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button--danger {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    color: var(--network-control-danger, var(--color-red-600, #dc2626)) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button__icon {
+    color: currentColor !important;
+    height: 1em !important;
+    width: 1em !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button__label {
+    line-height: 1 !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button__count {
+    background-color: var(--network-control-elevated, var(--color-gray-100, #f3f4f6)) !important;
+    border-radius: 9999px !important;
+    color: var(--network-control-muted, var(--color-gray-600, #4b5563)) !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    margin-left: 0.25rem !important;
+    padding: 0.125rem 0.375rem !important;
+}
+
+/* Compact feed controls should stay identical in global and group activity. */
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .expanded-post-collapse {
+    --iarf-ui-button-padding-x: 0.75rem;
+    background-color: var(--color-gray-100, #f3f4f6) !important;
+    border-color: transparent !important;
+    color: var(--color-gray-500, #6b7280) !important;
+    font-size: 0.6875rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .expanded-post-collapse:hover,
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network'])
+    .expanded-post-collapse:focus-visible {
+    background-color: var(--color-blue-50, #eff6ff) !important;
+    border-color: transparent !important;
+    color: var(--iarf-ui-primary) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-field-shell {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-field {
+    appearance: none !important;
+    background-color: var(--network-control-surface, var(--color-gray-50, #f9fafb)) !important;
+    border: 1px solid var(--network-control-field-border, var(--color-gray-200, #e5e7eb)) !important;
+    border-radius: 0.5rem !important;
+    box-shadow: none !important;
+    color: var(--network-control-text, var(--color-gray-700, #374151)) !important;
+    display: block !important;
+    font-size: 0.875rem !important;
+    height: 2.5rem !important;
+    line-height: 1.25rem !important;
+    margin: 0 !important;
+    min-height: 2.5rem !important;
+    outline: none !important;
+    padding: 0.5rem 0.75rem !important;
+    transition:
+        border-color 150ms ease,
+        background-color 150ms ease,
+        box-shadow 150ms ease !important;
+    width: 100% !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network'])
+    .iarf-ui-field-shell--with-icon
+    .iarf-ui-field {
+    padding-left: 2.5rem !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-field--sm {
+    font-size: 0.75rem !important;
+    height: 2.25rem !important;
+    line-height: 1rem !important;
+    min-height: 2.25rem !important;
+    padding: 0.5rem 0.625rem !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network'])
+    .iarf-ui-field-shell--with-icon
+    .iarf-ui-field--sm {
+    padding-left: 2.25rem !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-field--lg {
+    border-radius: 0.75rem !important;
+    font-size: 1.125rem !important;
+    height: 3rem !important;
+    line-height: 1.5rem !important;
+    min-height: 3rem !important;
+    padding: 0.75rem 1rem !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network'])
+    .iarf-ui-field-shell--with-icon
+    .iarf-ui-field--lg {
+    padding-left: 4rem !important;
+}
+
+/* A text area grows with its rows; a drop-down keeps room for its arrow. */
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) textarea.iarf-ui-field {
+    height: auto !important;
+    resize: vertical !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) select.iarf-ui-field {
+    padding-inline-end: 2.75rem !important;
+    text-overflow: ellipsis !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) select.iarf-ui-field[multiple] {
+    height: auto !important;
+    padding-inline-end: 1rem !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-field-chevron {
+    color: var(--network-control-muted, var(--color-gray-500, #6b7280)) !important;
+    height: 1.125rem !important;
+    inset-block-start: 50% !important;
+    inset-inline-end: 1rem !important;
+    pointer-events: none !important;
+    position: absolute !important;
+    transform: translateY(-50%) !important;
+    width: 1.125rem !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-field::placeholder {
+    color: var(--network-control-muted, var(--color-gray-400, #9ca3af)) !important;
+    opacity: 1 !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-field:focus {
+    background-color: var(--network-control-surface, #fff) !important;
+    border-color: var(--network-control-focus, var(--iarf-ui-primary)) !important;
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--iarf-ui-primary) 20%, transparent) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-field-icon-slot {
+    align-items: center !important;
+    color: var(--network-control-muted, var(--color-gray-400, #9ca3af)) !important;
+    display: flex !important;
+    inset: 0 auto 0 0 !important;
+    justify-content: center !important;
+    pointer-events: none !important;
+    position: absolute !important;
+    width: 2.5rem !important;
+    z-index: 1 !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network'])
+    .iarf-ui-field-icon-slot
+    .iarf-ui-field-icon {
+    color: currentColor !important;
+    display: block !important;
+    height: 0.875rem !important;
+    position: static !important;
+    transform: none !important;
+    width: 0.875rem !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network'])
+    .iarf-ui-field-shell--sm
+    .iarf-ui-field-icon-slot {
+    width: 2.25rem !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network'])
+    .iarf-ui-field-shell--sm
+    .iarf-ui-field-icon {
+    height: 0.8125rem !important;
+    width: 0.8125rem !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network'])
+    .iarf-ui-field-shell--lg
+    .iarf-ui-field-icon-slot {
+    width: 4rem !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network'])
+    .iarf-ui-field-shell--lg
+    .iarf-ui-field-icon {
+    height: 1.125rem !important;
+    width: 1.125rem !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network'])
+    .iarf-ui-field-shell
+    > .iarf-ui-field-icon {
+    color: var(--network-control-muted, var(--color-gray-400, #9ca3af)) !important;
+    height: 0.875rem !important;
+    left: 0.875rem !important;
+    pointer-events: none !important;
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 0.875rem !important;
+    z-index: 1 !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button--default {
+    color: var(--network-control-text, var(--color-gray-700, #374151)) !important;
+}
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network'])
+    :is(.iarf-ui-button--soft, .iarf-ui-button--selected):is(:hover, :focus-visible) {
+    background-color: var(--network-control-selection, #fff) !important;
+    border-color: var(--network-control-border, var(--color-blue-100, #dbeafe)) !important;
+    color: var(--network-control-selection-text, var(--iarf-ui-primary)) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network'])
+    :is(.iarf-ui-button--liked, .iarf-ui-button--danger):is(:hover, :focus-visible) {
+    background-color: var(--network-control-danger-surface, #fff) !important;
+    border-color: var(--network-control-danger, var(--color-blue-100, #dbeafe)) !important;
+    color: var(--network-control-danger, var(--iarf-ui-primary)) !important;
+}
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network'])
+    .iarf-ui-button--warning:is(:hover, :focus-visible) {
+    background-color: var(--network-control-warning-surface, #fff) !important;
+    border-color: var(--network-control-warning, var(--color-blue-100, #dbeafe)) !important;
+    color: var(--network-control-warning, var(--iarf-ui-primary)) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button--primary:active {
+    background-color: var(--network-control-action-active, var(--iarf-ui-primary-dark)) !important;
+    border-color: var(--network-control-action-active, var(--iarf-ui-primary-dark)) !important;
+}
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-button:focus-visible {
+    outline: 2px solid var(--iarf-appearance-focus, var(--iarf-ui-primary)) !important;
+    outline-offset: 2px;
+}
+
+@include scope.dark() {
+    & {
+        --network-control-text: var(--iarf-appearance-text);
+        --network-control-elevated: var(--iarf-appearance-elevated);
+        --network-control-border: var(--iarf-appearance-border);
+        --network-control-on-action: var(--iarf-appearance-on-action);
+        --network-control-action-hover: var(--iarf-appearance-action-hover);
+        --network-control-selection: var(--iarf-appearance-selection);
+        --network-control-selection-text: var(--iarf-appearance-selection-text);
+        --network-control-muted: var(--iarf-appearance-muted);
+        --network-control-danger-surface: var(--iarf-appearance-danger-surface);
+        --network-control-danger: var(--iarf-appearance-danger);
+        --network-control-warning-surface: var(--iarf-appearance-warning-surface);
+        --network-control-warning: var(--iarf-appearance-warning);
+        --network-control-surface: var(--iarf-appearance-surface);
+        --network-control-field-border: var(--network-field-border);
+        --network-control-focus: var(--iarf-appearance-focus);
+        --network-control-action-active: var(--iarf-appearance-action-active);
+    }
+}

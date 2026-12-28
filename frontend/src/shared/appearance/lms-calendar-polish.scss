@@ -1,0 +1,370 @@
+@use './scope';
+
+/* .iarf-lms-catalog      CourseCatalog root (CourseCatalog/index.tsx)  */
+/* .iarf-course-view-shell CourseView shell (CourseView/index.tsx)      */
+/* .iarf-personal-calendar PersonalCalendar root (calendar/pages)       */
+/* Screenshot refinements (24 Sep 2026, dark only):                     */
+/* .course-description-fade      Collapsed About fade (CourseView)      */
+/* .course-syllabus-row/upcoming Syllabus rows (CourseView)              */
+/* .upcoming-sessions-ribbon/bar/cell/date                              */
+/*                       Catalogue strip (UpcomingSessionsRibbon)        */
+/* .course-catalog-filter-panel  Filter sidebar (CourseCatalog)          */
+/* .catalog-type-toggle-track/label Type switches (CourseCatalog)        */
+/* .partner-learning-gateway*    Partner card (PartnerLearningGateway)  */
+/* .partner-learning-settings-title Settings H2 (PartnerLearningSettingsPanel) */
+/* .partner-learning-enable-track Settings switch (same pale-fill fix)  */
+
+/* -- Translucent white badges/overlays keep translucency on surface -- */
+
+@include scope.dark() {
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) .bg-white\/90 {
+        background-color: color-mix(
+            in srgb,
+            var(--iarf-appearance-surface) 90%,
+            transparent
+        ) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) .bg-white\/95 {
+        background-color: color-mix(
+            in srgb,
+            var(--iarf-appearance-surface) 95%,
+            transparent
+        ) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) .bg-white\/80 {
+        background-color: color-mix(
+            in srgb,
+            var(--iarf-appearance-surface) 80%,
+            transparent
+        ) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) .bg-white\/70 {
+        background-color: color-mix(
+            in srgb,
+            var(--iarf-appearance-surface) 70%,
+            transparent
+        ) !important;
+    }
+
+    /* -- Translucent neutral washes (switcher tracks, chips, hover) ------ */
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) :is(.bg-gray-50\/50) {
+        background-color: color-mix(
+            in srgb,
+            var(--iarf-appearance-sunken) 50%,
+            transparent
+        ) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) :is(.bg-gray-100\/80) {
+        background-color: color-mix(
+            in srgb,
+            var(--iarf-appearance-sunken) 80%,
+            transparent
+        ) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar)
+        :is(.bg-gray-200\/50, .hover\:bg-gray-200\/50:hover) {
+        background-color: color-mix(
+            in srgb,
+            var(--iarf-appearance-elevated) 50%,
+            transparent
+        ) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) :is(.bg-gray-200\/70) {
+        background-color: color-mix(
+            in srgb,
+            var(--iarf-appearance-elevated) 70%,
+            transparent
+        ) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) :is(.bg-gray-200\/80) {
+        background-color: color-mix(
+            in srgb,
+            var(--iarf-appearance-elevated) 80%,
+            transparent
+        ) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar)
+        :is(.border-gray-200\/50, .border-gray-200\/60) {
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar)
+        :is(.ring-gray-200\/50) {
+        --tw-ring-color: var(--iarf-appearance-border) !important;
+    }
+
+    /* -- Translucent info washes (selected cards, language rows) --------- */
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) :is(.bg-blue-50\/50) {
+        background-color: color-mix(
+            in srgb,
+            var(--iarf-appearance-info-surface) 50%,
+            transparent
+        ) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) :is(.bg-blue-50\/60) {
+        background-color: color-mix(
+            in srgb,
+            var(--iarf-appearance-info-surface) 60%,
+            transparent
+        ) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) :is(.bg-blue-50\/70) {
+        background-color: color-mix(
+            in srgb,
+            var(--iarf-appearance-info-surface) 70%,
+            transparent
+        ) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar)
+        :is(.text-blue-800\/80, .text-blue-900\/75) {
+        color: var(--iarf-appearance-info) !important;
+    }
+
+    /* -- Course card status badges (Concluded / Public) ------------------- */
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) .bg-green-600\/90 {
+        background-color: var(--iarf-appearance-success-surface) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) .bg-blue-600\/90 {
+        background-color: var(--iarf-appearance-info-surface) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar)
+        :is(.bg-green-600\/90.text-white, .bg-green-600\/90 .text-white) {
+        color: var(--iarf-appearance-success) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar)
+        :is(.bg-blue-600\/90.text-white, .bg-blue-600\/90 .text-white) {
+        color: var(--iarf-appearance-info) !important;
+    }
+
+    /* -- Brand-ink text and selection chrome ------------------------------ */
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar)
+        :is(.text-primary, .hover\:text-primary:hover) {
+        color: var(--iarf-appearance-link) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar)
+        :is(.border-primary, .border-primary\/40, .border-blue-600) {
+        border-color: var(--iarf-appearance-action) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar)
+        :is(.ring-primary, .ring-primary\/20) {
+        --tw-ring-color: var(--iarf-appearance-action) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) :is(.border-blue-50) {
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar)
+        :is(.hover\:bg-blue-50:hover) {
+        background-color: var(--iarf-appearance-info-surface) !important;
+    }
+    /* Catalogue and settings switches: the checked track resolves to the
+ * dark selection wash with a readable light thumb, never the full pale
+ * action fill. Keyboard focus keeps the 2px focus ring on the track. */
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar)
+        :is(:where(.peer):checked ~ .peer-checked\:bg-primary) {
+        background-color: var(--iarf-appearance-selection) !important;
+        color: var(--iarf-appearance-selection-text) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar)
+        :is(
+            :where(.peer):focus-visible
+                + :is(.catalog-type-toggle-track, .partner-learning-enable-track)
+        ) {
+        outline: 2px solid var(--iarf-appearance-focus) !important;
+        outline-offset: 2px;
+    }
+
+    /* -- Enrol banner: flat info surface instead of the light gradient ---- */
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) :is(.from-blue-50) {
+        background-image: none !important;
+        background-color: var(--iarf-appearance-info-surface) !important;
+    }
+
+    /* -- Remaining unlisted solids (task-deadline badge, control, greens) - */
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) :is(.bg-teal-50) {
+        background-color: var(--iarf-appearance-info-surface) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) :is(.text-teal-800) {
+        color: var(--iarf-appearance-info) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar)
+        :is(.border-teal-100, .border-amber-400) {
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) :is(.text-green-900) {
+        color: var(--iarf-appearance-success) !important;
+    }
+
+    /* -- Modal scrims use the dark contract scrim ------------------------- */
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) :is(.bg-black\/50) {
+        background-color: rgb(0 0 0 / 65%) !important;
+    }
+
+    /* Enrol and login actions must keep the foreground paired with their
+   semantic hover fill, rather than the literal blue utility. */
+    .iarf-course-view-shell .bg-primary.hover\:bg-blue-700:hover:not(:disabled) {
+        background-color: var(--iarf-appearance-action-hover) !important;
+        color: var(--iarf-appearance-on-action) !important;
+    }
+
+    /* -- Semantic disabled buttons (not just reduced opacity) ------------- */
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) :is(button:disabled) {
+        background-color: var(--iarf-appearance-disabled) !important;
+        border-color: var(--iarf-appearance-border) !important;
+        color: var(--iarf-appearance-disabled-text) !important;
+    }
+
+    /* -- FullCalendar button chrome (index.css hardcodes light) ----------- */
+    .personal-calendar-grid .iarf-fc .iarf-fc-button-primary {
+        background: var(--iarf-appearance-surface) !important;
+        border-color: var(--iarf-appearance-border) !important;
+        box-shadow: none !important;
+        color: var(--iarf-appearance-link) !important;
+    }
+    .personal-calendar-grid
+        .iarf-fc
+        :is(.iarf-fc-button-primary:hover, .iarf-fc-button-primary:focus-visible) {
+        background: var(--iarf-appearance-selection) !important;
+        border-color: var(--iarf-appearance-action) !important;
+        color: var(--iarf-appearance-selection-text) !important;
+    }
+    .personal-calendar-grid
+        .iarf-fc
+        :is(
+            .iarf-fc-button-primary:not(:disabled).iarf-fc-button-active,
+            .iarf-fc-button-primary:not(:disabled):active
+        ) {
+        background: var(--iarf-appearance-action) !important;
+        border-color: var(--iarf-appearance-action) !important;
+        color: var(--iarf-appearance-on-action) !important;
+    }
+    .personal-calendar-grid .iarf-fc .iarf-fc-button-primary:disabled {
+        background: var(--iarf-appearance-disabled) !important;
+        border-color: var(--iarf-appearance-border) !important;
+        color: var(--iarf-appearance-disabled-text) !important;
+    }
+    /* Compact month event text (index.css hardcodes #374151). */
+    .personal-calendar-grid .iarf-fc-dayGridMonth-view .iarf-fc-event-main {
+        color: var(--iarf-appearance-text) !important;
+    }
+}
+@media not print {
+    html[data-iarf-mode='dark']
+        :is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+        .iarf-personal-calendar
+        .iarf-fc,
+    :is(
+            .iarf-network[data-iarf-appearance='v1'],
+            .iarf-network [data-iarf-appearance='v1']
+        )[data-iarf-mode='dark']
+        .iarf-personal-calendar
+        .iarf-fc {
+        --fc-classic-button: var(--iarf-appearance-action);
+        --fc-classic-button-border: var(--iarf-appearance-action);
+        --fc-classic-button-strong: var(--iarf-appearance-action-active);
+        --fc-classic-button-strong-border: var(--iarf-appearance-action-active);
+        --fc-classic-button-outline: var(--iarf-appearance-focus);
+        --fc-classic-button-foreground: var(--iarf-appearance-on-action);
+        --fc-classic-primary: var(--iarf-appearance-action);
+        --fc-classic-primary-foreground: var(--iarf-appearance-on-action);
+        --fc-classic-event: var(--iarf-appearance-action);
+        --fc-classic-event-contrast: var(--iarf-appearance-on-action);
+        --fc-classic-background-event: var(--iarf-appearance-success);
+        --fc-classic-highlight: var(--iarf-appearance-selection);
+        --fc-classic-today: var(--iarf-appearance-selection);
+        --fc-classic-now: var(--iarf-appearance-danger);
+        --fc-classic-background: var(--iarf-appearance-surface);
+        --fc-classic-faint: color-mix(in srgb, var(--iarf-appearance-text) 4%, transparent);
+        --fc-classic-muted: color-mix(in srgb, var(--iarf-appearance-text) 8%, transparent);
+        --fc-classic-strong: color-mix(in srgb, var(--iarf-appearance-text) 14%, transparent);
+        --fc-classic-foreground: var(--iarf-appearance-text);
+        --fc-classic-faint-foreground: var(--iarf-appearance-muted);
+        --fc-classic-muted-foreground: var(--iarf-appearance-muted);
+        --fc-classic-border: var(--iarf-appearance-border);
+        --fc-classic-strong-border: var(--iarf-appearance-border);
+    }
+}
+/* Calmer static chrome uses the decorative appearance-border token,     */
+/* never control-border/action. Type carries matched semantic pairs.     */
+
+/* Collapsed About description: the light from-white fade must dissolve
+ * into the dark card surface instead of flashing white. */
+
+@include scope.dark() {
+    .iarf-course-view-shell .course-description-fade {
+        background-image: linear-gradient(
+            to top,
+            var(--iarf-appearance-surface),
+            transparent
+        ) !important;
+    }
+
+    /* Syllabus Upcoming rows: static cards keep the calm decorative border
+ * and lose the bright action ring glow. Titles keep the link pair. */
+    .iarf-course-view-shell .course-syllabus-upcoming {
+        background-color: var(--iarf-appearance-surface) !important;
+        border-color: var(--iarf-appearance-border) !important;
+        --tw-ring-color: var(--iarf-appearance-border) !important;
+    }
+
+    /* Catalogue upcoming strip: responsive sm:/lg: divider utilities bypass
+ * the shared content.scss exact-match rules, so the hooked bar, cells and
+ * date badges explicitly re-home every divider to the calm border. */
+    .iarf-lms-catalog
+        :is(.upcoming-sessions-bar, .upcoming-sessions-cell, .upcoming-sessions-date) {
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    .iarf-lms-catalog .course-catalog-filter-panel,
+    .iarf-lms-catalog #course-catalog-filters select {
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    .iarf-lms-catalog .catalog-type-toggle-label {
+        color: var(--iarf-appearance-text) !important;
+    }
+    /* Settings enable switch rests on the elevated wash while off; the
+ * checked selection wash above applies once enabled. */
+    .iarf-lms-catalog :is(:where(.peer):not(:checked) + .partner-learning-enable-track) {
+        background-color: var(--iarf-appearance-elevated) !important;
+    }
+
+    /* Partner Learning gateway card: near-black slate and dim sky utilities
+ * are re-homed to matched semantic pairs; the static card keeps the calm
+ * decorative border. */
+    .iarf-lms-catalog .partner-learning-gateway {
+        background-color: var(--iarf-appearance-surface) !important;
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    .iarf-lms-catalog .partner-learning-gateway-title {
+        color: var(--iarf-appearance-text) !important;
+    }
+    .iarf-lms-catalog :is(.partner-learning-gateway-kicker, .partner-learning-gateway-visual) {
+        color: var(--iarf-appearance-info) !important;
+    }
+    .iarf-lms-catalog .partner-learning-gateway-visual {
+        background-color: var(--iarf-appearance-info-surface) !important;
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    .iarf-lms-catalog .partner-learning-gateway-body {
+        color: var(--iarf-appearance-text) !important;
+    }
+    /* Partner Learning settings heading: the near-black slate utility is not
+ * covered by the shared exact-match text rules, so the hooked settings
+ * title explicitly re-homes to the matched text pair. */
+    .iarf-lms-catalog .partner-learning-settings-title {
+        color: var(--iarf-appearance-text) !important;
+    }
+}
+
+@media (forced-colors: active) {
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) {
+        forced-color-adjust: auto;
+    }
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) :focus-visible {
+        outline-color: Highlight;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar),
+    :is(.iarf-lms-catalog, .iarf-course-view-shell, .iarf-personal-calendar) * {
+        transition-duration: 0s;
+        animation-duration: 0s;
+    }
+}

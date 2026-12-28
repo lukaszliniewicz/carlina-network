@@ -1,0 +1,21 @@
+{
+	"valid": [
+		"Plain text",
+		"Read [our vision](/our-vision-and-identity/).",
+		"[Privacy](https://example.org/privacy?x=1#y)",
+		"Two [a](/a) and [b](https://b.example/c)",
+		"Brackets [like this] are fine",
+		"[🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍](/x)"
+	],
+	"invalid": [
+		"[a](http://example.org)",
+		"[a](//example.org)",
+		"[a](javascript:alert(1))",
+		"[a](https://user@example.org)",
+		"[a](https://example.org:8443/x)",
+		"[a](relative/path)",
+		"broken [a]( /x)",
+		"[a](/x y)",
+		"[🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍🌍](/x)"
+	]
+}

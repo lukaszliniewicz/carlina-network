@@ -1,0 +1,72 @@
+{
+  "name": "p10-operation-manifest",
+  "recorded_from": "Pandrator 0.17.0 (local disposable instance, see tools/pandrator/README.md)",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/translation-project-operations/38008bc6-91f0-4229-8b93-5c5474edfb4f/exports/manifest",
+    "headers": {
+      "Authorization": "<redacted>"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Cache-Control": "private, no-store",
+      "Connection": "close",
+      "Content-Length": "1423",
+      "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-qYBygtv9nqnPJ07c6RM+L0lk4dMUfq6Na1kIZ2QXvW8='",
+      "Content-Type": "application/json",
+      "Permissions-Policy": "camera=(), geolocation=(), microphone=(self)",
+      "Referrer-Policy": "no-referrer",
+      "Server": "waitress",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "SAMEORIGIN",
+      "X-Request-Id": "94a2437a-ba9d-45cd-8950-9fe10f4d8ff0"
+    },
+    "body": {
+      "manifest": {
+        "complete": true,
+        "export_kind": "subtitles",
+        "languages": [
+          {
+            "artifact_id": "b3a99fe4-7d4f-4e18-85be-6061e989032a",
+            "artifacts": [
+              {
+                "artifact_id": "b3a99fe4-7d4f-4e18-85be-6061e989032a",
+                "filename": "tr-63a1-fixture-languages-d82c6c49-pl-r2-96ac203fd8e1.srt",
+                "output_kind": "srt",
+                "sha256": "96ac203fd8e13c390940e394ed22ea110e19f5dbbee210ccb3f082e6341963ff",
+                "size_bytes": 225,
+                "source_translation_artifact_id": "8000681d-2862-462b-8ccf-3bc789d4d83f",
+                "source_translation_revision": 3
+              }
+            ],
+            "branch_id": "2857c25d-d2ab-4997-bcdd-c6cb2957b620",
+            "filename": "tr-63a1-fixture-languages-d82c6c49-pl-r2-96ac203fd8e1.srt",
+            "language": "pl",
+            "operation_state": "completed",
+            "output_kind": "srt",
+            "reason": null,
+            "sha256": "96ac203fd8e13c390940e394ed22ea110e19f5dbbee210ccb3f082e6341963ff",
+            "size_bytes": 225,
+            "source_translation_artifact_id": "8000681d-2862-462b-8ccf-3bc789d4d83f",
+            "source_translation_revision": 3,
+            "state": "completed"
+          }
+        ],
+        "manifest_digest": "98d17d2991cb2bd71ff48c47d2c4fb0897a9f18433bf3f546db78a4e8ac545d3",
+        "manifest_version": 1,
+        "operation_id": "38008bc6-91f0-4229-8b93-5c5474edfb4f",
+        "project_id": "2c5d6c49-b8f3-4670-8d4e-fbfa2d483ee2",
+        "project_name": "TR-63a1 fixture languages d82c6c49",
+        "project_revision": 2,
+        "source_checkpoint": {
+          "artifact_id": "6c50682e-c365-489f-ae87-52595a806de4",
+          "sha256": "9c4527c55aa2a8237d3d48785dcccaccf283bf2d9cafd4e246062ec4856a11f1"
+        }
+      },
+      "manifest_digest": "98d17d2991cb2bd71ff48c47d2c4fb0897a9f18433bf3f546db78a4e8ac545d3"
+    }
+  }
+}

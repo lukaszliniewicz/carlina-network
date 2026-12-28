@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//IARF//IARF Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:103@www.example.org
+DTSTAMP:19700101T000000Z
+DTSTART:20270701T160000Z
+DTEND:20270701T173000Z
+SUMMARY:Council call\; budget\, reports
+DESCRIPTION:For more details\, visit: https://www.example.org/event/council
+ -call/\n\nAgenda: budget\, reports\;\nvotes at 17:00\nthen close\n\nJoin o
+ nline: https://zoom.example/j/1
+LOCATION:Online
+URL:https://www.example.org/event/council-call/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,126 @@
+<?php
+
+/*
+ * Names-only Free Library 1.7.192 declarations, read by the names check (phpstan-names.neon).
+ * The main run does not read this file: a declared class makes its class_exists() guards
+ * look always true to the main run's level-5 rules. The Library and the Google client
+ * classes are optional at runtime. Signatures follow the Library checkout beside the Network.
+ */
+
+/** Library helper for public addresses of its files (includes/free-library-helpers.php). */
+function free_library_get_local_file_url( $relative_path ) {}
+
+/** Library canonical policy decisions, all static (includes/core/class-free-library-policy-service.php). */
+final class Free_Library_Policy_Service {
+    public static function decide_item_index( $item ) {}
+    public static function decide_item_content_read( $item, $share_token = '', $principal_id = null ) {}
+    public static function decide_item_content_download( $item, $share_token = '', $principal_id = null ) {}
+}
+
+/** Library database access (includes/class-free-library-database.php). */
+class Free_Library_Database {
+    public static function instance(): self {}
+    public function get_table_name( $name ): ?string {}
+}
+
+/** Library transaction probe (includes/core/class-free-library-transaction-state.php). */
+final class Free_Library_Transaction_State {
+    public static function is_active( $db ) {}
+}
+
+/** Library document resource resolver (includes/services/class-free-library-document-resource-service.php). */
+class Free_Library_Document_Resource_Service {
+    public static function describe_linkable_resource( $item_id, array $version_ids = array() ) {}
+    public static function describe( $item_id, $user_id = 0, $version_ids = array(), $context = 'view', $share_token = '' ) {}
+    public static function resolve_projected_version( $item_id, $source_version_id, $course_id = 0 ) {}
+}
+
+/** Library LMS projection service (includes/services/class-free-library-lms-projection-service.php). */
+class Free_Library_LMS_Projection_Service {
+    public function __construct( array $dependencies = array() ) {}
+    public function stage_projection( $lms_course_id, $lms_revision_id, $payload, $checksum = '', $expected_active_revision_id = 0 ) {}
+    public function promote_projection( $lms_course_id, $lms_revision_id, $options = array() ) {}
+    public function publish_staged_captions( $lms_course_id, $lms_revision_id ) {}
+    public function activate_staged_captions( $lms_course_id, $lms_revision_id ) {}
+    public function compensate_staged_captions( $lms_course_id, $lms_revision_id ) {}
+    public function finalize_staged_captions( $lms_course_id, $lms_revision_id, $lease_guard = null ) {}
+    public function supports_deferred_captions() {}
+    public function validate_deferred_caption_delivery( $lms_course_id, $lms_revision_id ) {}
+    public function synchronize_published_captions( $lms_course_id, $lms_revision_id, $lease_guard = null ) {}
+}
+
+/**
+ * Google Drive models of the Library's bundled Google client (vendor/google/apiclient-services).
+ * Google\Model reads its field array from func_get_args(), so each constructor takes one array.
+ */
+class Google_Service_Drive_DriveFile {
+    /** @param array<string,mixed> $data Field values. */
+    public function __construct( array $data = [] ) {}
+}
+
+class Google_Service_Drive_Permission {
+    /** @param array<string,mixed> $data Field values. */
+    public function __construct( array $data = [] ) {}
+}
+
+class Google_Service_Drive_DriveFileShortcutDetails {
+    /** @param array<string,mixed> $data Field values. */
+    public function __construct( array $data = [] ) {}
+    public function setTargetId( $targetId ) {}
+}
+
+/** Library Google authorization base (includes/class-free-library-google-authorization.php). */
+abstract class Free_Library_Google_Authorization {
+    public function is_authorized() {}
+    public function get_authorization_error_message() {}
+    public function get_client() {}
+}
+
+/** Library Google Drive wrapper (includes/class-free-library-google-drive-api.php). */
+class Free_Library_Google_Drive_API extends Free_Library_Google_Authorization {
+    public static function instance() {}
+    public function get_file_details( $file_id, $fields = 'webContentLink,mimeType,thumbnailLink', &$not_found = null ) {}
+    public function download_file_content( $file_id ) {}
+}
+
+/** Library version navigation for reading starts (includes/services/class-free-library-version-navigation-service.php). */
+final class Free_Library_Version_Navigation_Service {
+    public function read( int $version_id, int $course_id = 0 ) {}
+}
+
+/** Library author records (includes/services/class-free-library-author-service.php). */
+class Free_Library_Author_Service {
+    public function save_author_details( $author_data_array, bool $new_person = false ) {}
+}
+
+/** Library item classification (includes/core/class-free-library-lms-projection-classifier.php). */
+final class Free_Library_LMS_Projection_Classifier {
+    public static function classify( $item ) {}
+}
+
+/** Library local storage paths (includes/services/class-free-library-local-storage.php). */
+class Free_Library_Local_Storage {
+    public function get_path( $reference ) {}
+}
+
+/** Library digest REST controller (includes/rest-api/class-free-library-rest-digest-controller.php). */
+class Free_Library_REST_Digest_Controller {
+    public function get_digest_items( $request ) {}
+}
+
+/** Library version table of contents (includes/services/class-free-library-version-toc-service.php). */
+final class Free_Library_Version_TOC_Service {
+    public function source_fingerprint( $version ) {}
+    public function canonicalize_entries( $entries ) {}
+}
+
+/** Google API client classes the Library bundles and the Network instantiates behind class_exists(). */
+class Google_Service_Drive {
+    public function __construct( $clientOrConfig = [], $rootUrl = null ) {}
+}
+
+class Google_Http_MediaFileUpload {
+    public function __construct( $client, $request, $mimeType, $data, $resumable = false, $chunkSize = 0 ) {}
+    public function setFileSize( $size ) {}
+    public function nextChunk( $chunk = false ) {}
+}

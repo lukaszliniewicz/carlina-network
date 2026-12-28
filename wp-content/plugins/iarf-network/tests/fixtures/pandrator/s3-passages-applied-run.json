@@ -1,0 +1,83 @@
+{
+  "name": "s3-passages-applied-run",
+  "recorded_from": "Pandrator 0.17.0 (local disposable instance, see tools/pandrator/README.md)",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/translation-branches/b510d2cb-ef78-4367-946d-9ea32be91c8d/passages",
+    "headers": {
+      "Authorization": "<redacted>",
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "Idempotency-Key": "1bfda03a-2ea3-41ce-a61d-bf8f0564d9fc"
+    },
+    "body": {
+      "expected_head_artifact_id": "cc166d7f-0601-4d74-a259-20643d51c563",
+      "expected_head_revision": 1,
+      "passages": [
+        {
+          "id": "p000001",
+          "expected_text_sha256": "67d67928bc38e259905d394729bbc92426cfee329ac4b033c9c195a215a27c88",
+          "text": "Witaj poprawione."
+        }
+      ],
+      "rebase": "none",
+      "on_behalf_of": {
+        "system": "iarf-network",
+        "subject": "wp-user:123",
+        "name": "Gudrun",
+        "written_as": "person",
+        "accepted_by": null,
+        "worker": null
+      },
+      "note": "Checked.",
+      "dry_run": false
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Cache-Control": "private, no-store",
+      "Connection": "close",
+      "Content-Length": "696",
+      "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-qYBygtv9nqnPJ07c6RM+L0lk4dMUfq6Na1kIZ2QXvW8='",
+      "Content-Type": "application/json",
+      "Permissions-Policy": "camera=(), geolocation=(), microphone=(self)",
+      "Referrer-Policy": "no-referrer",
+      "Server": "waitress",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "SAMEORIGIN",
+      "X-Request-Id": "4d2a25f7-1f62-4dd0-9082-85e9f65bb29d"
+    },
+    "body": {
+      "applied": [
+        "p000001"
+      ],
+      "conflicts": [],
+      "head": {
+        "artifact_id": "ca60cf9e-2665-4b81-8b0e-86ff8608cddb",
+        "attribution": {
+          "actor": {
+            "token_id": "4917070a-e1b6-4919-a3dc-aa5a5ce5083d",
+            "user_id": "aa2fd744-02f7-4306-9944-4f308781beee",
+            "via": "token"
+          },
+          "note": "Checked.",
+          "on_behalf_of": {
+            "accepted_by": null,
+            "name": "Gudrun",
+            "subject": "wp-user:123",
+            "system": "iarf-network",
+            "worker": null,
+            "written_as": "person"
+          }
+        },
+        "composition_hash": "471d0c4f1c81b7adaed2bd28ce84a588d6c5cc649c50e7869419aa454862ea9c",
+        "content_hash": "2bf881682e8c31bba22871f439573d9cca2d6458b4d00ef330b50b2ca2ab9eed",
+        "created_at": "2026-12-14T23:34:52.348306+00:00",
+        "revision": 2,
+        "revision_id": "d05607fd-793b-4925-8f70-f85822b45dd7"
+      },
+      "rebased_from": null
+    }
+  }
+}

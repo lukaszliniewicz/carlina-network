@@ -1,0 +1,113 @@
+{
+  "form": "discussion-poll",
+  "method": "POST",
+  "route": "/iarf/v1/activity",
+  "cases": [
+    {
+      "name": "poll with several choices, a limit and votes that can change",
+      "body": {
+        "content": "<p>Wybierz do dwóch opcji.</p>",
+        "component": "activity",
+        "type": "poll",
+        "iarf_topic_title": "Która opcja? it's \\ 😀",
+        "tags": ["ankieta"],
+        "attachments": [],
+        "poll": {
+          "question": "Która opcja? it's \\ 😀",
+          "options": ["Zażółcić", "Tak & nie", "Nie, nie wiem"],
+          "is_anonymous": false,
+          "is_multiple": true,
+          "max_choices": 2,
+          "allow_vote_change": true
+        }
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "type": "poll",
+          "title": "Która opcja? it's \\ 😀",
+          "tags": "ankieta",
+          "poll": {
+            "question": "Która opcja? it's \\ 😀",
+            "options": ["Zażółcić", "Tak & nie", "Nie, nie wiem"],
+            "is_anonymous": false,
+            "is_multiple": true,
+            "max_choices": 2,
+            "allow_vote_change": true
+          }
+        }
+      }
+    },
+    {
+      "name": "anonymous single-choice poll, where the form leaves the limit at zero",
+      "body": {
+        "content": "<p>Anonimowo.</p>",
+        "component": "activity",
+        "type": "poll",
+        "iarf_topic_title": "Anonimowe pytanie",
+        "tags": [],
+        "attachments": [],
+        "poll": {
+          "question": "Anonimowe pytanie",
+          "options": ["Tak", "Nie"],
+          "is_anonymous": true,
+          "is_multiple": false,
+          "max_choices": 0,
+          "allow_vote_change": false
+        }
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "type": "poll",
+          "title": "Anonimowe pytanie",
+          "tags": "",
+          "poll": {
+            "question": "Anonimowe pytanie",
+            "options": ["Tak", "Nie"],
+            "is_anonymous": true,
+            "is_multiple": false,
+            "max_choices": 0,
+            "allow_vote_change": false
+          }
+        }
+      }
+    },
+    {
+      "name": "poll option typed with words in angle brackets",
+      "body": {
+        "content": "<p>Pytanie z opcją.</p>",
+        "component": "activity",
+        "type": "poll",
+        "iarf_topic_title": "Pytanie z opcją",
+        "tags": [],
+        "attachments": [],
+        "poll": {
+          "question": "Pytanie z opcją",
+          "options": ["Tak", "Nie <wiem>"],
+          "is_anonymous": false,
+          "is_multiple": false,
+          "max_choices": 0,
+          "allow_vote_change": false
+        }
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "type": "poll",
+          "title": "Pytanie z opcją",
+          "tags": "",
+          "poll": {
+            "question": "Pytanie z opcją",
+            "options": ["Tak", "Nie <wiem>"],
+            "is_anonymous": false,
+            "is_multiple": false,
+            "max_choices": 0,
+            "allow_vote_change": false
+          }
+        }
+      },
+      "known_problem": "The poll option goes through sanitize_text_field, which removes the words in angle brackets, so 'Nie <wiem>' is saved as 'Nie'."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-iarf-mode="light">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Newsletter notification settings preview</title>
+        <style>
+            body {
+                margin: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <div
+            id="root"
+            class="iarf-network mx-auto max-w-5xl p-4 sm:p-8"
+            data-iarf-appearance="v1"
+            data-iarf-app="network"
+            style="
+                --iarf-color-primary: #246fbd;
+                --iarf-color-primary-dark: #1a5494;
+                --iarf-color-primary-subtle: #e8f2ff;
+            "
+        ></div>
+        <script>
+            const mode = new URLSearchParams(location.search).get('mode');
+            if (mode === 'dark') document.documentElement.setAttribute('data-iarf-mode', mode);
+        </script>
+        <script type="module" src="./newsletter-settings.tsx"></script>
+    </body>
+</html>

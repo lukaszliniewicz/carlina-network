@@ -1,0 +1,26 @@
+{
+    "name": "iarf/network",
+    "description": "Carlina Network, a members' network for BuddyPress sites",
+    "type": "wordpress-plugin",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Lukasz Liniewicz",
+            "email": "maintainers@example.org"
+        }
+    ],
+    "config": {
+        "platform": {
+            "php": "8.3"
+        }
+    },
+    "require": {
+        "enshrined/svg-sanitize": "^1.1.1",
+        "minishlink/web-push": "^11.0.0",
+        "woocommerce/action-scheduler": "^4.2.0",
+        "predis/predis": "^3.6.1",
+        "guzzlehttp/guzzle": "^7.19.1",
+        "guzzlehttp/psr7": "^2.13.0",
+        "firebase/php-jwt": "7.2.1"
+    }
+}

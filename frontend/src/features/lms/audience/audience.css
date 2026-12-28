@@ -1,0 +1,149 @@
+.audience {
+    display: grid;
+    gap: 2.5rem;
+    max-width: 68rem;
+    color: var(--iarf-appearance-text);
+}
+.audience[aria-busy='true'] {
+    opacity: 0.6;
+}
+.audience section {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+}
+.audience__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.audience__header p {
+    margin: 0.25rem 0 0;
+    color: var(--iarf-appearance-muted);
+}
+.audience-period {
+    min-width: 14rem;
+}
+.audience__loading {
+    padding: 4rem 0;
+    color: var(--iarf-appearance-muted);
+    text-align: center;
+}
+
+/* The answers first, set like figures in a report. */
+.audience__figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1.5rem 2rem;
+    margin: 0;
+    padding: 1.25rem 0;
+    border-block: 1px solid var(--iarf-appearance-border);
+}
+.audience__figures > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+}
+.audience__figures dt {
+    font-weight: 400;
+}
+.audience__figures dd {
+    display: contents;
+}
+.audience__figures strong {
+    order: 1;
+    font-family: var(--iarf-font-heading, inherit);
+    font-size: 2.25rem;
+    font-weight: 600;
+    line-height: 1.15;
+}
+.audience__figures dd span {
+    order: -1;
+    color: var(--iarf-appearance-muted);
+    font-size: 0.875rem;
+}
+
+.audience-table {
+    position: relative;
+    overflow-x: auto;
+}
+.audience-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+}
+.audience-table :is(th, td) {
+    padding: 0.625rem 0 0.625rem 1.5rem;
+    border-bottom: 1px solid var(--iarf-appearance-border);
+    text-align: end;
+    vertical-align: middle;
+}
+.audience-table :is(th, td):first-child {
+    padding-inline-start: 0;
+    text-align: start;
+}
+.audience-table thead th {
+    color: var(--iarf-appearance-muted);
+    font-size: 0.875rem;
+    font-weight: 400;
+    vertical-align: bottom;
+}
+.audience-table tbody th {
+    min-width: 9rem;
+    max-width: 26rem;
+    font-weight: 500;
+    overflow-wrap: break-word;
+}
+.audience-table a {
+    color: var(--iarf-appearance-link);
+}
+.audience-table tbody th[data-part] {
+    padding-inline-start: 1.25rem;
+    font-weight: 400;
+}
+.audience-table small {
+    display: block;
+    color: var(--iarf-appearance-muted);
+    font-weight: 400;
+}
+.audience-none {
+    color: var(--iarf-appearance-muted);
+}
+
+.audience-curve {
+    display: inline-grid;
+    grid-template-columns: 5.625rem 7rem;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: start;
+}
+.audience-curve svg {
+    width: 5.625rem;
+    height: 1.625rem;
+    overflow: visible;
+    border-bottom: 1px solid var(--iarf-appearance-control-border);
+}
+.audience-curve polygon {
+    fill: var(--iarf-chart-1);
+    opacity: 0.14;
+}
+.audience-curve polyline {
+    fill: none;
+    stroke: var(--iarf-chart-1);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.audience-how {
+    max-width: 46rem;
+    color: var(--iarf-appearance-muted);
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+.audience-how p {
+    margin: 0 0 0.5rem;
+}

@@ -1,0 +1,117 @@
+<?php
+/** Configuration-only revision, preview, CAS and state-preservation checks. */
+// The options and the preset filter a site sets; none at first.
+$GLOBALS['integration_options']=[];
+function get_option($name,$default=false){return $GLOBALS['integration_options'][$name]??$default;}
+function has_filter($hook,$callback=false){return isset($GLOBALS['profile_foundation_filters'][$hook]);}
+require __DIR__ . '/registration_form_publication_test.php';
+require_once dirname(__DIR__) . '/wp-content/plugins/iarf-network/inc/profiles/class-profile-presets.php';
+$fixture = registration_publication_service(new ProfileFoundationDatabase(),new ProfileRegistrationSnapshotDatabase());
+$forms=$fixture['service'];$store=$fixture['configuration_store'];$database=$fixture['configuration_database'];
+$initial=$forms->read_integration_configuration();
+registration_publication_assert(!is_wp_error($initial)&&$initial['source']==='empty'&&$initial['integrations']===IARF_Registration_Integration_Configuration::empty(),'Standalone begins with no preset data');
+$template=IARF_Registration_Integration_Configuration::empty();
+$template['controls']['site.newsletter']=['kind'=>'single_choice','label'=>'Newsletter','help'=>'','choices'=>['yes','no']];
+$GLOBALS['profile_foundation_filters'][IARF_Profile_Presets::FILTER]=static fn($answer,$request)=>'registration'===$request['for']?$template:$answer;
+registration_publication_assert($forms->read_integration_configuration()['source']==='empty','A supplied preset that is not switched on is not offered');
+$GLOBALS['integration_options'][IARF_Profile_Presets::OPTION]='1';
+$supplied=$forms->read_integration_configuration();
+registration_publication_assert(!is_wp_error($supplied)&&$supplied['source']==='legacy_preset'&&$supplied['integrations']===$template,'The preset the site supplies is offered as its template');
+$GLOBALS['integration_options']=[];unset($GLOBALS['profile_foundation_filters'][IARF_Profile_Presets::FILTER]);
+$data=IARF_Registration_Integration_Configuration::empty();
+$data['controls']['custom.status']=['kind'=>'single_choice','label'=>'Status','help'=>'','choices'=>['ready','later']];
+$before=$store->read();$before_writes=$database->insert_count+$database->update_count;
+$preview=$forms->preview_integration_configuration($data,$initial['configuration_revision'],$initial['native_signature']);
+registration_publication_assert(!is_wp_error($preview)&&$preview['compatible']&&$before_writes===$database->insert_count+$database->update_count,'Valid absent-form preview performs no writes');
+registration_publication_expect_error($forms->save_integration_configuration($data,$initial['configuration_revision'],$initial['native_signature'],str_repeat('f',64)),'registration_configuration_conflict',409,'Wrong integration impact token');
+registration_publication_assert($before['raw']===$store->read()['raw'],'Wrong impact leaves exact option bytes untouched');
+$changed=$data;$changed['controls']['custom.status']['choices'][]='other';
+registration_publication_expect_error($forms->save_integration_configuration($changed,$initial['configuration_revision'],$initial['native_signature'],$preview['impact_token']),'registration_configuration_conflict',409,'Changing proposal after preview');
+$saved=$forms->save_integration_configuration($data,$initial['configuration_revision'],$initial['native_signature'],$preview['impact_token']);
+registration_publication_assert(!is_wp_error($saved)&&$saved['success'],'Managed configuration saves with exact preview');
+$after=$store->read();$expected=$before['configuration']['registration'];$expected['integrations']=$data;
+registration_publication_assert($after['configuration']['registration']===$expected&&$after['configuration']['bindings']===$before['configuration']['bindings']&&$after['configuration']['policies']===$before['configuration']['policies'],'Save preserves enabled, draft, active, history, bindings and policies');
+registration_publication_assert($forms->read_integration_configuration()['source']==='managed','Same service object reads new managed data');
+registration_publication_expect_error($forms->save_integration_configuration($data,$initial['configuration_revision'],$initial['native_signature'],$preview['impact_token']),'registration_configuration_conflict',409,'Stale saved configuration revision');
+$state=$saved['state'];
+$form=registration_publication_form();$form['sections'][0]['items'][]=['id'=>'custom-status','kind'=>'control','control_key'=>'custom.status','required'=>true];
+$draft=$forms->save_draft($form,$state['configuration_revision'],$state['native_signature']);
+registration_publication_assert(!is_wp_error($draft),'Standalone ordinary profile fields and custom control compile together');
+$published=$forms->publish($draft['state']['configuration_revision'],$draft['state']['native_signature'],9);
+registration_publication_assert(!is_wp_error($published),'Standalone custom control publishes normally');
+$state=$published['state'];$before=$store->read();
+$incompatible=IARF_Registration_Integration_Configuration::empty();
+$bad_preview=$forms->preview_integration_configuration($incompatible,$state['configuration_revision'],$state['native_signature']);
+registration_publication_assert(!is_wp_error($bad_preview)&&!$bad_preview['compatible']&&isset($bad_preview['errors']['draft'],$bad_preview['errors']['active']),'Preview compiles both draft and active form with proposed registry');
+registration_publication_expect_error($forms->save_integration_configuration($incompatible,$state['configuration_revision'],$state['native_signature'],$bad_preview['impact_token']),'registration_configuration_invalid',400,'Incompatible active and draft configuration');
+registration_publication_assert($before['raw']===$store->read()['raw'],'Incompatible preview never modifies live form state');
+$bad=$data;$bad['controls']['unused.invalid']=['kind'=>'single_choice','label'=>'Missing','help'=>'','choices'=>[],'choice_source'=>['field_key'=>'unknown.field','exclude_values'=>[]]];
+registration_publication_expect_error($forms->preview_integration_configuration($bad,$state['configuration_revision'],$state['native_signature']),'registration_configuration_invalid',400,'Unknown unused dynamic field');
+$legacy_registry=['choice_sources'=>[],'controls'=>$data['controls'],'consents'=>[],'_legacy_preset_keys'=>['controls'=>['custom.status'],'consents'=>[],'transformers'=>[]]];
+$legacy_forms=new IARF_Registration_Form_Service($store,$fixture['catalogue'],$fixture['compiler'],$fixture['snapshot_store'],$legacy_registry);
+$legacy_preview=$legacy_forms->preview_integration_configuration($incompatible,$state['configuration_revision'],$state['native_signature']);
+registration_publication_assert(!is_wp_error($legacy_preview)&&!$legacy_preview['compatible']&&$legacy_preview['errors']===$bad_preview['errors'],'Same-request legacy sidecar removal matches fresh managed registry behavior');
+// Keep the output target separate from direct profile items in this preview scenario.
+$GLOBALS['profile_foundation_fields'][5]->is_required=false;
+foreach($GLOBALS['profile_foundation_root_field_rows'] as $row) if((int)$row->id===5)$row->is_required='0';
+$state=$forms->read_admin_state();
+registration_publication_assert(!is_wp_error($state),'Condition preview uses a synthetic optional output target');
+$producer_form=$form;
+$producer_form['sections'][0]['items']=array_values(array_filter($producer_form['sections'][0]['items'],static fn(array $item):bool=>$item['id']!=='profile-count'));
+$producer_draft=$forms->save_draft($producer_form,$state['configuration_revision'],$state['native_signature']);
+registration_publication_assert(!is_wp_error($producer_draft),'Condition-input preview fixture saves a producer-only form');
+$producer_published=$forms->publish($producer_draft['state']['configuration_revision'],$producer_draft['state']['native_signature'],9);
+registration_publication_assert(!is_wp_error($producer_published),'Condition-input preview fixture publishes without conflicting direct profile output');
+$state=$producer_published['state'];$before=$store->read();
+$condition_data=$data;
+$condition_data['controls']['custom.condition']=['kind'=>'single_choice','label'=>'Condition','help'=>'','choices'=>['yes','no']];
+$condition_data['controls']['custom.status']['profile_outputs']=['profile.count'];
+$condition_data['controls']['custom.status']['output_revision']='1';
+$condition_data['transforms']['custom.status']=['outputs'=>['profile.count'=>['cases'=>[['when'=>['control_key'=>'custom.condition','op'=>'equals','value'=>'yes'],'value'=>['literal'=>'1']]],'default'=>['literal'=>'2']]]];
+$condition_preview=$forms->preview_integration_configuration($condition_data,$state['configuration_revision'],$state['native_signature']);
+registration_publication_assert(!is_wp_error($condition_preview)&&!$condition_preview['compatible']&&isset($condition_preview['errors']['draft']['custom-status'],$condition_preview['errors']['active']['custom-status']),'Integration preview rejects omitted condition inputs in both draft and active producer forms');
+$no_condition=$condition_data;$no_condition['transforms']['custom.status']['outputs']['profile.count']['cases']=[];
+$no_condition_preview=$forms->preview_integration_configuration($no_condition,$state['configuration_revision'],$state['native_signature']);
+registration_publication_assert(!is_wp_error($no_condition_preview)&&$no_condition_preview['compatible'],'Identical producer-only forms are compatible when transform has no condition input requirement');
+$good=$forms->preview_integration_configuration($data,$state['configuration_revision'],$state['native_signature']);
+$GLOBALS['profile_foundation_fields'][5]->name='Changed since preview';
+foreach($GLOBALS['profile_foundation_root_field_rows'] as $row) if((int)$row->id===5)$row->name='Changed since preview';
+registration_publication_expect_error($forms->save_integration_configuration($data,$state['configuration_revision'],$state['native_signature'],$good['impact_token']),'registration_configuration_conflict',409,'Stale Native definitions');
+registration_publication_assert($before['raw']===$store->read()['raw'],'Native stale save performs no partial configuration write');
+registration_publication_assert($fixture['native_database']->update_count===0&&$GLOBALS['profile_foundation_setter_calls']===[],'Integration management performs no Native/member writes');
+
+// A published form already short of a newer strict rule (here: a value read from a control the
+// form lacks) must not block unrelated integration saves, while new breakage still does.
+$preexisting=$data;
+$preexisting['controls']['custom.absent']=['kind'=>'single_choice','label'=>'Absent','help'=>'','choices'=>['1','2']];
+$preexisting['controls']['custom.status']['profile_outputs']=['profile.count'];
+$preexisting['controls']['custom.status']['output_revision']='1';
+$preexisting['transforms']['custom.status']=['outputs'=>['profile.count'=>['cases'=>[],'default'=>['control_key'=>'custom.absent']]]];
+$raw_snapshot=$store->read();$raw_configuration=$raw_snapshot['configuration'];$raw_configuration['registration']['integrations']=$preexisting;
+registration_publication_assert(!empty($store->write($raw_snapshot,$raw_configuration)['ok']),'Fixture stores integrations the published form predates');
+$state=$forms->read_admin_state();
+registration_publication_assert(!is_wp_error($state)&&false===$state['draft_compilation']['ok']&&isset($state['draft_compilation']['errors']['custom-status'])&&true===$state['active_compilation']['ok'],'The form fails the strict rule while the published form still serves visitors');
+$unrelated=$preexisting;$unrelated['controls']['custom.unrelated']=['kind'=>'single_choice','label'=>'Unrelated','help'=>'','choices'=>['a','b']];
+$unrelated_preview=$forms->preview_integration_configuration($unrelated,$state['configuration_revision'],$state['native_signature']);
+registration_publication_assert(!is_wp_error($unrelated_preview)&&$unrelated_preview['compatible'],'An unrelated integration change is not blocked by a problem the form already had');
+$breaking=$preexisting;$breaking['transforms']['custom.status']['outputs']['profile.count']['cases']=[['when'=>['control_key'=>'custom.unlisted','op'=>'equals','value'=>'yes'],'value'=>['literal'=>'1']]];
+$breaking['controls']['custom.unlisted']=['kind'=>'single_choice','label'=>'Unlisted','help'=>'','choices'=>['yes','no']];
+$breaking_preview=$forms->preview_integration_configuration($breaking,$state['configuration_revision'],$state['native_signature']);
+registration_publication_assert(!is_wp_error($breaking_preview)&&!$breaking_preview['compatible']&&isset($breaking_preview['errors']['active']['custom-status']),'A change that would stop the published form compiling is still blocked');
+
+$root_three_fixture=registration_publication_service(new ProfileFoundationDatabase(),new ProfileRegistrationSnapshotDatabase());
+$root_three_store=$root_three_fixture['configuration_store'];
+$root_three_snapshot=$root_three_store->read();
+$root_three_configuration=$root_three_snapshot['configuration'];
+$root_three_configuration['schema_version']=3;
+$root_three_configuration['directory']=IARF_Directory_Configuration::empty();
+$root_three_write=$root_three_store->write($root_three_snapshot,$root_three_configuration);
+registration_publication_assert(!empty($root_three_write['ok']),'A root-v3 directory configuration is available for the integration-save regression fixture');
+$root_three_forms=$root_three_fixture['service'];
+$root_three_initial=$root_three_forms->read_integration_configuration();
+$root_three_integrations=IARF_Registration_Integration_Configuration::empty();
+$root_three_preview=$root_three_forms->preview_integration_configuration($root_three_integrations,$root_three_initial['configuration_revision'],$root_three_initial['native_signature']);
+$root_three_saved=$root_three_forms->save_integration_configuration($root_three_integrations,$root_three_initial['configuration_revision'],$root_three_initial['native_signature'],$root_three_preview['impact_token']);
+$root_three_after=$root_three_store->read();
+registration_publication_assert(!is_wp_error($root_three_saved)&&!empty($root_three_after['ok'])&&3===$root_three_after['configuration']['schema_version']&&IARF_Directory_Configuration::empty()===$root_three_after['configuration']['directory'],'Registration integration saves preserve root schema v3 and its directory composition');
+echo "Managed registration integration service fixtures passed.\n";

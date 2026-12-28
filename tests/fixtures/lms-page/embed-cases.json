@@ -1,0 +1,191 @@
+[
+  {
+    "src": "https://www.youtube.com/embed/abc",
+    "accepted": true,
+    "note": "review embed-1"
+  },
+  {
+    "src": "https://evil.example\\@www.youtube.com/embed/abc",
+    "accepted": false,
+    "note": "review embed-2"
+  },
+  {
+    "src": "https://evil.example\\\\@www.youtube.com/x",
+    "accepted": false,
+    "note": "review embed-3"
+  },
+  {
+    "src": "https://user@www.youtube.com/embed/abc",
+    "accepted": false,
+    "note": "review embed-4"
+  },
+  {
+    "src": "https://www.youtube.com:443@evil.example/",
+    "accepted": false,
+    "note": "review embed-5"
+  },
+  {
+    "src": "https://www.youtube.com\\.evil.example/",
+    "accepted": false,
+    "note": "review embed-6"
+  },
+  {
+    "src": "https://www.youtube.com%2f@evil.example/",
+    "accepted": false,
+    "note": "review embed-7"
+  },
+  {
+    "src": "HTTPS://WWW.YOUTUBE.COM/embed/abc",
+    "accepted": true,
+    "note": "review embed-8"
+  },
+  {
+    "src": "https:\\\\www.youtube.com/embed/abc",
+    "accepted": false,
+    "note": "review embed-9"
+  },
+  {
+    "src": "https://www.youtube.com\t/embed",
+    "accepted": false,
+    "note": "review embed-10"
+  },
+  {
+    "src": "https://evil.example#@www.youtube.com/",
+    "accepted": false,
+    "note": "review embed-11"
+  },
+  {
+    "src": "https://evil.example?@www.youtube.com/",
+    "accepted": false,
+    "note": "review embed-12"
+  },
+  {
+    "src": "https://evil.example/\\@www.youtube.com",
+    "accepted": false,
+    "note": "review embed-13"
+  },
+  {
+    "src": "https://www.youtube.com/redirect?q=https://evil.example",
+    "accepted": true,
+    "note": "review embed-14"
+  },
+  {
+    "src": "https://drive.google.com/uc?export=download&id=x",
+    "accepted": true,
+    "note": "review embed-15"
+  },
+  {
+    "src": "https://docs.google.com/forms/d/e/x/viewform",
+    "accepted": true,
+    "note": "review embed-16"
+  },
+  {
+    "src": "https://www.youtube.com/embed/M7lc1UVf-VE",
+    "accepted": true,
+    "note": "fixture F"
+  },
+  {
+    "src": "https://www.youtube-nocookie.com/embed/abc",
+    "accepted": true
+  },
+  {
+    "src": "https://player.vimeo.com/video/76979871",
+    "accepted": true
+  },
+  {
+    "src": "https://WWW.YouTube.com/embed/abc",
+    "accepted": true,
+    "note": "host case ignored"
+  },
+  {
+    "src": "https://www.youtube.com:8443/embed/abc",
+    "accepted": false,
+    "note": "port"
+  },
+  {
+    "src": "https://www.youtube.com:443/embed/abc",
+    "accepted": false,
+    "note": "explicit port"
+  },
+  {
+    "src": "http://www.youtube.com/embed/abc",
+    "accepted": false,
+    "note": "not https"
+  },
+  {
+    "src": "//www.youtube.com/embed/abc",
+    "accepted": false,
+    "note": "scheme-relative"
+  },
+  {
+    "src": "https://www.youtube.com",
+    "accepted": false,
+    "note": "no path"
+  },
+  {
+    "src": "https://www.youtube.com.evil.example/embed",
+    "accepted": false,
+    "note": "listed host as a prefix"
+  },
+  {
+    "src": "https://evil.example/embed/1",
+    "accepted": false
+  },
+  {
+    "src": "https://evil.example/https://www.youtube.com/",
+    "accepted": false
+  },
+  {
+    "src": " https://www.youtube.com/embed/abc",
+    "accepted": false,
+    "note": "leading space"
+  },
+  {
+    "src": "https://www.youtube.com/embed/abc ",
+    "accepted": false,
+    "note": "trailing space"
+  },
+  {
+    "src": "https://www.youtube.com/embed/abc\n",
+    "accepted": false,
+    "note": "trailing newline"
+  },
+  {
+    "src": "https://www.youtube.com/embed/a\u00a0b",
+    "accepted": false,
+    "note": "no-break space"
+  },
+  {
+    "src": "https://www.youtube.com/embed/a\u2028b",
+    "accepted": false,
+    "note": "line separator"
+  },
+  {
+    "src": "https://www.youtube.com/embed/a\u0007b",
+    "accepted": false,
+    "note": "C0 control"
+  },
+  {
+    "src": "https://www.youtube.com/embed/a\u0085b",
+    "accepted": false,
+    "note": "C1 control"
+  },
+  {
+    "src": "https://www.youtube.com/embed/a\\b",
+    "accepted": false,
+    "note": "backslash in the path"
+  },
+  {
+    "src": "javascript:alert(1)",
+    "accepted": false
+  },
+  {
+    "src": "data:text/html,x",
+    "accepted": false
+  },
+  {
+    "src": "",
+    "accepted": false,
+    "note": "empty"
+  }
+]

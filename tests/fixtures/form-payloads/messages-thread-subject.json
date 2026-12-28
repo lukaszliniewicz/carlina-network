@@ -1,0 +1,78 @@
+{
+  "form": "private conversation rename",
+  "method": "POST",
+  "route": "/iarf/v1/messages/thread/{id}/subject",
+  "cases": [
+    {
+      "name": "conversation renamed",
+      "body": {
+        "subject": "Sprawy ogrodu"
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "subject": "Sprawy ogrodu"
+        }
+      },
+      "url": {
+        "id": "57"
+      }
+    },
+    {
+      "name": "name cleared",
+      "body": {
+        "subject": ""
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "subject": ""
+        }
+      },
+      "url": {
+        "id": "57"
+      }
+    },
+    {
+      "name": "name sent as a list",
+      "body": {
+        "subject": [
+          "Sprawy"
+        ]
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "57"
+      }
+    },
+    {
+      "name": "name null",
+      "body": {
+        "subject": null
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "57"
+      }
+    },
+    {
+      "name": "conversation id zero",
+      "body": {
+        "subject": "Sprawy"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+<?php
+
+/*
+ * Names-only BuddyPress 14.5.8 declarations, read by the names check (phpstan-names.neon).
+ * The main run does not read this file. The optional components (groups, friends,
+ * messages, notifications, xprofile, activity) are declared here rather than in the shared
+ * stub, so that the main run keeps the declarations it had.
+ */
+
+/** BuddyPress 14.5.8 core, always active (bp-core). Signatures only; no body runs. */
+function bp_core_add_message( $message, $type = '' ) {}
+function bp_core_add_page_mappings( $components, $existing = 'keep', $return_pages = false ) {}
+function bp_core_avatar_upload_path() {}
+function bp_core_current_time( $gmt = true, $type = 'mysql' ) {}
+/** Loaded on demand from bp-core/admin/bp-core-admin-schema.php. */
+function bp_core_install( $active_components = false ) {}
+function bp_core_new_subnav_item( $args, $component = null ) {}
+function bp_delete_rewrite_rules() {}
+function bp_update_option( $option_name, $value ) {}
+function bp_core_redirect( $location = '', $status = 302 ) {}
+function bp_current_action() {}
+function bp_current_user_can( $capability, $args = array() ) {}
+function bp_displayed_user_id() {}
+function bp_is_active( $component = '', $feature = '' ) {}
+function bp_is_current_action( $action = '' ) {}
+
+/** BuddyPress 14.5.8 members, always active (bp-members). Signatures only; no body runs. */
+function bp_get_displayed_user_username() {}
+function bp_get_member_type_object( $member_type ) {}
+function bp_register_member_type( $member_type, $args = array() ) {}
+function bp_remove_member_type( $user_id, $member_type ) {}
+function bp_set_member_type( $user_id, $member_type, $append = false ) {}
+
+/** BuddyPress 14.5.8 groups, an optional component (bp-groups). Signatures only; no body runs. */
+function bp_get_current_group_id() {}
+function bp_get_current_group_slug() {}
+function bp_groups_get_group_type( $group_id, $single = true, $use_db = true ) {}
+function bp_groups_get_group_type_object( $group_type ) {}
+function bp_groups_get_group_types( $args = array(), $output = 'names', $operator = 'and' ) {}
+function bp_groups_register_group_type( $group_type, $args = array() ) {}
+function bp_groups_remove_group_type( $group_id, $group_type ) {}
+function bp_groups_set_group_type( $group_id, $group_type, $append = false ) {}
+function bp_register_group_extension( $group_extension_class = '' ) {}
+function groups_accept_invite( $user_id, $group_id ) {}
+function groups_check_for_membership_request( $user_id, $group_id ) {}
+function groups_check_user_has_invite( $user_id, $group_id, $type = 'sent' ) {}
+function groups_create_group( $args = '' ) {}
+function groups_delete_groupmeta( $group_id, $meta_key = false, $meta_value = false, $delete_all = false ) {}
+function groups_delete_invite( $user_id, $group_id, $inviter_id = false ) {}
+function groups_delete_membership_request( $membership_id, $user_id = 0, $group_id = 0 ) {}
+function groups_demote_member( $user_id, $group_id, $group_admin_id = 0 ) {}
+function groups_get_current_group() {}
+function groups_get_group_members( $args = array() ) {}
+function groups_get_groups( $args = '' ) {}
+function groups_get_id( $group_slug ) {}
+function groups_get_invites( $args = array() ) {}
+function groups_get_invites_for_user( $user_id = 0, $limit = false, $page = false, $exclude = false ) {}
+function groups_get_user_groups( $user_id = 0, $pag_num = 0, $pag_page = 0 ) {}
+function groups_is_user_admin( $user_id, $group_id ) {}
+function groups_is_user_banned( $user_id, $group_id ) {}
+function groups_is_user_creator( $user_id, $group_id ) {}
+function groups_is_user_member( $user_id, $group_id ) {}
+function groups_is_user_mod( $user_id, $group_id ) {}
+function groups_join_group( $group, $user_id = 0 ) {}
+function groups_promote_member( $user_id, $group_id, $status, $group_admin_id = 0 ) {}
+function groups_remove_member( $user_id, $group_id, $group_admin_id = 0 ) {}
+function groups_uninvite_user( $user_id, $group_id, $inviter_id = false ) {}
+function groups_update_groupmeta( $group_id, $meta_key, $meta_value, $prev_value = '' ) {}
+
+/** BuddyPress 14.5.8 friends, an optional component (bp-friends). Signatures only; no body runs. */
+function friends_accept_friendship( $friendship_id ) {}
+function friends_add_friend( $initiator_userid, $friend_userid, $force_accept = false ) {}
+function friends_check_friendship( $user_id, $possible_friend_id ) {}
+function friends_get_friend_user_ids( $user_id, $friend_requests_only = false, $assoc_arr = false ) {}
+function friends_get_friendship_id( $initiator_user_id, $friend_user_id ) {}
+function friends_get_friendship_request_user_ids( $user_id ) {}
+function friends_reject_friendship( $friendship_id ) {}
+function friends_remove_friend( $initiator_userid, $friend_userid ) {}
+function friends_withdraw_friendship( $initiator_userid, $friend_userid ) {}
+
+/** BuddyPress 14.5.8 activity, an optional component (bp-activity). Signatures only; no body runs. */
+function bp_activity_delete_by_activity_id( $activity_id ) {}
+function bp_activity_get_activity_id( $args = '' ) {}
+function bp_activity_get_permalink( $activity_id, $activity_obj = false ) {}
+function bp_activity_get_user_favorites( $user_id = 0 ) {}
+function bp_activity_get_user_mentionname( $user_id ) {}
+function bp_activity_new_comment( $args = '' ) {}
+function bp_activity_set_action( $component_id, $type, $description, $format_callback = false, $label = false, $context = array(), $position = 0 ) {}
+
+/** BuddyPress 14.5.8 messages, an optional component (bp-messages). Signatures only; no body runs. */
+function bp_messages_get_meta( $message_id, $meta_key = '', $single = true ) {}
+function bp_messages_update_meta( $message_id, $meta_key, $meta_value, $prev_value = '' ) {}
+
+/** BuddyPress 14.5.8 notifications, an optional component (bp-notifications). Signatures only; no body runs. */
+function bp_notifications_add_meta( $notification_id, $meta_key, $meta_value, $unique = false ) {}
+function bp_notifications_add_notification( $args = array() ) {}
+function bp_notifications_clear_all_for_user_cache( $user_id = 0 ) {}
+function bp_notifications_delete_notifications_by_item_id( $user_id, $item_id, $component_name, $component_action, $secondary_item_id = false ) {}
+
+/** BuddyPress 14.5.8 xprofile, an optional component (bp-xprofile). Signatures only; no body runs. */
+function bp_get_profile_field_data( $args = '' ) {}
+function bp_xprofile_fullname_field_id() {}
+function xprofile_get_field_data( $field, $user_id = 0, $multi_format = 'array' ) {}
+
+/** BuddyPress 14.5.8 groups, parent of the calendar's group tab (bp-groups/classes/class-bp-group-extension.php). */
+class BP_Group_Extension {
+    /** @var string */
+    public $slug = '';
+    /** @param array $args Tab registration arguments. */
+    public function init( $args = array() ) {}
+}
+
+/** BuddyPress 14.5.8 group membership (bp-groups/classes/class-bp-groups-member.php). */
+class BP_Groups_Member {
+    /** @var int */ public $user_id;
+    /** @var int */ public $group_id;
+    /** @var int */ public $inviter_id;
+    /** @var int */ public $is_admin;
+    /** @var int */ public $is_mod;
+    /** @var string */ public $user_title;
+    /** @var string */ public $date_modified;
+    /** @var int */ public $is_confirmed;
+    public function __construct( $user_id = 0, $group_id = 0, $id = false, $populate = true ) {}
+    public function save() {}
+    public function remove() {}
+    public static function delete( $user_id, $group_id ) {}
+}
+
+/** BuddyPress 14.5.8 friendship (bp-friends/classes/class-bp-friends-friendship.php). */
+class BP_Friends_Friendship {
+    /** @var int|string */
+    public $initiator_user_id;
+    /** @var int|string */
+    public $id;
+    /** @var string */
+    public $date_created;
+    public function __construct( $id = null, $is_request = false, $populate_friend_details = true ) {}
+    /**
+     * @param array<string,mixed> $args
+     * @return array<int,BP_Friends_Friendship>
+     */
+    public static function get_friendships( $user_id, $args = [], $operator = 'AND' ) {}
+}
+
+/** BuddyPress 14.5.8 notifications (bp-notifications/classes/class-bp-notifications-notification.php). */
+class BP_Notifications_Notification {
+    public function __construct( $id = 0 ) {}
+    public static function get( $args = array() ) {}
+    public static function delete( $args = array() ) {}
+    public static function update( $update_args = array(), $where_args = array() ) {}
+}
+
+/** BuddyPress 14.5.8 private message (bp-messages/classes/class-bp-messages-message.php). */
+class BP_Messages_Message {
+    /** @var int|string */
+    public $thread_id;
+    public function __construct( $id = null ) {}
+}

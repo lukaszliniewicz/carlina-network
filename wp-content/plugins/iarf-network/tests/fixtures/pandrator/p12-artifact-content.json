@@ -1,0 +1,34 @@
+{
+  "name": "p12-artifact-content",
+  "recorded_from": "Pandrator 0.17.0 (local disposable instance, see tools/pandrator/README.md)",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/artifacts/b3a99fe4-7d4f-4e18-85be-6061e989032a/content",
+    "headers": {
+      "Authorization": "<redacted>"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Accept-Ranges": "bytes",
+      "Cache-Control": "private, no-store",
+      "Connection": "close",
+      "Content-Disposition": "inline; filename=TR-63a1_fixture_source_d82c6c49_pl_translation.srt",
+      "Content-Length": "225",
+      "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-qYBygtv9nqnPJ07c6RM+L0lk4dMUfq6Na1kIZ2QXvW8='; sandbox allow-downloads",
+      "Content-Type": "text/plain; charset=utf-8",
+      "Etag": "\"96ac203fd8e13c390940e394ed22ea110e19f5dbbee210ccb3f082e6341963ff\"",
+      "Last-Modified": "Mon, 14 Dec 2026 19:34:11 GMT",
+      "Permissions-Policy": "camera=(), geolocation=(), microphone=(self)",
+      "Referrer-Policy": "no-referrer",
+      "Server": "waitress",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "SAMEORIGIN",
+      "X-Request-Id": "18f91c3c-275f-442f-bb93-8224791761c2"
+    },
+    "body": "1\n00:00:00,500 --> 00:00:02,000\nWitaj poprawione.\n\n2\n00:00:03,000 --> 00:00:05,000\nDruga poprawiona.\n\n3\n00:00:06,000 --> 00:00:08,000\nTrzecia linijka źródłowa.\n\n4\n00:00:08,500 --> 00:00:09,000\nCzwarta linijka źródłowa.\n"
+  },
+  "note": "Response body is the exported subtitle file's UTF-8 text."
+}

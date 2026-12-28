@@ -1,0 +1,2503 @@
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+/*
+   Keep utilities unlayered but scoped by Tailwind's `.iarf-network` important
+   selector. WordPress theme heading/button rules are unlayered, so layered
+   utilities lose on native elements such as h1/h2/h3.
+*/
+@import './styles/heading-space.css';
+@import 'tailwindcss/utilities.css';
+@config "../tailwind.config.js";
+@import './styles/utilities.css';
+@import './features/groups/components/meetings/meeting-appearance.css';
+@import './features/groups/contacts/contacts-stack.css';
+@import '../../wp-content/plugins/iarf-network/assets/identity/google-button.css';
+
+/* Standalone defaults stay inside the Network boundary. Host themes own
+   WordPress presets and page-level layout. */
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) {
+    --font-weight-base: 400;
+    --font-weight-medium: 500;
+    --font-weight-bold: 700;
+    --font-weight-heading: 500;
+    --line-height-base: 1.6;
+    --header-height-desktop: 92px;
+    --header-height-mobile: 72px;
+    --border-radius-base: 0;
+    --transition-duration: 0.2s;
+    --sidebar-width: 84px;
+}
+
+/* Network coexistence contract.
+   These rules are intentionally unlayered and scoped to the app boundary. The
+   app can consume IARF theme tokens, but the fallbacks keep standalone installs
+   usable under unrelated WordPress themes. */
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) {
+    --iarf-ui-primary: var(--iarf-color-primary, var(--wp--preset--color--primary, #246fbd));
+    --iarf-ui-primary-dark: var(
+        --iarf-color-primary-dark,
+        var(--wp--preset--color--primary-dark, #1a5494)
+    );
+    --iarf-ui-primary-light: var(
+        --iarf-color-primary-light,
+        var(--wp--preset--color--primary-light, #4a8ad6)
+    );
+    --iarf-ui-primary-subtle: var(
+        --iarf-color-primary-subtle,
+        var(--wp--preset--color--primary-subtle, #e8f2ff)
+    );
+    --iarf-ui-surface: #ffffff;
+    --iarf-ui-surface-muted: var(
+        --iarf-color-surface-muted,
+        var(--wp--preset--color--background-alt, #f8f9fa)
+    );
+    --iarf-ui-border: var(--iarf-color-border, var(--wp--preset--color--border, #dee2e6));
+    --iarf-ui-text: var(--iarf-color-text, var(--wp--preset--color--foreground, #343a40));
+    --iarf-ui-muted: var(--iarf-color-muted, var(--wp--preset--color--text-muted, #6c757d));
+    --iarf-ui-font-body: var(
+        --iarf-font-body,
+        var(--wp--preset--font-family--primary, 'Lato', ui-sans-serif, system-ui, sans-serif)
+    );
+    --iarf-ui-font-heading: var(
+        --iarf-font-heading,
+        var(
+            --wp--preset--font-family--heading,
+            'Instrument Sans',
+            ui-sans-serif,
+            system-ui,
+            sans-serif
+        )
+    );
+    --iarf-ui-radius-control: var(--iarf-radius-control, 0.375rem);
+    color: var(--iarf-ui-text);
+    font-family: var(--iarf-ui-font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']),
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) *,
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) *::before,
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) *::after {
+    box-sizing: border-box;
+}
+
+/*
+   Native WordPress heading margins and weights must not participate in
+   application UI layout. Rich/editorial content keeps the typography plugin's
+   own spacing and emphasis.
+   This scoped baseline remains less specific than component margin utilities,
+   so intentional Tailwind spacing continues to win.
+*/
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network'])
+    :where(h1, h2, h3, h4, h5, h6):not(
+        :where(
+            .prose,
+            .prose *,
+            .ProseMirror,
+            .ProseMirror *,
+            .iarf-dynamic-content,
+            .iarf-dynamic-content *,
+            .free-library-activity-wrapper,
+            .free-library-activity-wrapper *
+        )
+    ) {
+    font-weight: var(--font-weight-heading, 500) !important;
+    margin-block: 0;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) :where(p, figure) {
+    margin-top: 0;
+}
+
+/*
+   Host themes colour bare links, and WordPress's default theme makes them near black, which nobody
+   can read on a dark surface. The two elements in this selector outweigh the theme's one; every
+   class still wins.
+*/
+html :where(.iarf-network, .iarf-app--network, [data-iarf-app='network']) a {
+    color: var(--wp--preset--color--primary, var(--iarf-ui-primary));
+}
+
+/*
+   Group and member names often wrap on small screens.  Do not let a host
+   theme's single-line heading treatment clip the second (or later) line.
+   This applies only to the identity cards, where showing the complete name
+   is more important than preserving a fixed header height.
+*/
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-identity-header-title {
+    display: block !important;
+    height: auto !important;
+    line-height: 1.15 !important;
+    max-height: none !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+    overflow-wrap: anywhere !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network'])
+    :where(button, input, textarea, select) {
+    font: inherit;
+    letter-spacing: 0;
+}
+
+/* Native fieldsets otherwise paint a browser-dependent groove until (and, in
+   partial utility combinations, even after) component styles settle. Keep the
+   semantic grouping while making borders fully opt-in through `.border*` UI
+   utilities. This also prevents the distracting dark-border load flash. */
+:is(
+        html.iarf-network-app-page-root,
+        body.iarf-app-page,
+        .iarf-network,
+        .iarf-app--network,
+        [data-iarf-app='network']
+    )
+    :where(fieldset) {
+    border: 0;
+    margin: 0;
+    min-inline-size: 0;
+    padding: 0;
+}
+
+:is(
+        html.iarf-network-app-page-root,
+        body.iarf-app-page,
+        .iarf-network,
+        .iarf-app--network,
+        [data-iarf-app='network']
+    )
+    :where(legend) {
+    padding: 0;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) :where(button) {
+    appearance: none;
+    text-transform: none;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) :where(svg[data-iarf-icon]) {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: -0.125em;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-heading {
+    color: inherit !important;
+    font-family: var(--iarf-ui-font-heading) !important;
+    letter-spacing: 0 !important;
+    line-height: 1.15 !important;
+    padding: 0 !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-heading--page {
+    font-size: 1.875rem !important;
+    font-weight: var(--font-weight-heading, 500) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-heading--section {
+    font-size: 1.5rem !important;
+    font-weight: var(--font-weight-heading, 500) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-heading--subsection {
+    font-size: 1.25rem !important;
+    font-weight: var(--font-weight-heading, 500) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-heading--card {
+    font-size: 1.125rem !important;
+    font-weight: var(--font-weight-heading, 500) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-heading--body {
+    font-size: 1rem !important;
+    font-weight: var(--font-weight-heading, 500) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-heading--widget {
+    font-size: 0.875rem !important;
+    font-weight: var(--font-weight-heading, 500) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-heading--caption {
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-heading--catalogue {
+    font-size: clamp(1.75rem, 2.2vw, 2rem) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-heading--weight-light {
+    font-weight: 300 !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-heading--weight-bold {
+    font-weight: 600 !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-header-row {
+    --iarf-ui-header-row-control-size: 2.25rem;
+    align-items: center !important;
+    display: flex !important;
+    gap: 0.75rem !important;
+    min-height: var(--iarf-ui-header-row-control-size) !important;
+    min-width: 0 !important;
+    width: 100% !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-header-row--xs {
+    --iarf-ui-header-row-control-size: 1.75rem;
+    gap: 0.5rem !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-header-row--sm {
+    --iarf-ui-header-row-control-size: 2rem;
+    gap: 0.625rem !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-header-row--lg {
+    --iarf-ui-header-row-control-size: 2.75rem;
+    gap: 0.875rem !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-header-row__leading,
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-header-row__actions,
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-header-row__title {
+    align-items: center !important;
+    display: flex !important;
+    min-height: var(--iarf-ui-header-row-control-size) !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-header-row__leading,
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-header-row__actions {
+    flex-shrink: 0 !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-header-row__title {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-header-row__actions {
+    gap: 0.5rem !important;
+    justify-content: flex-end !important;
+    margin-left: auto !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network'])
+    .iarf-ui-header-row
+    :where(h1, h2, h3, h4, h5, h6) {
+    line-height: 1.15 !important;
+    margin: 0 !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-toolbar {
+    align-items: center !important;
+    display: flex !important;
+    gap: 0.25rem !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-menu {
+    background-color: #fff !important;
+    border: 1px solid var(--color-gray-200, #e5e7eb) !important;
+    border-radius: 0.5rem !important;
+    box-shadow:
+        0 10px 15px -3px rgb(15 23 42 / 0.1),
+        0 4px 6px -4px rgb(15 23 42 / 0.1) !important;
+    min-width: 10rem !important;
+    overflow: hidden !important;
+    padding: 0.25rem 0 !important;
+}
+
+:is(.iarf-network, .iarf-app--network, [data-iarf-app='network']) .iarf-ui-menu-item {
+    justify-content: flex-start !important;
+    text-align: left !important;
+    width: 100% !important;
+}
+
+/* These Messages controls intentionally live outside Tailwind's cascade layer.
+   WordPress theme heading and input rules are unlayered, so layered utilities lose
+   here even with the correct class names. */
+.iarf-network .message-sidebar-header {
+    align-items: center !important;
+    background-color: rgb(249 250 251 / 0.3) !important;
+    border-bottom: 1px solid var(--color-gray-100, #f3f4f6) !important;
+    display: flex !important;
+    flex-shrink: 0 !important;
+    height: 3.5rem !important;
+    justify-content: space-between !important;
+    padding: 0 1rem !important;
+}
+
+.iarf-network .message-sidebar-title-group,
+.iarf-network .message-sidebar-actions {
+    align-items: center !important;
+    display: flex !important;
+}
+
+.iarf-network .message-sidebar-title-group {
+    gap: 0.75rem !important;
+    min-width: 0 !important;
+}
+
+.iarf-network .message-sidebar-actions {
+    gap: 0.5rem !important;
+}
+
+.iarf-network .message-list-title {
+    align-items: center !important;
+    color: var(--color-gray-700, #374151) !important;
+    display: flex !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    height: 1.75rem !important;
+    letter-spacing: 0 !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.iarf-network .message-sidebar-icon-button {
+    align-items: center !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    border-radius: 9999px !important;
+    box-shadow: none !important;
+    color: var(--color-gray-400, #9ca3af) !important;
+    display: inline-flex !important;
+    height: 1.75rem !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transition:
+        background-color 150ms ease,
+        color 150ms ease,
+        opacity 150ms ease !important;
+    width: 1.75rem !important;
+}
+
+.iarf-network .message-sidebar-icon-button:hover,
+.iarf-network .message-sidebar-icon-button:focus-visible {
+    background-color: var(--color-blue-50, #eff6ff) !important;
+    color: var(--iarf-color-primary, var(--wp--preset--color--primary, #246fbd)) !important;
+}
+
+.iarf-network .message-sidebar-icon-button--primary {
+    background-color: var(
+        --iarf-color-primary,
+        var(--wp--preset--color--primary, #246fbd)
+    ) !important;
+    color: #fff !important;
+}
+
+.iarf-network .message-sidebar-icon-button--primary:hover,
+.iarf-network .message-sidebar-icon-button--primary:focus-visible {
+    background-color: var(--iarf-color-primary-light, #2b7fd6) !important;
+    color: #fff !important;
+}
+
+.iarf-network .message-search-shell {
+    background-color: #fff !important;
+    border-bottom: 1px solid var(--color-gray-100, #f3f4f6) !important;
+    flex-shrink: 0 !important;
+    padding: 0.75rem !important;
+}
+
+.iarf-network .message-search-field {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+}
+
+.iarf-network .message-search-input {
+    background-color: var(--color-gray-50, #f9fafb) !important;
+    border: 1px solid var(--color-gray-200, #e5e7eb) !important;
+    border-radius: 0.5rem !important;
+    box-sizing: border-box !important;
+    color: var(--color-gray-700, #374151) !important;
+    display: block !important;
+    font-size: 0.875rem !important;
+    height: 2.5rem !important;
+    line-height: 1.25rem !important;
+    margin: 0 !important;
+    min-height: 2.5rem !important;
+    outline: none !important;
+    padding: 0.5rem 0.75rem 0.5rem 2.5rem !important;
+    transition:
+        border-color 150ms ease,
+        background-color 150ms ease,
+        box-shadow 150ms ease !important;
+    width: 100% !important;
+}
+
+.iarf-network .message-search-input::placeholder {
+    color: var(--color-gray-400, #9ca3af) !important;
+    opacity: 1 !important;
+}
+
+.iarf-network .message-search-input:focus {
+    background-color: #fff !important;
+    border-color: var(--iarf-color-primary, var(--wp--preset--color--primary, #246fbd)) !important;
+    box-shadow: 0 0 0 1px
+        color-mix(
+            in oklab,
+            var(--iarf-color-primary, var(--wp--preset--color--primary, #246fbd)) 20%,
+            transparent
+        ) !important;
+}
+
+.iarf-network .quick-message-back-button {
+    align-items: center !important;
+    background-color: rgb(255 255 255 / 0.1) !important;
+    border: 0 !important;
+    border-radius: 0.375rem !important;
+    box-shadow: none !important;
+    color: #fff !important;
+    display: inline-flex !important;
+    flex-shrink: 0 !important;
+    font-size: 0.8125rem !important;
+    font-weight: 600 !important;
+    gap: 0.375rem !important;
+    height: 2rem !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    padding: 0 0.5rem !important;
+    transition: background-color 150ms ease !important;
+}
+
+.iarf-network .quick-message-back-button:hover,
+.iarf-network .quick-message-back-button:focus-visible {
+    background-color: rgb(255 255 255 / 0.2) !important;
+}
+
+.iarf-network .quick-message-back-button-icon {
+    color: currentColor !important;
+    height: 0.875rem !important;
+    width: 0.875rem !important;
+}
+
+/* Activity action controls also live outside Tailwind's cascade layer.
+   They render native buttons inside theme pages, so unlayered WordPress button
+   rules otherwise restore large font sizes, padding, and margins. */
+.iarf-network .activity-action-bar {
+    align-items: center !important;
+    background-color: rgb(249 250 251 / 0.8) !important;
+    border: 1px solid var(--color-gray-100, #f3f4f6) !important;
+    border-radius: 0.5rem !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.25rem !important;
+    margin: 0.75rem 0 0 !important;
+    padding: 0.25rem 0.25rem 0.25rem 0 !important;
+}
+
+.iarf-network .activity-action-bar--comment {
+    background-color: rgb(255 255 255 / 0.7) !important;
+    border-color: var(--color-gray-100, #f3f4f6) !important;
+    margin-top: 0.5rem !important;
+    padding: 0.125rem 0.125rem 0.125rem 0 !important;
+}
+
+.iarf-network .activity-action-button {
+    align-items: center !important;
+    background-color: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 0.375rem !important;
+    box-shadow: none !important;
+    color: var(--color-gray-600, #4b5563) !important;
+    display: inline-flex !important;
+    font-size: 0.75rem !important;
+    font-weight: 500 !important;
+    gap: 0.25rem !important;
+    height: 1.625rem !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    min-height: 1.625rem !important;
+    padding: 0 0.375rem !important;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease,
+        box-shadow 150ms ease !important;
+    white-space: nowrap !important;
+}
+
+.iarf-network .activity-action-button:hover,
+.iarf-network .activity-action-button:focus-visible {
+    background-color: #fff !important;
+    border-color: var(--color-blue-100, #dbeafe) !important;
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.06) !important;
+    color: var(--iarf-color-primary, var(--wp--preset--color--primary, #246fbd)) !important;
+}
+
+.iarf-network .activity-action-button:disabled,
+.iarf-network .activity-action-menu-item:disabled {
+    cursor: not-allowed !important;
+    opacity: 0.6 !important;
+}
+
+.iarf-network .activity-action-icon {
+    color: currentColor !important;
+    height: 0.8125rem !important;
+    width: 0.8125rem !important;
+}
+
+.iarf-network .activity-action-label {
+    line-height: 1 !important;
+}
+
+.iarf-network .activity-action-button--liked {
+    background-color: var(--color-red-50, #fef2f2) !important;
+    border-color: var(--color-red-100, #fee2e2) !important;
+    color: var(--color-red-600, #dc2626) !important;
+}
+
+.iarf-network .activity-action-button--selected {
+    background-color: var(--color-blue-50, #eff6ff) !important;
+    border-color: var(--color-blue-200, #bfdbfe) !important;
+    color: var(--iarf-color-primary, var(--wp--preset--color--primary, #246fbd)) !important;
+}
+
+.iarf-network .activity-action-button--warning {
+    background-color: var(--color-yellow-50, #fefce8) !important;
+    border-color: var(--color-yellow-200, #fef08a) !important;
+    color: var(--color-yellow-700, #a16207) !important;
+}
+
+.iarf-network .activity-action-button--danger {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    color: var(--color-gray-400, #9ca3af) !important;
+}
+
+.iarf-network .activity-action-button--danger:hover,
+.iarf-network .activity-action-button--danger:focus-visible {
+    background-color: var(--color-red-50, #fef2f2) !important;
+    border-color: var(--color-red-200, #fecaca) !important;
+    color: var(--color-red-600, #dc2626) !important;
+}
+
+.iarf-network .activity-action-count {
+    background-color: var(--color-gray-100, #f3f4f6) !important;
+    border-radius: 9999px !important;
+    color: var(--color-gray-600, #4b5563) !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    margin-left: 0.25rem !important;
+    padding: 0.125rem 0.375rem !important;
+}
+
+.iarf-network .activity-action-menu-wrapper {
+    align-items: center !important;
+    display: flex !important;
+    margin: 0 !important;
+    position: relative !important;
+}
+
+.iarf-network .activity-action-menu {
+    background-color: #fff !important;
+    border: 1px solid var(--color-gray-200, #e5e7eb) !important;
+    border-radius: 0.5rem !important;
+    box-shadow:
+        0 10px 15px -3px rgb(15 23 42 / 0.1),
+        0 4px 6px -4px rgb(15 23 42 / 0.1) !important;
+    margin-top: 0.25rem !important;
+    min-width: 10rem !important;
+    overflow: hidden !important;
+    padding: 0.25rem 0 !important;
+    position: absolute !important;
+    right: 0 !important;
+    top: calc(100% + 0.25rem) !important;
+    z-index: 30 !important;
+}
+
+.iarf-network .activity-action-menu-item {
+    align-items: center !important;
+    background-color: #fff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: var(--color-gray-600, #4b5563) !important;
+    display: flex !important;
+    font-size: 0.75rem !important;
+    font-weight: 500 !important;
+    gap: 0.5rem !important;
+    height: 2rem !important;
+    justify-content: flex-start !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    padding: 0 0.75rem !important;
+    text-align: left !important;
+    transition:
+        background-color 150ms ease,
+        color 150ms ease !important;
+    width: 100% !important;
+}
+
+.iarf-network .activity-action-menu-item:hover,
+.iarf-network .activity-action-menu-item:focus-visible {
+    background-color: var(--color-gray-50, #f9fafb) !important;
+    color: var(--iarf-color-primary, var(--wp--preset--color--primary, #246fbd)) !important;
+}
+
+.iarf-network .activity-action-menu-item--warning {
+    color: var(--color-yellow-700, #a16207) !important;
+}
+
+.iarf-network .activity-action-menu-item--warning:hover,
+.iarf-network .activity-action-menu-item--warning:focus-visible {
+    background-color: var(--color-yellow-50, #fefce8) !important;
+    color: var(--color-yellow-800, #854d0e) !important;
+}
+
+.iarf-network .activity-action-menu-item--danger {
+    color: var(--color-red-600, #dc2626) !important;
+}
+
+.iarf-network .activity-action-menu-item--danger:hover,
+.iarf-network .activity-action-menu-item--danger:focus-visible {
+    background-color: var(--color-red-50, #fef2f2) !important;
+    color: var(--color-red-700, #b91c1c) !important;
+}
+
+/* Keyboard focus draws a ring; a mouse press does not match :focus-visible, so it draws none. */
+.iarf-network
+    :is(
+        .message-sidebar-icon-button,
+        .quick-message-back-button,
+        .activity-action-button
+    ):focus-visible {
+    outline: 2px solid var(--iarf-appearance-focus, var(--iarf-ui-primary, #246fbd));
+    outline-offset: 2px;
+}
+
+/* The menu clips what lies outside it, so its ring is drawn inside the item. The appearance
+   layer sets an outer offset on focus too, which this declaration has to win. */
+.iarf-network .activity-action-menu-item:focus-visible {
+    outline: 2px solid var(--iarf-appearance-focus, var(--iarf-ui-primary, #246fbd));
+    outline-offset: -2px !important;
+}
+
+.iarf-network .activity-action-menu-icon {
+    color: currentColor !important;
+    flex-shrink: 0 !important;
+    height: 0.875rem !important;
+    width: 0.875rem !important;
+}
+
+/* App boundary contract.
+   Network consumes IARF/theme tokens when present, but these fallbacks keep the
+   app usable in standalone installs with another WordPress theme. */
+body {
+    color: var(--iarf-color-text, var(--wp--preset--color--foreground, #343a40));
+    font-family: var(
+        --iarf-font-body,
+        var(--wp--preset--font-family--primary, 'Lato', ui-sans-serif, system-ui, sans-serif)
+    );
+}
+
+.iarf-network,
+.iarf-app--network,
+[data-iarf-app='network'] {
+    color: var(--iarf-color-text, var(--wp--preset--color--foreground, #343a40));
+    font-family: var(
+        --iarf-font-body,
+        var(--wp--preset--font-family--primary, 'Lato', ui-sans-serif, system-ui, sans-serif)
+    );
+}
+
+.iarf-network :where(h1, h2, h3, h4, h5, h6),
+.iarf-app--network :where(h1, h2, h3, h4, h5, h6),
+[data-iarf-app='network'] :where(h1, h2, h3, h4, h5, h6) {
+    font-family: var(
+        --iarf-font-heading,
+        var(
+            --wp--preset--font-family--heading,
+            var(--wp--preset--font-family--primary, 'Lato', ui-sans-serif, system-ui, sans-serif)
+        )
+    );
+}
+
+/* --- 2. Desktop Layout Shift (Applied via PHP body_class) --- */
+@media (min-width: 1024px) {
+    body.has-app-sidebar .content-area {
+        /* Use margin instead of padding to ensure background colors fill correctly */
+        margin-left: var(--sidebar-width);
+        width: calc(100% - var(--sidebar-width));
+    }
+
+    body.has-app-sidebar .header {
+        width: 100%;
+    }
+
+    body.has-app-sidebar .alignfull {
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        max-width: 100% !important;
+    }
+}
+
+/* --- 3. Force Solid Header on App Pages --- */
+/* Even if 'Immersive' is selected in options, App pages need legibility */
+body.iarf-app-page {
+    /* The theme's overflow-x:hidden makes body a scroll container and breaks sticky positioning. */
+    overflow-x: clip;
+}
+
+body.iarf-app-page .header {
+    background: var(--iarf-color-surface, var(--wp--preset--color--white, #ffffff)) !important;
+    border-bottom: 1px solid var(--iarf-color-border, var(--wp--preset--color--border, #dee2e6)) !important;
+    position: sticky !important;
+    top: var(--wp-admin-bar-offset, 0px);
+}
+
+body.iarf-app-page .logo-main-container {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+body.iarf-app-page .nav-menu a {
+    color: var(--iarf-color-text, var(--wp--preset--color--foreground, #343a40)) !important;
+}
+
+/* --- THEME / APP CONTENT TOGGLE --- */
+
+/* 1. App Reset */
+#iarf-network-app-root,
+[data-iarf-mount='app'][data-iarf-app='network'] {
+    display: contents;
+}
+
+/* Feed Mode needs a container for layout stability */
+#iarf-network-app-root[data-mode='feed'],
+[data-iarf-mount='app'][data-iarf-app='network'][data-mode='feed'] {
+    display: block !important;
+    width: 100% !important;
+}
+
+.iarf-network {
+    /* Restore Box Sizing */
+    *,
+    ::before,
+    ::after {
+        box-sizing: border-box;
+    }
+}
+
+@layer base {
+    /*
+     Button reset for theme/BuddyPress inheritance.
+     This must stay in a lower cascade layer so app utilities and component
+     classes can restore backgrounds, borders, radius, shadows, and width.
+  */
+    body
+        .iarf-network
+        :where(button, input[type='button'], input[type='submit'], input[type='reset']) {
+        margin: 0;
+        padding: 0;
+        background-color: transparent;
+        background-image: none;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        color: inherit;
+        font-weight: inherit;
+        line-height: inherit;
+        font-size: inherit;
+        text-decoration: none;
+        text-transform: none;
+        width: auto;
+    }
+
+    body .iarf-network button:hover,
+    body .iarf-network button:focus,
+    body .iarf-network button:active {
+        text-decoration: none;
+    }
+
+    body
+        .iarf-network
+        :where(
+            a[href],
+            button,
+            input,
+            select,
+            textarea,
+            [tabindex]:not([tabindex='-1'])
+        ):focus-visible {
+        outline: 3px solid #0b5cab;
+        outline-offset: 3px;
+        box-shadow: 0 0 0 2px #fff;
+    }
+}
+
+/* 2. App pages use the normal theme content tree. Neutralize only wrapper
+   spacing; never hide sibling content or accessibility links. */
+body.iarf-app-page .site-content {
+    display: block !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    /* Taller than what the smallest header leaves, so that a page still loading does not show
+       the footer for a moment. */
+    min-height: calc(100vh - 60px);
+}
+
+body.iarf-app-page :where(.site-main, .entry, .entry-content) {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+}
+
+/* 3. Ensure React Wrapper is Visible */
+.iarf-network .iarf-app-content {
+    display: block !important;
+    flex: 1;
+    width: 100%;
+}
+
+/* --- HYBRID INTEGRATION STYLES --- */
+
+/* 1. Hide Standard BP Header & Nav on App Pages */
+/* We rely on React to render these to maintain state/seamless look */
+body.iarf-app-page #item-header,
+body.iarf-app-page #object-nav,
+body.iarf-app-page .item-list-tabs {
+    display: none !important;
+}
+
+/* 2. Hide Legacy Content Wrapper Initially */
+/* This prevents the PHP content from appearing at the top or bottom 
+   before React grabs it. We use opacity/height instead of display:none
+   so JS width calculations in plugins don't break. */
+body.iarf-app-page #buddypress > div:not(#item-header):not(#object-nav) {
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+    position: absolute; /* Take out of flow */
+    z-index: -1;
+}
+
+/* 3. The "Active" Class */
+/* React adds this class to the content once it has successfully 
+   moved it into the React Layout */
+.iarf-network .iarf-legacy-content-active {
+    opacity: 1 !important;
+    height: auto !important;
+    overflow: visible !important;
+    position: static !important;
+    z-index: 1;
+    width: 100%;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Protect white text on hover (fixes invisible text on primary buttons due to theme overrides) */
+body .iarf-network [class~='text-white']:hover {
+    color: #ffffff !important;
+}
+
+/* 
+   ------------------------------------------
+   INPUT RESET
+   Neutralizes browser chrome without overriding component utilities.
+   ------------------------------------------
+*/
+.iarf-network
+    :where(
+        input:not([type='submit']):not([type='button']):not([type='reset']):not(
+                [type='checkbox']
+            ):not([type='radio']),
+        textarea,
+        select
+    ) {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: none;
+}
+
+/* FIX: Allow border-none to work everywhere inside the app scope, including portals. */
+.iarf-network input.border-none,
+.iarf-network select.border-none,
+.iarf-network textarea.border-none {
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* Specifically kill the native arrow on borderless selects */
+.iarf-network select.border-none {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    background-image: none !important;
+    background-color: transparent !important;
+}
+
+/* Ensure focus states don't re-add borders */
+.iarf-network input.border-none:focus,
+.iarf-network select.border-none:focus,
+.iarf-network textarea.border-none:focus {
+    box-shadow: none !important;
+    border-color: transparent !important;
+    outline: none !important;
+}
+
+/* Specific overrides for Joined Inputs (like Topic/Theme selector) */
+.iarf-network .joined-input-left {
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    border-right-width: 0 !important;
+}
+.iarf-network .joined-input-right {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+}
+
+/* Ensure images in prose content never overflow */
+.iarf-network .prose img {
+    max-width: 100% !important;
+    height: auto !important;
+}
+
+/* --- LINK PREVIEW CARD FIXES --- */
+
+/* 1. Container Sizing Override */
+/* This specifically overrides '.feed-img-half .prose ...' via higher specificity 
+   by including the .group/link class in the selector chain. */
+.iarf-network .feed-img-half .prose .group\/link,
+.iarf-network .prose .group\/link {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-top: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+}
+
+/* Desktop Constraint: ~Half Width (32rem) for links specifically */
+@media (min-width: 768px) {
+    .iarf-network .feed-img-half .prose .group\/link,
+    .iarf-network .prose .group\/link {
+        max-width: 32rem !important; /* ~512px */
+    }
+}
+
+/* 2. Image Filling */
+/* Force the link preview image to fill its specific container (aspect-video) 
+   ignoring the global 'half width' setting for standard post images. */
+.iarf-network .feed-img-half .prose .group\/link img,
+.iarf-network .prose .group\/link img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: cover !important;
+    margin: 0 !important;
+    border-radius: 0 !important; /* Let parent container handle radius */
+    display: block !important;
+}
+
+/* 3. Text Resets inside the card */
+.iarf-network .prose .group\/link a {
+    text-decoration: none !important;
+    color: inherit !important;
+    font-weight: inherit !important;
+}
+
+/* Custom Blockquote Styling - REVISED */
+.iarf-network .iarf-rich-text-editor {
+    container-type: inline-size;
+}
+
+/* The frame shows where one is writing. The site's white halo on a focused field would cover it. */
+.iarf-network .iarf-rich-text-editor:has(.ProseMirror:focus) {
+    border-color: var(--iarf-color-primary, var(--wp--preset--color--primary, #246fbd));
+    box-shadow: 0 0 0 1px var(--iarf-color-primary, var(--wp--preset--color--primary, #246fbd));
+}
+
+.iarf-network .iarf-rich-text-editor .ProseMirror:focus-visible {
+    box-shadow: none;
+}
+
+.iarf-network .iarf-rich-text-editor .ProseMirror[data-placeholder]::before {
+    content: attr(data-placeholder) / '';
+    float: inline-start;
+    height: 0;
+    color: var(--iarf-appearance-muted, #6b7280);
+    pointer-events: none;
+}
+
+/* Stands in the text where a pasted picture will be once it is uploaded. */
+.iarf-network .iarf-rich-text-editor .iarf-picture-waiting {
+    display: block;
+    width: fit-content;
+    margin-block: 0.5rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px dashed var(--iarf-appearance-control-border, #788391);
+    border-radius: 0.5rem;
+    color: var(--iarf-appearance-muted, #6b7280);
+    font-size: 0.875rem;
+    font-weight: 400;
+    user-select: none;
+}
+
+.iarf-network .iarf-rich-text-toolbar {
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    overflow: visible;
+}
+
+.iarf-network .iarf-rich-text-toolbar > * {
+    flex-shrink: 0;
+}
+
+.iarf-network .iarf-rich-text-toolbar__secondary-actions {
+    display: contents;
+}
+
+.iarf-network .iarf-rich-text-toolbar__more-formatting {
+    display: inline-block;
+    margin-left: auto;
+}
+
+@container (max-width: 30rem) {
+    .iarf-network .iarf-rich-text-toolbar__secondary-actions {
+        display: none;
+    }
+}
+
+.iarf-network .prose blockquote,
+.iarf-network .iarf-rich-quote {
+    font-style: normal !important;
+    font-weight: 400 !important;
+    color: var(--iarf-ui-text, #343a40) !important;
+    /* Remove thick border */
+    border-left: 2px solid #e5e7eb !important;
+    /* Remove heavy background, make it transparent or very subtle */
+    background-color: transparent !important;
+    padding: 0.25rem 0 0.25rem 0.875rem !important; /* Left padding for indentation */
+    border-radius: 0;
+    margin-top: 0.5rem !important;
+    margin-bottom: 0.5rem !important;
+    font-size: 0.95em;
+    position: relative;
+}
+
+/* Add a visual cue (quote icon) if desired, or keep it clean */
+.iarf-network .iarf-quote-header {
+    font-size: 0.75rem;
+    color: var(--iarf-ui-muted, #6c757d); /* More subtle color */
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.iarf-network .iarf-quote-header strong {
+    color: var(--iarf-ui-text, #343a40);
+}
+
+.iarf-network .iarf-quote-content p {
+    margin-top: 0 !important;
+    margin-bottom: 0.25rem !important;
+    line-height: 1.5;
+    color: #4b5563; /* Tailwind gray-600 */
+}
+
+.iarf-network .ProseMirror .iarf-rich-quote.ProseMirror-selectednode {
+    outline: 2px solid var(--iarf-ui-primary, #246fbd);
+}
+
+.iarf-network .iarf-modal-scope ::selection {
+    background-color: #bfdbfe !important;
+    color: #000 !important;
+}
+
+/* Remove default prose quote marks */
+.iarf-network .prose blockquote p:first-of-type::before,
+.iarf-network .prose blockquote p:last-of-type::after {
+    content: none !important;
+}
+
+/* --- UPDATED MENTION STYLING --- */
+.iarf-network .mention {
+    color: var(--iarf-ui-primary, #246fbd) !important;
+    background-color: transparent !important; /* Removed background */
+    padding: 0 !important; /* Removed padding */
+    border-radius: 0 !important;
+    font-weight: 700 !important; /* Bold */
+    box-decoration-break: clone;
+    text-decoration: none !important;
+}
+.iarf-network .mention:hover {
+    text-decoration: underline !important;
+}
+
+/* --- UPDATED LINK STYLING --- */
+/* Remove underlines by default, add on hover */
+.iarf-network .prose a {
+    text-decoration: none !important;
+    color: var(--iarf-ui-primary, #246fbd) !important;
+    font-weight: 500 !important;
+}
+.iarf-network .prose a:hover {
+    text-decoration: underline !important;
+}
+
+.iarf-network .iarf-sent-message-bubble .prose a {
+    color: #ffffff !important;
+    text-decoration: underline !important;
+    font-weight: 700 !important;
+}
+
+.iarf-network .iarf-sent-message-bubble .prose a:hover {
+    color: #ffffff !important;
+}
+
+/* Tippy Overrides for Mentions */
+.iarf-network .tippy-box {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    color: inherit !important;
+}
+.iarf-network .tippy-content {
+    padding: 0 !important;
+}
+.iarf-network .tippy-arrow {
+    display: none !important;
+}
+
+/* Hide Scrollbar Utility */
+.iarf-network .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+.iarf-network .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Feed Image Styles */
+.iarf-network .feed-img-full img {
+    width: 100% !important;
+    height: auto !important;
+    display: block;
+}
+
+.iarf-network .prose blockquote > :first-child {
+    margin-top: 0 !important;
+}
+
+.iarf-network .prose blockquote > :last-child {
+    margin-bottom: 0 !important;
+}
+
+/* Static SVG diagrams are documents, not photographic crops. Keep their full
+   canvas visible even when a post's normal photo preference is half-width. */
+.iarf-network .feed-img-full img[data-iarf-media-kind='diagram'],
+.iarf-network .feed-img-half .prose img[data-iarf-media-kind='diagram'] {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 42rem !important;
+    height: auto !important;
+    object-fit: contain !important;
+    box-sizing: border-box;
+    padding: 0.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    cursor: zoom-in;
+}
+
+/* Semantic local-time widgets retain an exact UTC instant while presenting a
+   compact viewer-local label. The title text, and a note on focus or a tap,
+   give the original zone and say that the time was converted. */
+.iarf-network time.iarf-local-time {
+    display: inline;
+    border-radius: 0.25rem;
+    background: color-mix(in srgb, currentColor 7%, transparent);
+    padding: 0.05em 0.2em;
+    color: inherit;
+    cursor: help;
+    font-variant-numeric: tabular-nums;
+    font-weight: 650;
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+    white-space: nowrap;
+}
+
+.iarf-network time.iarf-local-time:hover {
+    background: color-mix(in srgb, var(--iarf-ui-primary, #246fbd) 13%, transparent);
+    text-decoration-style: solid;
+}
+
+.iarf-network time.iarf-local-time:focus-visible {
+    outline: 2px solid var(--iarf-ui-primary, #246fbd);
+    outline-offset: 2px;
+}
+
+/* The original time and zone of a converted time, shown on focus, a tap or Enter. */
+.iarf-local-time-note {
+    position: absolute;
+    z-index: 10050;
+    max-width: min(22rem, calc(100vw - 1rem));
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--iarf-appearance-border, #d1d5db);
+    border-radius: 0.5rem;
+    background: var(--iarf-appearance-surface, #fff);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.14);
+    color: var(--iarf-appearance-text, #1f2937);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+
+.iarf-network .ProseMirror time.iarf-local-time {
+    cursor: pointer;
+}
+
+.iarf-network .ProseMirror time.iarf-local-time.ProseMirror-selectednode {
+    background: var(--iarf-ui-primary-subtle, #e8f2ff);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--iarf-ui-primary, #246fbd) 30%, transparent);
+}
+
+/* Generic code blocks retain their authored whitespace and remain readable
+   on narrow screens. Mermaid source has its own presentation contract below. */
+.iarf-network .prose pre:not(.iarf-mermaid-source),
+.iarf-network .ProseMirror pre:not(.iarf-mermaid-source) {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--iarf-ui-border, #dee2e6);
+    border-radius: 0.625rem;
+    background: #0f172a;
+    padding: 1rem;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    white-space: pre !important;
+}
+
+.iarf-network .prose pre:not(.iarf-mermaid-source) > code,
+.iarf-network .ProseMirror pre:not(.iarf-mermaid-source) > code {
+    display: block;
+    min-width: max-content;
+    color: inherit;
+    font: inherit;
+    white-space: inherit !important;
+}
+
+.iarf-network .iarf-code-block-copy {
+    position: absolute;
+    z-index: 1;
+    top: 0.55rem;
+    right: 0.55rem;
+    min-height: 2rem;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: 0.375rem;
+    background: rgb(15 23 42 / 0.88);
+    padding: 0.35rem 0.55rem;
+    color: #e2e8f0;
+    font-family: var(--iarf-ui-font-body, ui-sans-serif, system-ui, sans-serif);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.iarf-network .iarf-code-block-copy:hover,
+.iarf-network .iarf-code-block-copy:focus-visible {
+    background: var(--iarf-ui-primary-dark, #1a5494);
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* Mermaid diagrams use the same IARF editorial language as static SVG
+   diagrams while retaining their portable, human-readable source. */
+.iarf-network .iarf-mermaid {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    width: 100%;
+    margin: 1.25rem 0;
+    border: 1px solid var(--iarf-ui-border, #dee2e6);
+    border-radius: 0.875rem;
+    background: var(--iarf-ui-surface, #fff);
+    box-shadow: 0 1px 3px rgb(15 23 42 / 0.06);
+    color: var(--iarf-ui-text, #343a40);
+    font-family: var(--iarf-ui-font-body, 'Lato', ui-sans-serif, system-ui, sans-serif);
+}
+
+.iarf-network .iarf-mermaid-header {
+    display: flex;
+    min-height: 3rem;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid
+        color-mix(in srgb, var(--iarf-ui-border, #dee2e6) 72%, var(--iarf-ui-surface, #fff));
+    background: color-mix(
+        in srgb,
+        var(--iarf-ui-surface-muted, #f8f9fa) 72%,
+        var(--iarf-ui-surface, #fff)
+    );
+}
+
+.iarf-network .iarf-mermaid-badge {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    border: 1px solid
+        color-mix(in srgb, var(--iarf-ui-primary, #246fbd) 28%, var(--iarf-ui-surface, #fff));
+    border-radius: 999px;
+    background: var(--iarf-ui-primary-subtle, #e8f2ff);
+    padding: 0.2rem 0.55rem;
+    color: var(--iarf-ui-primary-dark, #1a5494);
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.iarf-network .iarf-mermaid-title {
+    min-width: 0;
+    color: var(--iarf-ui-text, #343a40);
+    font-family: var(
+        --iarf-ui-font-heading,
+        'Instrument Sans',
+        ui-sans-serif,
+        system-ui,
+        sans-serif
+    );
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.iarf-network .iarf-mermaid-stage {
+    position: relative;
+    display: flex;
+    min-height: 12rem;
+    width: 100%;
+    align-items: center;
+    overflow: auto;
+    background: var(--iarf-ui-surface, #fff);
+    padding: 1rem;
+}
+
+.iarf-network .iarf-mermaid-source {
+    box-sizing: border-box;
+    width: 100%;
+    max-height: 28rem;
+    margin: 0;
+    overflow: auto;
+    border: 0;
+    border-radius: 0.5rem;
+    background: #0f172a;
+    padding: 1rem;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    text-align: left;
+    white-space: pre;
+}
+
+.iarf-network .iarf-mermaid[data-iarf-mermaid-state='rendered'] .iarf-mermaid-source {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+}
+
+/* The renderer sets min-width to three quarters of the diagram's natural width, so a wide
+   diagram keeps a readable size and the stage scrolls from its left edge. */
+.iarf-network .iarf-mermaid-rendered {
+    display: flex;
+    width: 100%;
+    margin-inline: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.iarf-network .iarf-mermaid-rendered svg,
+.iarf-network .iarf-mermaid-editor-preview svg {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 42rem;
+    margin: auto;
+    font-family: var(--iarf-ui-font-body, 'Lato', ui-sans-serif, system-ui, sans-serif);
+}
+
+.iarf-network .iarf-mermaid-rendered {
+    cursor: zoom-in;
+}
+
+.iarf-network .iarf-mermaid-rendered a {
+    cursor: pointer;
+}
+
+.iarf-network .iarf-mermaid-rendered:has(.iarf-mermaid-open-viewer:focus-visible) {
+    outline: 3px solid var(--iarf-ui-primary, #246fbd);
+    outline-offset: 4px;
+    border-radius: 0.25rem;
+}
+
+.iarf-network .iarf-mermaid-open-viewer {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.iarf-network .iarf-mermaid-caption {
+    display: block;
+    margin: 0;
+    border-top: 1px solid
+        color-mix(in srgb, var(--iarf-ui-border, #dee2e6) 68%, var(--iarf-ui-surface, #fff));
+    padding: 0.7rem 0.9rem;
+    color: var(--iarf-ui-muted, #6c757d);
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.iarf-network .iarf-mermaid-description {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+}
+
+.iarf-network .iarf-mermaid-error {
+    display: flex;
+    width: min(100%, 38rem);
+    flex-direction: column;
+    gap: 0.35rem;
+    border: 1px solid #f0c36a;
+    border-radius: 0.75rem;
+    background: #fff8df;
+    padding: 1rem;
+    color: #713f12;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
+
+.iarf-network .iarf-mermaid[data-iarf-mermaid-state='error'] .iarf-mermaid-source {
+    margin-bottom: 0.75rem;
+}
+
+.iarf-network .ProseMirror .iarf-mermaid {
+    cursor: pointer;
+}
+
+.iarf-network .ProseMirror .iarf-mermaid.ProseMirror-selectednode {
+    border-color: var(--iarf-ui-primary, #246fbd);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--iarf-ui-primary, #246fbd) 22%, transparent);
+}
+
+.iarf-network .ProseMirror .iarf-mermaid-stage {
+    min-height: 8rem;
+    background: #f8fafc;
+}
+
+.iarf-network .ProseMirror .iarf-mermaid-source {
+    max-height: 14rem;
+}
+
+@media (max-width: 640px) {
+    .iarf-network .iarf-mermaid-stage {
+        min-height: 10rem;
+        padding: 0.65rem;
+    }
+}
+
+/* Scoped to .prose to avoid breaking PhotoCollage */
+.iarf-network .feed-img-half .prose img {
+    max-width: 50% !important;
+    width: auto !important;
+    height: auto !important;
+    display: block;
+    margin: 0.5rem 0 1rem 0 !important;
+    border-radius: 0.5rem;
+}
+
+@media (max-width: 640px) {
+    .iarf-network .feed-img-half img {
+        max-width: 100% !important;
+    }
+}
+
+/* A thumbnail the author placed in the text (processContent() marks it): it keeps its small size
+   whichever photo size the feed uses. A recommendation's cover goes in its card instead. */
+.iarf-network .prose img.iarf-inline-thumbnail {
+    width: auto !important;
+    max-width: 7.5rem !important;
+    height: auto !important;
+    display: block;
+    margin: 0.5rem 0 0.75rem !important;
+    border-radius: 0.25rem;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+    cursor: zoom-in;
+}
+
+/* A recommendation from the Recommend dialog, which processContent() shapes into a card: the
+   cover beside the label, linked title, author line and summary. Tokens only, so it follows
+   the reader's light or dark mode. */
+.iarf-network .prose .iarf-recommendation-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    max-width: 36rem;
+    margin: 0.75rem 0 !important;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--iarf-ui-border, #dee2e6);
+    border-radius: 0.75rem;
+    background: var(--iarf-ui-surface-muted, #f8f9fa);
+}
+
+.iarf-network .prose .iarf-recommendation-card img.iarf-recommendation-cover {
+    flex: none;
+    display: block;
+    width: 4.5rem !important;
+    max-width: 4.5rem !important;
+    height: auto !important;
+    margin: 0 !important;
+    border-radius: 0.25rem;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+    cursor: zoom-in;
+}
+
+.iarf-network .prose .iarf-recommendation-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.iarf-network .prose .iarf-recommendation-body > p {
+    margin: 0 !important;
+}
+
+.iarf-network .prose .iarf-recommendation-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--iarf-ui-muted, #6c757d);
+}
+
+.iarf-network .prose .iarf-recommendation-title {
+    font-family: var(--iarf-ui-font-heading);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--iarf-ui-text, #343a40);
+}
+
+.iarf-network .prose .iarf-recommendation-title :is(a, strong) {
+    color: inherit !important;
+    font-weight: inherit !important;
+}
+
+.iarf-network .prose .iarf-recommendation-title a:hover,
+.iarf-network .prose .iarf-recommendation-title a:focus-visible {
+    color: var(--iarf-ui-primary, #246fbd) !important;
+    text-decoration: underline !important;
+}
+
+.iarf-network .prose .iarf-recommendation-byline {
+    font-size: 0.875rem;
+    color: var(--iarf-ui-muted, #6c757d);
+}
+
+.iarf-network .prose .iarf-recommendation-summary {
+    margin-top: 0.25rem !important;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--iarf-ui-text, #343a40);
+}
+
+@media (max-width: 640px) {
+    .iarf-network .prose .iarf-recommendation-card {
+        gap: 0.75rem;
+        padding: 0.75rem;
+    }
+
+    .iarf-network .prose .iarf-recommendation-card img.iarf-recommendation-cover {
+        width: 3.5rem !important;
+        max-width: 3.5rem !important;
+    }
+}
+
+/* Calendar plugin BuddyPress activity-card compatibility.
+   Network receives these cards as rendered activity HTML, without loading the
+   full calendar frontend bundle. Keep this small and scoped to the card
+   contract emitted by iarf-calendar. */
+.iarf-network .iarf-cal-bp-card {
+    display: flex !important;
+    flex-direction: row !important;
+    width: 100% !important;
+    margin: 0.75rem 0 !important;
+    overflow: hidden !important;
+    position: relative !important;
+    box-sizing: border-box !important;
+    border: 1px solid var(--iarf-ui-border, #e2e8f0) !important;
+    border-radius: 0.75rem !important;
+    background: var(--iarf-ui-surface, #fff) !important;
+    box-shadow: 0 1px 3px rgb(15 23 42 / 0.06) !important;
+    color: var(--iarf-ui-text, #343a40) !important;
+    font-family: var(--iarf-ui-font-body, ui-sans-serif, system-ui, sans-serif) !important;
+    line-height: 1.5 !important;
+    text-align: left !important;
+    transition:
+        border-color 160ms ease,
+        box-shadow 160ms ease,
+        transform 160ms ease !important;
+}
+
+.iarf-network .iarf-cal-bp-card,
+.iarf-network .iarf-cal-bp-card *,
+.iarf-network .iarf-cal-bp-card *::before,
+.iarf-network .iarf-cal-bp-card *::after {
+    box-sizing: border-box !important;
+}
+
+.iarf-network .iarf-cal-bp-card:hover {
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 12px 24px -16px rgb(15 23 42 / 0.28) !important;
+    transform: translateY(-1px);
+}
+
+.iarf-network .prose .iarf-cal-bp-card :where(h1, h2, h3, h4, h5, h6, p),
+.iarf-network .iarf-cal-bp-card > p {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.iarf-network .iarf-cal-bp-card > p {
+    display: none !important;
+}
+
+.iarf-network .iarf-cal-bp-card-thumb {
+    align-items: center !important;
+    align-self: stretch !important;
+    background: var(--iarf-ui-surface-muted, #f8f9fa) !important;
+    border: 0 !important;
+    display: flex !important;
+    flex: 0 0 9.5rem !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    max-width: 9.5rem !important;
+    min-height: 10rem !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    position: relative !important;
+    text-decoration: none !important;
+    width: 9.5rem !important;
+}
+
+.iarf-network .iarf-cal-bp-card-bg {
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    inset: 0 !important;
+    position: absolute !important;
+    transition: transform 450ms ease !important;
+}
+
+.iarf-network .iarf-cal-bp-card:hover .iarf-cal-bp-card-bg {
+    transform: scale(1.04);
+}
+
+.iarf-network .iarf-cal-bp-card-placeholder {
+    align-items: center !important;
+    color: #94a3b8 !important;
+    display: flex !important;
+    height: 100% !important;
+    justify-content: center !important;
+    width: 100% !important;
+}
+
+.iarf-network .iarf-cal-bp-card-placeholder .iarf-cal-icon {
+    height: 2.5rem !important;
+    opacity: 0.55 !important;
+    width: 2.5rem !important;
+}
+
+.iarf-network .iarf-cal-bp-card-content {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    min-width: 0 !important;
+    padding: 1rem 1.25rem !important;
+}
+
+.iarf-network .iarf-cal-bp-card-badge {
+    align-items: center !important;
+    align-self: flex-start !important;
+    background: var(--iarf-ui-primary-subtle, #e8f2ff) !important;
+    border: 1px solid #dbeafe !important;
+    border-radius: 0.25rem !important;
+    color: var(--iarf-ui-primary, #246fbd) !important;
+    display: inline-flex !important;
+    font-size: 0.6875rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.05em !important;
+    line-height: 1 !important;
+    margin: 0 0 0.625rem !important;
+    padding: 0.25rem 0.5rem !important;
+    text-transform: uppercase !important;
+}
+
+.iarf-network .iarf-cal-bp-card-title {
+    color: #1e293b !important;
+    font-family: var(--iarf-ui-font-heading, var(--iarf-ui-font-body, inherit)) !important;
+    font-size: 1.125rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.3 !important;
+    margin: 0 0 0.375rem !important;
+    padding: 0 !important;
+}
+
+.iarf-network .iarf-cal-bp-card-title a,
+.iarf-network .prose .iarf-cal-bp-card-title a {
+    border: 0 !important;
+    color: #1e293b !important;
+    display: block !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+}
+
+.iarf-network .iarf-cal-bp-card-title a:hover,
+.iarf-network .prose .iarf-cal-bp-card-title a:hover {
+    color: var(--iarf-ui-primary, #246fbd) !important;
+    text-decoration: underline !important;
+}
+
+.iarf-network .iarf-cal-bp-card-meta {
+    color: var(--iarf-ui-muted, #64748b) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    font-size: 0.8125rem !important;
+    font-weight: 500 !important;
+    gap: 0.25rem !important;
+    line-height: 1.4 !important;
+    margin: 0 0 0.75rem !important;
+}
+
+.iarf-network .iarf-cal-bp-card-meta > div {
+    align-items: center !important;
+    display: flex !important;
+    gap: 0.375rem !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+}
+
+.iarf-network .iarf-cal-bp-card-desc {
+    color: #475569 !important;
+    display: -webkit-box !important;
+    font-size: 0.875rem !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 2 !important;
+}
+
+.iarf-network .iarf-cal-bp-card-desc p {
+    color: inherit !important;
+    display: block !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.iarf-network .iarf-cal-bp-card .iarf-cal-icon {
+    background-color: currentColor !important;
+    color: currentColor !important;
+    display: inline-block !important;
+    flex: 0 0 auto !important;
+    height: 1rem !important;
+    margin: 0 !important;
+    mask: var(--iarf-cal-icon-mask) center / contain no-repeat !important;
+    -webkit-mask: var(--iarf-cal-icon-mask) center / contain no-repeat !important;
+    opacity: 0.78 !important;
+    vertical-align: -0.15em !important;
+    width: 1rem !important;
+}
+
+.iarf-network .iarf-cal-bp-card .iarf-cal-icon--clock {
+    --iarf-cal-icon-mask: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%206v6l4%202%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%2F%3E%3C%2Fsvg%3E');
+}
+
+.iarf-network .iarf-cal-bp-card .iarf-cal-icon--calendar-alt {
+    --iarf-cal-icon-mask: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%202v4%22%2F%3E%3Cpath%20d%3D%22M16%202v4%22%2F%3E%3Crect%20width%3D%2218%22%20height%3D%2218%22%20x%3D%223%22%20y%3D%224%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%2010h18%22%2F%3E%3Cpath%20d%3D%22M8%2014h.01%22%2F%3E%3Cpath%20d%3D%22M12%2014h.01%22%2F%3E%3Cpath%20d%3D%22M16%2014h.01%22%2F%3E%3Cpath%20d%3D%22M8%2018h.01%22%2F%3E%3Cpath%20d%3D%22M12%2018h.01%22%2F%3E%3Cpath%20d%3D%22M16%2018h.01%22%2F%3E%3C%2Fsvg%3E');
+}
+
+.iarf-network .iarf-cal-bp-card .iarf-cal-icon--map-marker-alt {
+    --iarf-cal-icon-mask: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2010c0%204.993-5.539%2010.193-7.399%2011.799a1%201%200%200%201-1.202%200C9.539%2020.193%204%2014.993%204%2010a8%208%200%200%201%2016%200%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2210%22%20r%3D%223%22%2F%3E%3C%2Fsvg%3E');
+}
+
+@media (max-width: 550px) {
+    .iarf-network .iarf-cal-bp-card {
+        flex-direction: column !important;
+    }
+
+    .iarf-network .iarf-cal-bp-card-thumb {
+        flex: 0 0 12rem !important;
+        height: 12rem !important;
+        max-width: 100% !important;
+        min-height: 12rem !important;
+        width: 100% !important;
+    }
+
+    .iarf-network .iarf-cal-bp-card-content {
+        padding: 1rem !important;
+    }
+}
+
+/* Calendar activity-card dark pair (React feed canvas).
+   The card arrives as server-rendered HTML; the compat rules above keep
+   light literals for the title link, excerpt, badge and placeholder that
+   the generic utility layer cannot reach. These bound-dark rules re-home
+   them to the v1 tokens. Surfaces already follow the --iarf-ui-* aliases.
+   No OS-dark mirror: the React canvas always binds data-iarf-mode. */
+html[data-iarf-mode='dark']
+    :is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    :is(.iarf-cal-bp-card-badge),
+:is(
+        .iarf-network[data-iarf-appearance='v1'],
+        .iarf-network [data-iarf-appearance='v1']
+    )[data-iarf-mode='dark']
+    :is(.iarf-cal-bp-card-badge) {
+    background-color: var(--iarf-appearance-info-surface) !important;
+    border-color: var(--iarf-appearance-border) !important;
+    color: var(--iarf-appearance-link) !important;
+}
+html[data-iarf-mode='dark']
+    :is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    :is(.iarf-cal-bp-card-title, .iarf-cal-bp-card-title a),
+:is(
+        .iarf-network[data-iarf-appearance='v1'],
+        .iarf-network [data-iarf-appearance='v1']
+    )[data-iarf-mode='dark']
+    :is(.iarf-cal-bp-card-title, .iarf-cal-bp-card-title a) {
+    color: var(--iarf-appearance-text) !important;
+}
+html[data-iarf-mode='dark']
+    :is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    :is(.iarf-cal-bp-card-title a:hover, .iarf-cal-bp-card-title a:focus-visible),
+:is(
+        .iarf-network[data-iarf-appearance='v1'],
+        .iarf-network [data-iarf-appearance='v1']
+    )[data-iarf-mode='dark']
+    :is(.iarf-cal-bp-card-title a:hover, .iarf-cal-bp-card-title a:focus-visible) {
+    color: var(--iarf-appearance-link) !important;
+}
+html[data-iarf-mode='dark']
+    :is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    :is(.iarf-cal-bp-card-desc, .iarf-cal-bp-card-placeholder),
+:is(
+        .iarf-network[data-iarf-appearance='v1'],
+        .iarf-network [data-iarf-appearance='v1']
+    )[data-iarf-mode='dark']
+    :is(.iarf-cal-bp-card-desc, .iarf-cal-bp-card-placeholder) {
+    color: var(--iarf-appearance-muted) !important;
+}
+html[data-iarf-mode='dark']
+    :is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    .iarf-cal-bp-card:hover,
+:is(
+        .iarf-network[data-iarf-appearance='v1'],
+        .iarf-network [data-iarf-appearance='v1']
+    )[data-iarf-mode='dark']
+    .iarf-cal-bp-card:hover {
+    border-color: var(--iarf-appearance-control-border) !important;
+}
+
+/* --- MODAL SCOPE ISOLATION & RESET --- */
+
+/* 1. Typography Reset within Modal */
+.iarf-network .iarf-modal-scope h2,
+.iarf-network .iarf-modal-scope h3,
+.iarf-network .iarf-modal-scope p {
+    margin-bottom: 0 !important; /* Fix excessive white space from theme */
+    line-height: 1.4 !important;
+}
+
+.iarf-network .iarf-modal-scope label {
+    margin-bottom: 0.25rem !important;
+    display: block !important;
+}
+
+/* 2. Unified Input Styling (.iarf-input) */
+/* Applied to both inputs and selects to ensure pixel-perfect matching */
+.iarf-network .iarf-modal-scope .iarf-input {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+
+    background-color: #ffffff !important;
+    border: 1px solid #d1d5db !important; /* Gray 300 */
+    border-radius: 0.5rem !important; /* Rounded-lg */
+
+    /* Typography */
+    font-size: 0.875rem !important; /* Text-sm */
+    color: #111827 !important; /* Gray 900 */
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+
+    /* Spacing & Sizing */
+    padding: 0.5rem 0.75rem !important; /* py-2 px-3 */
+    width: 100% !important;
+    height: 42px !important; /* Explicit height to match Select vs Input */
+    max-width: 100% !important;
+    margin: 0 !important;
+
+    /* Effects */
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+    transition:
+        border-color 0.15s ease-in-out,
+        box-shadow 0.15s ease-in-out !important;
+}
+
+/* Focus State */
+.iarf-network .iarf-modal-scope .iarf-input:focus {
+    border-color: var(--wp--preset--color--primary, #2563eb) !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1) !important; /* Subtle primary ring */
+    outline: none !important;
+}
+
+/* Placeholder Styling */
+.iarf-network .iarf-modal-scope .iarf-input::placeholder {
+    color: #6b7280 !important; /* Gray 500 */
+    font-weight: 400 !important;
+}
+
+/* 3. Select Specifics (Custom Arrow) */
+.iarf-network .iarf-modal-scope select.iarf-input {
+    padding-right: 2.5rem !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e") !important;
+    background-position: right 0.75rem center !important;
+    background-repeat: no-repeat !important;
+    background-size: 1.25em 1.25em !important;
+}
+
+/* 4. Textarea Override (Variable Height) */
+.iarf-network .iarf-modal-scope textarea.iarf-input {
+    height: auto !important;
+    min-height: 80px !important;
+}
+
+/* 5. Scrollbar Polish */
+.iarf-network .iarf-modal-scope .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+.iarf-network .iarf-modal-scope .custom-scrollbar::-webkit-scrollbar-track {
+    background: #f3f4f6;
+}
+.iarf-network .iarf-modal-scope .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 99px;
+}
+.iarf-network .iarf-modal-scope .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+}
+
+/* BuddyPress/WordPress converts text smileys such as :) into wp-smiley images.
+   Typography's normal image margins must not turn those inline glyphs into
+   tall, visually detached message content. */
+.iarf-network .iarf-message-content img.wp-smiley {
+    display: inline-block !important;
+    width: 1em !important;
+    height: 1em !important;
+    max-height: 1em !important;
+    margin: 0 0.08em !important;
+    vertical-align: -0.12em !important;
+}
+
+/* .hover-scrollbar: a bar shown only while the pointer or keyboard focus is in the list
+   (the Messages conversation list, sidebars, workspaces, the daily Library activity list).
+   Chrome ignores the -webkit- parts and draws arrow buttons once scrollbar-width or
+   scrollbar-color is set, and repaints the -webkit- parts only when the scroller's own
+   style changes. So Chromium and Safari get the -webkit- parts, the scroller changes a
+   property that shows nowhere in the same states, and Firefox gets the standard
+   properties. The course outline does the same (courseView.css). */
+.iarf-network .hover-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+.iarf-network .hover-scrollbar::-webkit-scrollbar-track,
+.iarf-network .hover-scrollbar::-webkit-scrollbar-thumb {
+    background-color: transparent;
+}
+.iarf-network .hover-scrollbar::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+}
+.iarf-network .hover-scrollbar::-webkit-scrollbar-button {
+    display: none;
+}
+.iarf-network .hover-scrollbar:is(:hover, :focus-within) {
+    caret-color: currentColor;
+}
+.iarf-network .hover-scrollbar:is(:hover, :focus-within)::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+}
+.iarf-network .hover-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: #94a3b8;
+}
+@supports not selector(::-webkit-scrollbar) {
+    .iarf-network .hover-scrollbar {
+        scrollbar-width: thin;
+        scrollbar-color: transparent transparent;
+    }
+    .iarf-network .hover-scrollbar:is(:hover, :focus-within) {
+        scrollbar-color: #cbd5e1 transparent;
+    }
+}
+
+/* Daily Library activity summaries keep large import batches contained while
+   leaving an explicit scroll affordance for pointer and keyboard users; on a
+   touch screen the bar always shows. */
+.iarf-network .library-activity-scroll {
+    scrollbar-gutter: stable;
+}
+@media (hover: none) {
+    .iarf-network .library-activity-scroll::-webkit-scrollbar-thumb {
+        background-color: #cbd5e1;
+    }
+    @supports not selector(::-webkit-scrollbar) {
+        .iarf-network .library-activity-scroll {
+            scrollbar-color: #cbd5e1 transparent;
+        }
+    }
+}
+
+/* FullCalendar ships dark primary controls by default. Keep the calendar in
+   the network UI palette and give the compact month view a legible toolbar
+   and dot-only event treatment. */
+.iarf-network .personal-calendar-grid .iarf-fc .iarf-fc-button-primary {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    box-shadow: none;
+    color: #1f5f9f;
+    font-weight: 700;
+}
+
+.iarf-network .personal-calendar-grid .iarf-fc .iarf-fc-button-primary:hover,
+.iarf-network .personal-calendar-grid .iarf-fc .iarf-fc-button-primary:focus-visible {
+    background: #eff6ff;
+    border-color: #60a5fa;
+    color: #174d83;
+}
+
+.iarf-network
+    .personal-calendar-grid
+    .iarf-fc
+    .iarf-fc-button-primary:not(:disabled).iarf-fc-button-active,
+.iarf-network .personal-calendar-grid .iarf-fc .iarf-fc-button-primary:not(:disabled):active {
+    background: #1f6fbd;
+    border-color: #1f6fbd;
+    color: #ffffff;
+}
+
+@media (max-width: 639px) {
+    .iarf-network .personal-calendar-grid .iarf-fc .iarf-fc-header-toolbar {
+        align-items: center;
+        display: grid;
+        gap: 0.65rem 0.5rem;
+        grid-template-columns: minmax(0, 1fr) auto;
+        margin-bottom: 1rem;
+    }
+
+    .iarf-network .personal-calendar-grid .iarf-fc .iarf-fc-toolbar-chunk:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .iarf-network .personal-calendar-grid .iarf-fc .iarf-fc-toolbar-chunk:nth-child(2) {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        min-width: 0;
+    }
+
+    .iarf-network .personal-calendar-grid .iarf-fc .iarf-fc-toolbar-chunk:nth-child(3) {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: end;
+    }
+
+    .iarf-network .personal-calendar-grid .iarf-fc .iarf-fc-toolbar-title {
+        font-size: 1.25rem;
+        line-height: 1.2;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    .iarf-network .personal-calendar-grid .iarf-fc .iarf-fc-button {
+        font-size: 0.75rem;
+        min-height: 2rem;
+        padding: 0.35rem 0.55rem;
+    }
+
+    .iarf-network .personal-calendar-grid .iarf-fc-dayGridMonth-view .iarf-fc-daygrid-event {
+        align-items: center;
+        background: transparent !important;
+        border: 0 !important;
+        display: flex;
+        min-height: 1rem;
+        margin-inline: 0 !important;
+        min-width: 0;
+        padding: 0.1rem 0;
+        width: 100%;
+    }
+
+    .iarf-network .personal-calendar-grid .iarf-fc-dayGridMonth-view .iarf-fc-event-main {
+        color: #374151;
+        flex: 1 1 100%;
+        min-width: 0;
+        overflow: hidden;
+        width: 100%;
+    }
+
+    .iarf-network .personal-calendar-grid .iarf-fc-dayGridMonth-view .iarf-fc-daygrid-event-dot {
+        display: none;
+    }
+
+    .iarf-network
+        .personal-calendar-grid
+        .iarf-fc-dayGridMonth-view
+        .personal-calendar-event-content {
+        -webkit-line-clamp: 3 !important;
+        font-size: 0.75rem;
+        line-height: 0.75rem;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        width: 100%;
+    }
+}
+
+.iarf-network .personal-calendar-grid .iarf-calendar-conflict {
+    outline: 2px solid #d97706;
+    outline-offset: -2px;
+}
+
+/* Forum Style Threading - Updated for hierarchy line */
+.iarf-network .activity-thread-flat {
+    position: relative;
+}
+
+@layer components {
+    .iarf-network .quick-message-title {
+        @apply text-sm font-semibold leading-none tracking-normal text-white;
+    }
+
+    .iarf-network .quick-message-header-icon {
+        @apply h-4 w-4 text-white;
+    }
+
+    .iarf-network .quick-message-header-button {
+        @apply m-0 flex h-8 w-8 items-center justify-center rounded-full border-0 bg-transparent p-0 text-white/80 shadow-none outline-none transition-colors hover:bg-white/10 hover:text-white;
+    }
+
+    .iarf-network .quick-message-header-button-icon {
+        @apply h-4 w-4;
+    }
+
+    .iarf-network .quick-message-back-button {
+        @apply m-0 inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-md border-0 bg-white/10 px-2 text-xs font-semibold leading-none text-white shadow-none outline-none transition-colors hover:bg-white/20;
+    }
+
+    .iarf-network .quick-message-back-button-icon {
+        @apply h-3.5 w-3.5 text-current;
+    }
+
+    .iarf-network .quick-message-chat-header {
+        @apply min-h-[3.75rem] px-4 py-2 shadow-none;
+    }
+
+    .iarf-network .quick-message-new-button {
+        @apply m-0 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border-0 bg-primary text-white shadow-sm outline-none transition-opacity hover:opacity-90;
+    }
+
+    .iarf-network .quick-message-new-button-icon {
+        @apply h-4 w-4;
+    }
+
+    .iarf-network .quick-message-empty-icon {
+        @apply mx-auto mb-3 h-8 w-8 text-gray-200;
+    }
+
+    .iarf-network .quick-message-launcher {
+        @apply relative flex h-14 w-14 items-center justify-center rounded-full border-0 shadow-2xl outline-none transition-all duration-300;
+    }
+
+    .iarf-network .quick-message-launcher--closed {
+        @apply bg-primary opacity-100 hover:scale-110 active:scale-95;
+    }
+
+    .iarf-network .quick-message-launcher--open {
+        @apply pointer-events-none rotate-90 scale-90 bg-gray-800 opacity-0;
+    }
+
+    .iarf-network .quick-message-launcher-icon {
+        @apply h-6 w-6 text-white;
+    }
+
+    .iarf-network .quick-message-unread-badge {
+        @apply absolute -right-1 -top-1 rounded-full border-2 border-white bg-red-500 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white;
+    }
+}
+
+/* A video or document of another site in a text, before and after it is started. Both keep one box. */
+.iarf-network .iarf-held-embed {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    padding: 1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: #000;
+    color: #fff;
+    font: inherit;
+    line-height: 1.35;
+    text-align: center;
+    cursor: pointer;
+}
+.iarf-network .iarf-held-embed:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+}
+.iarf-network .iarf-held-embed-mark {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-bottom: 0.25rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.92);
+}
+.iarf-network .iarf-held-embed-mark::before {
+    margin-left: 0.25rem;
+    border-block: 0.6rem solid transparent;
+    border-left: 1rem solid #111827;
+    content: '';
+}
+.iarf-network .iarf-held-embed-action {
+    font-weight: 700;
+}
+.iarf-network .iarf-held-embed-title {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: 0.9rem;
+}
+.iarf-network .iarf-held-embed-note {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+.iarf-network iframe.iarf-started-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 0.5rem;
+}
+
+/* Rich-text tables retain their row/column relationships at every screen size. */
+.iarf-network .tableWrapper {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    margin: 1rem 0;
+    border: 1px solid var(--iarf-ui-border, #dee2e6);
+    border-radius: 0.5rem;
+    background: var(--iarf-appearance-surface, #fff);
+}
+
+.iarf-network .tableWrapper:focus-visible {
+    outline: 2px solid var(--iarf-ui-primary, #246fbd);
+    outline-offset: 2px;
+}
+
+.iarf-network .tableWrapper table {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-collapse: collapse;
+    table-layout: auto;
+    color: var(--iarf-ui-text, #212529);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.iarf-network .tableWrapper :is(th, td) {
+    position: relative;
+    min-width: 7rem;
+    border: 1px solid var(--iarf-ui-border, #dee2e6);
+    padding: 0.65rem 0.8rem;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.iarf-network .tableWrapper th {
+    background: var(--iarf-appearance-sunken, #edf3f9);
+    color: var(--iarf-appearance-text, #213d58);
+    font-weight: 700;
+    text-align: left;
+}
+
+.iarf-network .tableWrapper tr:nth-child(even) td {
+    background: var(--iarf-appearance-sunken, #f8fafc);
+}
+
+.iarf-network .tableWrapper :is(th, td) > :first-child {
+    margin-top: 0;
+}
+.iarf-network .tableWrapper :is(th, td) > :last-child {
+    margin-bottom: 0;
+}
+
+.iarf-network .tableWrapper .selectedCell::after {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgb(36 111 189 / 0.16);
+    content: '';
+    pointer-events: none;
+}
+
+.iarf-network .iarf-table-controls {
+    display: flex;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    gap: 0.4rem;
+    align-items: center;
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--iarf-ui-border, #dee2e6);
+    background: #f8fafc;
+    font-size: 0.8125rem;
+}
+
+.iarf-network .iarf-table-controls .iarf-table-more {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.iarf-network .iarf-table-controls button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+}
+
+.iarf-network .iarf-table-controls :is(button, select) {
+    height: 2rem;
+    margin: 0;
+    font: inherit;
+    line-height: 1;
+    max-width: 100%;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--iarf-ui-border, #dee2e6);
+    border-radius: 0.3rem;
+    background: #fff;
+    color: #213d58;
+}
+
+.iarf-network .iarf-table-controls :is(button, select):focus-visible {
+    outline: 2px solid var(--iarf-ui-primary, #246fbd);
+    outline-offset: 2px;
+}
+
+.iarf-network .iarf-table-controls select {
+    width: 5rem;
+    padding-right: 1.5rem;
+    appearance: none;
+    background-image: none;
+}
+
+.iarf-network .iarf-table-more-mobile {
+    display: none;
+}
+
+@media (max-width: 639px) {
+    .iarf-network .iarf-table-controls select {
+        width: 2rem;
+        padding: 0;
+        color: transparent;
+    }
+    .iarf-network .iarf-table-controls option {
+        color: #213d58;
+    }
+    .iarf-network .iarf-table-more-desktop {
+        display: none;
+    }
+    .iarf-network .iarf-table-more-mobile {
+        display: block;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+/* Messages on wider screens: the inbox frame fills the viewport, so the page itself does
+   not scroll (Messages.tsx, useDesktopViewportFit). */
+@media (min-width: 768px) {
+    html.iarf-messages-fit,
+    html.iarf-messages-fit body {
+        overflow: hidden;
+    }
+}

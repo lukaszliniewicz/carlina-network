@@ -1,0 +1,98 @@
+{
+  "name": "s3-passages-head-moved",
+  "recorded_from": "Pandrator 0.17.0 (local disposable instance, see tools/pandrator/README.md)",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/translation-branches/2857c25d-d2ab-4997-bcdd-c6cb2957b620/passages",
+    "headers": {
+      "Authorization": "<redacted>",
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "Idempotency-Key": "0aa5c3d9-3ef3-4cdb-b004-3f1ca62cfe43"
+    },
+    "body": {
+      "expected_head_artifact_id": "f2637aba-d310-476d-9ac4-0587eff7217d",
+      "expected_head_revision": 1,
+      "passages": [
+        {
+          "id": "p000001",
+          "expected_text_sha256": "67d67928bc38e259905d394729bbc92426cfee329ac4b033c9c195a215a27c88",
+          "text": "Konfliktowa."
+        },
+        {
+          "id": "p000002",
+          "expected_text_sha256": "3e7e17d9de792d57757a4801d432553b59ecb801ceb2a9277d02843bcc9262fb",
+          "text": "Druga poprawiona."
+        }
+      ],
+      "rebase": "none",
+      "on_behalf_of": {
+        "system": "iarf-network",
+        "subject": "wp-user:123",
+        "name": "Gudrun",
+        "written_as": "person",
+        "accepted_by": null,
+        "worker": null
+      },
+      "note": "Checked.",
+      "dry_run": false
+    }
+  },
+  "response": {
+    "status": 409,
+    "headers": {
+      "Cache-Control": "private, no-store",
+      "Connection": "close",
+      "Content-Length": "961",
+      "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-qYBygtv9nqnPJ07c6RM+L0lk4dMUfq6Na1kIZ2QXvW8='",
+      "Content-Type": "application/json",
+      "Permissions-Policy": "camera=(), geolocation=(), microphone=(self)",
+      "Referrer-Policy": "no-referrer",
+      "Server": "waitress",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "SAMEORIGIN",
+      "X-Request-Id": "39f5d638-39cb-45f9-bb6e-5252b29f1bfd"
+    },
+    "body": {
+      "error": {
+        "code": "head_moved",
+        "details": {
+          "conflicts": [
+            {
+              "current_sha256": "55b6286c7f2725fecb83dd2e8ae164095fa7ed34ccd2bf0d69fe6d5caadb59ac",
+              "current_text": "Witaj poprawione.",
+              "id": "p000001",
+              "reason": "changed"
+            }
+          ],
+          "head": {
+            "artifact_id": "cc9e8127-7af9-43ce-b651-db1e5b39c8cf",
+            "attribution": {
+              "actor": {
+                "token_id": "3a8efbd3-b613-4ff6-9599-a2f76060c2cc",
+                "user_id": "3ae4caaa-7f00-447f-9522-a81cd4aace63",
+                "via": "token"
+              },
+              "note": "Checked.",
+              "on_behalf_of": {
+                "accepted_by": null,
+                "name": "Gudrun",
+                "subject": "wp-user:123",
+                "system": "iarf-network",
+                "worker": null,
+                "written_as": "person"
+              }
+            },
+            "composition_hash": "471d0c4f1c81b7adaed2bd28ce84a588d6c5cc649c50e7869419aa454862ea9c",
+            "content_hash": "2bf881682e8c31bba22871f439573d9cca2d6458b4d00ef330b50b2ca2ab9eed",
+            "created_at": "2026-12-14T19:34:10.305568+00:00",
+            "revision": 2,
+            "revision_id": "a325f02e-b881-4629-bd28-b7d464e5542c"
+          }
+        },
+        "message": "The translation head moved; refresh and retry.",
+        "request_id": "39f5d638-39cb-45f9-bb6e-5252b29f1bfd"
+      }
+    }
+  }
+}

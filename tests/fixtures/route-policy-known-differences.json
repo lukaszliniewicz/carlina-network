@@ -1,0 +1,806 @@
+{
+  "schema_version": 1,
+  "policy_version": "2026-12-25.10",
+  "checked_by": [
+    "tests/route_policy_callback_agreement_test.php",
+    "tests/route_policy_callback_agreement_calendar_test.php",
+    "tests/route_policy_callback_agreement_meetings_test.php",
+    "tests/route_policy_callback_agreement_polls_test.php",
+    "tests/route_policy_callback_agreement_roster_test.php",
+    "tests/route_policy_callback_agreement_activity_test.php",
+    "tests/route_policy_callback_agreement_contacts_test.php",
+    "tests/route_policy_callback_agreement_lms_course_test.php"
+  ],
+  "differences": [
+    {
+      "family": "groups",
+      "callback": "IARF_Group_Controller::check_page_admin",
+      "actors": "R",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "A group moderator counts as an administrator in the policy kernel, because the group reader folds moderators into the administrator fact. This callback admits only BuddyPress administrators, so the route stays closed to moderators.",
+      "routes": [
+        "DELETE /iarf/v1/group-pages/(?P<id>\\d+)",
+        "POST /iarf/v1/group-pages/(?P<id>\\d+)",
+        "POST /iarf/v1/group-pages/(?P<id>\\d+)/restore",
+        "GET /iarf/v1/group-pages/(?P<id>\\d+)/revisions",
+        "POST /iarf/v1/group-pages/(?P<id>\\d+)/revisions/(?P<revision_id>\\d+)/restore"
+      ]
+    },
+    {
+      "family": "groups",
+      "callback": "IARF_Group_Controller::check_page_admin",
+      "actors": "G",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "The kernel gives this route a create or list action, which admits any member of the group. This callback admits only administrators, so the route stays administrator-only.",
+      "routes": [
+        "GET /iarf/v1/group-pages/(?P<id>\\d+)/revisions"
+      ]
+    },
+    {
+      "family": "groups",
+      "callback": "IARF_Group_Controller::check_group_admin",
+      "actors": "G",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "The kernel gives this route a create or list action, which admits any member of the group. This callback admits only administrators, so the route stays administrator-only.",
+      "routes": [
+        "POST /iarf/v1/groups/(?P<id>\\d+)/add-member",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/add-members",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/members/(?P<user_id>\\d+)/promote",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/nav-order",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/pages",
+        "GET /iarf/v1/groups/(?P<id>\\d+)/pages/manage",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/pages/preview",
+        "GET /iarf/v1/groups/(?P<id>\\d+)/parent-options",
+        "GET /iarf/v1/groups/(?P<id>\\d+)/parents",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/parents",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/rosters/(?P<roster_id>\\d+)/metadata"
+      ]
+    },
+    {
+      "family": "groups",
+      "callback": "IARF_Group_Controller::check_group_admin",
+      "actors": "R",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "A group moderator counts as an administrator in the policy kernel, because the group reader folds moderators into the administrator fact. This callback admits only BuddyPress administrators, so the route stays closed to moderators.",
+      "routes": [
+        "POST /iarf/v1/groups/(?P<id>\\d+)/add-member",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/add-members",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/forum/move",
+        "DELETE /iarf/v1/groups/(?P<id>\\d+)/members/(?P<user_id>\\d+)",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/members/(?P<user_id>\\d+)/promote",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/nav-order",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/pages",
+        "GET /iarf/v1/groups/(?P<id>\\d+)/pages/manage",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/pages/preview",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/pages/reorder",
+        "GET /iarf/v1/groups/(?P<id>\\d+)/parent-options",
+        "GET /iarf/v1/groups/(?P<id>\\d+)/parents",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/parents",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/rosters/(?P<roster_id>\\d+)/metadata",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/settings"
+      ]
+    },
+    {
+      "family": "groups",
+      "callback": "IARF_Group_Controller::check_docs_settings_access",
+      "actors": "R",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "A group moderator counts as an administrator in the policy kernel, because the group reader folds moderators into the administrator fact. This callback admits only group administrators and site administrators, so the route stays closed to moderators.",
+      "routes": [
+        "POST /iarf/v1/groups/(?P<id>\\d+)/docs/(?P<file_id>[\\w-]+)/change-policy",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/docs/access",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/docs/sharing/retry"
+      ]
+    },
+    {
+      "family": "calendar",
+      "callback": "IARF_Cal_REST_Events_Controller::get_item_permissions_check",
+      "actors": "E",
+      "kernel": "refuses",
+      "callback_answer": "admits",
+      "reason": "An editor passes the event visibility rule for every event that is not in the trash, so this callback admits every editor, in the view and the edit context. The kernel admits an event's creator and the managers of its group, not an editor as such. The enforcer denies on the kernel's refusal, so an editor who neither created the event nor manages its group gets a 403 from the event read. The calendar admin reads events this way (its bundle requests events/{id}?context=...), so the editor's screen offers an event that the other gate refuses.",
+      "routes": [
+        "GET /iarf-cal/v1/events/(?P<id>[\\d]+)"
+      ]
+    },
+    {
+      "family": "calendar",
+      "callback": "IARF_Cal_REST_Subscriptions_Controller::authenticated_permission_check",
+      "actors": "U",
+      "kernel": "refuses",
+      "callback_answer": "admits",
+      "reason": "The callback admits any signed-in account. The kernel admits only approved accounts on this route. The notification dialog of the event carousel (its bundle posts to events/{id}/notifications) opens for every signed-in viewer, because the page script tests sign-in, not approval. A pending account sees the dialog, submits it and gets a 403 from the enforcer.",
+      "routes": [
+        "POST /iarf-cal/v1/events/(?P<id>[\\d]+)/notifications"
+      ]
+    },
+    {
+      "family": "meetings",
+      "callback": "IARF_Meetings_Controller::can_manage",
+      "actors": "G",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "The kernel gives these group meeting routes a create or list action, which admits any member of the group. The callback admits only the group's managers: administrators, moderators and site administrators. The meeting form, its artifacts and calendar publishing are offered to managers only, and the manage tab, where meeting types are edited, is listed by the server for managers only. A member is refused by the callback, and no screen offers the action to them. Only a second lock.",
+      "routes": [
+        "POST /iarf/v1/groups/(?P<id>\\d+)/meeting-types",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/meetings",
+        "GET /iarf/v1/groups/(?P<id>\\d+)/meetings-gdrive-search",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/meetings/(?P<meeting_id>\\d+)/artifacts",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/meetings/(?P<meeting_id>\\d+)/artifacts/upload",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/meetings/(?P<meeting_id>\\d+)/calendar"
+      ]
+    },
+    {
+      "family": "meetings",
+      "callback": "IARF_Personal_Meetings_Controller::can_list",
+      "actors": "U",
+      "kernel": "refuses",
+      "callback_answer": "admits",
+      "reason": "The callback admits any signed-in account; the kernel admits only approved accounts. The member's meetings tab sits under the app's protected route, which shows an 'Account Pending Approval' notice to an unapproved account, so no screen calls this route for a pending account. Only a second lock.",
+      "routes": [
+        "GET /iarf/v1/members/me/personal-meetings"
+      ]
+    },
+    {
+      "family": "meetings",
+      "callback": "IARF_Personal_Meetings_Controller::can_create",
+      "actors": "MGRAPOTCSE",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "The kernel admits every approved account. The callback admits only accounts that may create private meetings: administrators, accounts with edit_others_posts, and holders of iarf_create_personal_meetings. The member's meetings tab shows its create button only when the server reports create_personal_meetings as allowed, so no screen offers creation to the others. Only a second lock; the kernel has no capability check for this route.",
+      "routes": [
+        "POST /iarf/v1/members/me/personal-meetings"
+      ]
+    },
+    {
+      "family": "meetings",
+      "callback": "IARF_Personal_Meetings_Controller::can_view",
+      "actors": "MGRAPCSEX",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "The kernel admits every approved account, because the resolver for personal meeting routes is the current actor and does not read the meeting's owner. The callback admits only the owner and the invited participants. The member's tab lists only their own meetings, so no screen offers another member's meeting. Only a second lock, but the owner check for these routes lives in the callback alone.",
+      "routes": [
+        "GET /iarf/v1/members/me/personal-meetings/(?P<meeting_id>\\d+)"
+      ]
+    },
+    {
+      "family": "meetings",
+      "callback": "IARF_Personal_Meetings_Controller::can_manage",
+      "actors": "MGRAPTCSEX",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "The kernel admits every approved account, because the resolver for personal meeting routes is the current actor and does not read the meeting's owner. The callback admits only the owner. The member's tab edits only their own meetings, so no screen offers another member's meeting. Only a second lock, but the owner check for these routes lives in the callback alone.",
+      "routes": [
+        "DELETE /iarf/v1/members/me/personal-meetings/(?P<meeting_id>\\d+)",
+        "PATCH /iarf/v1/members/me/personal-meetings/(?P<meeting_id>\\d+)",
+        "PUT /iarf/v1/members/me/personal-meetings/(?P<meeting_id>\\d+)",
+        "POST /iarf/v1/members/me/personal-meetings/(?P<meeting_id>\\d+)/artifacts",
+        "GET /iarf/v1/members/me/personal-meetings/(?P<meeting_id>\\d+)/participants",
+        "POST /iarf/v1/members/me/personal-meetings/(?P<meeting_id>\\d+)/participants",
+        "PUT /iarf/v1/members/me/personal-meetings/(?P<meeting_id>\\d+)/participants"
+      ]
+    },
+    {
+      "family": "roster",
+      "callback": "IARF_Cal_REST_Roster_Controller::check_container_admin_permission",
+      "actors": "MGRPOTCSE",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "The kernel gives the container routes a route-parameter resource, which any approved account passes. The callback admits only the group's administrators and site administrators. Group administrators open the container settings (GroupRoster shows them for BuddyPress administrators). The calendar admin bundle also sends container PUT and DELETE requests for editors, so an editor is refused by the callback where the kernel said yes. Whether that admin screen is open to editors was not confirmed. For members and moderators: a second lock.",
+      "routes": [
+        "DELETE /iarf-cal/v1/containers/(?P<id>[\\d]+)",
+        "PATCH /iarf-cal/v1/containers/(?P<id>[\\d]+)",
+        "POST /iarf-cal/v1/containers/(?P<id>[\\d]+)",
+        "PUT /iarf-cal/v1/containers/(?P<id>[\\d]+)",
+        "POST /iarf-cal/v1/containers/(?P<id>[\\d]+)/generate-blocks"
+      ]
+    },
+    {
+      "family": "roster",
+      "callback": "IARF_Cal_REST_Roster_Controller::check_group_admin_permission",
+      "actors": "MGRPOTCSE",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "The kernel gives these group roster writes a create action, which admits any approved member. The callback admits only BuddyPress administrators and site administrators. The group's roster settings and containers are offered to administrators only (GroupRoster), so members see no control. Second lock.",
+      "routes": [
+        "POST /iarf-cal/v1/groups/(?P<group_id>[\\d]+)/containers",
+        "POST /iarf-cal/v1/groups/(?P<group_id>[\\d]+)/roster"
+      ]
+    },
+    {
+      "family": "roster",
+      "callback": "IARF_Cal_REST_Roster_Controller::check_group_read_permission",
+      "actors": "E",
+      "kernel": "refuses",
+      "callback_answer": "admits",
+      "reason": "The callback admits any editor (the calendar moderation capability), and public groups to anyone. The kernel admits group members and administrators only. The calendar admin reads a group's containers this way (its bundle requests groups/{id}/containers), so an editor who is not in the group is refused by the enforcer on a screen that offers the containers.",
+      "routes": [
+        "GET /iarf-cal/v1/groups/(?P<group_id>[\\d]+)/containers",
+        "GET /iarf-cal/v1/groups/(?P<group_id>[\\d]+)/roster"
+      ]
+    },
+    {
+      "family": "roster",
+      "callback": "IARF_Cal_REST_Roster_Controller::check_read_permission",
+      "actors": "E",
+      "kernel": "refuses",
+      "callback_answer": "admits",
+      "reason": "The callback admits any editor (the calendar moderation capability), and public groups to anyone. The kernel admits group members and administrators only. The calendar admin reads a roster's items and context this way (its bundle requests rosters/{id}/items and its context), so an editor who is not in the group is refused by the enforcer on a screen that offers the roster.",
+      "routes": [
+        "GET /iarf-cal/v1/rosters/(?P<id>[\\d]+)",
+        "GET /iarf-cal/v1/rosters/(?P<roster_id>[\\d]+)/context",
+        "GET /iarf-cal/v1/rosters/(?P<roster_id>[\\d]+)/items"
+      ]
+    },
+    {
+      "family": "roster",
+      "callback": "IARF_Cal_REST_Roster_Controller::check_roster_manager_permission",
+      "actors": "G",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "The kernel admits group members on these roster routes. The callback admits only BuddyPress administrators and site administrators. Generating a roster's blocks is opened to administrators only (GroupRoster shows the generate modal to them), and no member screen calls assignments. Second lock.",
+      "routes": [
+        "POST /iarf-cal/v1/rosters/(?P<roster_id>[\\d]+)/assignments",
+        "POST /iarf-cal/v1/rosters/(?P<roster_id>[\\d]+)/generate"
+      ]
+    },
+    {
+      "family": "roster",
+      "callback": "IARF_Cal_REST_Roster_Controller::check_edit_item_permission",
+      "actors": "E",
+      "kernel": "refuses",
+      "callback_answer": "admits",
+      "reason": "The callback admits any editor (the calendar moderation capability). The kernel admits the group's members and administrators and the item's manager only. The calendar admin edits items this way (its bundle sends PUT and DELETE rosters/items/{id}), so an editor who is not in the group is refused by the enforcer on a screen that offers the edit.",
+      "routes": [
+        "DELETE /iarf-cal/v1/rosters/items/(?P<id>[\\d]+)",
+        "PATCH /iarf-cal/v1/rosters/items/(?P<id>[\\d]+)",
+        "POST /iarf-cal/v1/rosters/items/(?P<id>[\\d]+)",
+        "PUT /iarf-cal/v1/rosters/items/(?P<id>[\\d]+)"
+      ]
+    },
+    {
+      "family": "roster",
+      "callback": "IARF_Cal_REST_Roster_Controller::check_read_item_permission",
+      "actors": "E",
+      "kernel": "refuses",
+      "callback_answer": "admits",
+      "reason": "The callback admits any editor (the calendar moderation capability). The kernel admits the group's members and administrators and the item's manager only. The calendar admin reads an item this way (its bundle requests rosters/items/{id}), so an editor who is not in the group is refused by the enforcer on a screen that offers the item.",
+      "routes": [
+        "GET /iarf-cal/v1/rosters/items/(?P<id>[\\d]+)"
+      ]
+    },
+    {
+      "family": "roster",
+      "callback": "IARF_Cal_REST_Roster_Controller::check_edit_item_permission",
+      "actors": "RO",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "For a group moderator the kernel counts a moderator as an administrator. The callback admits only BuddyPress administrators and the item's manager, so the moderator is refused. For the owner, the kernel admits the record's owner, while the callback first requires group membership. The group roster screen gives editing controls to members through a per-item flag from the server, which this gate does not set. Second lock.",
+      "routes": [
+        "DELETE /iarf-cal/v1/rosters/items/(?P<id>[\\d]+)",
+        "PATCH /iarf-cal/v1/rosters/items/(?P<id>[\\d]+)",
+        "POST /iarf-cal/v1/rosters/items/(?P<id>[\\d]+)",
+        "PUT /iarf-cal/v1/rosters/items/(?P<id>[\\d]+)"
+      ]
+    },
+    {
+      "family": "activity",
+      "callback": "IARF_Activity_Service::check_update_activity_permissions",
+      "actors": "R",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "routes": [
+        "POST /iarf/v1/activity/(?P<id>\\d+)"
+      ],
+      "reason": "Group moderators: the kernel gives a moderator the group administrator's edit (the group reader folds moderators into administrators). The callback admits the author, site administrators and BuddyPress group administrators. The card offers edit to the author and to group administrators only (ActivityItem canEditMeta; the group discussion's canPin is group administrator or site administrator), so moderators are offered nothing the enforcer refuses. Second lock."
+    },
+    {
+      "family": "activity",
+      "callback": "IARF_Activity_Service::check_update_activity_permissions",
+      "actors": "O",
+      "kernel": "refuses",
+      "callback_answer": "admits",
+      "routes": [
+        "POST /iarf/v1/activity/(?P<id>\\d+)"
+      ],
+      "reason": "The author of a post in a private group who is no longer a member. The callback admits the author whatever the group says. The kernel first requires that the actor may view the group, which a former member may not, so it refuses the edit. The group's view and the activity context are refused to them by the same kernel. Not counted as hurting."
+    },
+    {
+      "family": "activity",
+      "callback": "IARF_Activity_Controller::check_activity_context_admin",
+      "actors": "R",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "routes": [
+        "POST /iarf/v1/activity/(?P<id>\\d+)/change-theme",
+        "POST /iarf/v1/activity/(?P<id>\\d+)/move",
+        "POST /iarf/v1/activity/(?P<id>\\d+)/notify-all"
+      ],
+      "reason": "Group moderators: the kernel admits a moderator on these manage routes; the callback admits group administrators (BuddyPress) and site administrators only. The group discussion shows the change-theme, move and notify-all controls to group administrators and site administrators only (canPin in GroupDiscussion), so moderators are offered nothing the enforcer refuses. Second lock."
+    },
+    {
+      "family": "activity",
+      "callback": "IARF_Activity_Controller::check_group_admin",
+      "actors": "GR",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "routes": [
+        "POST /iarf/v1/groups/(?P<id>\\d+)/topics/move-theme",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/topics/notify-all"
+      ],
+      "reason": "Members and moderators: the kernel admits them on these group manage routes; the callback admits group administrators and site administrators only. The topic list's move and notify controls are shown to site administrators only (FeedView passes canAdmin as site administrator; ActivityFeed passes none), so no member or moderator is offered them. Second lock."
+    },
+    {
+      "family": "activity",
+      "callback": "iarf_rest_require_approved_user",
+      "actors": "MPOTCSE",
+      "kernel": "refuses",
+      "callback_answer": "admits",
+      "routes": [
+        "GET /iarf/v1/activity/(?P<id>\\d+)/likes"
+      ],
+      "reason": "The callback checks only that the account is approved. The kernel requires that the actor may view the activity's group, so members, moderators and administrators of the private group are admitted and the rest refused. The activity context route refuses the same actors. Not counted as hurting; the callback is looser than the kernel here."
+    },
+    {
+      "family": "activity",
+      "callback": "Closure",
+      "actors": "U",
+      "kernel": "refuses",
+      "callback_answer": "admits",
+      "routes": [
+        "POST /iarf/v1/submit-article"
+      ],
+      "reason": "Pending accounts: the closure checks sign-in only; the kernel admits approved accounts. The enforcer refuses them. The article page in App.tsx sits behind the protected route and the submit_content capability route. Second lock."
+    },
+    {
+      "family": "activity",
+      "callback": "Closure",
+      "actors": "U",
+      "kernel": "refuses",
+      "callback_answer": "admits",
+      "routes": [
+        "POST /iarf/v1/themes/subscribe",
+        "GET /iarf/v1/themes/subscriptions"
+      ],
+      "reason": "Pending accounts: the closure checks sign-in only, and the handlers read or write the caller's own theme subscriptions without an approval check. The kernel admits approved accounts and the enforcer refuses pending accounts."
+    },
+    {
+      "family": "contacts",
+      "callback": "IARF_Group_Contacts_Controller::can_manage",
+      "actors": "GRX",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "Members, moderators, administrators and site administrators on contact labels, change history and restores: the kernel admits them on the manage action. The contacts manage audience defaults to nobody (roles []), so the policy refuses everyone until a group sets one. The workspace shows the controls only where rights.manage is granted. Second lock.",
+      "routes": [
+        "GET /iarf/v1/groups/(?P<id>\\d+)/contact-changes",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/contacts/(?P<contact_id>\\d+)/restore"
+      ]
+    },
+    {
+      "family": "contacts",
+      "callback": "IARF_Group_Contacts_Controller::can_manage",
+      "actors": "GRAX",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "Members, moderators, administrators and site administrators on contact labels, change history and restores: the kernel admits them on the manage action. The contacts manage audience defaults to nobody (roles []), so the policy refuses everyone until a group sets one. The workspace shows the controls only where rights.manage is granted. Second lock.",
+      "routes": [
+        "DELETE /iarf/v1/groups/(?P<id>\\d+)/contact-labels/(?P<label_id>\\d+)",
+        "PATCH /iarf/v1/groups/(?P<id>\\d+)/contact-labels/(?P<label_id>\\d+)"
+      ]
+    },
+    {
+      "family": "contacts",
+      "callback": "IARF_Group_Contacts_Controller::can_edit",
+      "actors": "GX",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "Plain members (G) and site administrators (X): the kernel's generic group rule admits any member on these routes and does not read the group's edit audience (default: moderators). The policy refuses plain members and site administrators. The workspace takes its edit right from the same policy, so the controls are not shown to them. Second lock; the kernel is the coarse gate here.",
+      "routes": [
+        "DELETE /iarf/v1/groups/(?P<id>\\d+)/contact-entries/(?P<entry_id>\\d+)",
+        "PATCH /iarf/v1/groups/(?P<id>\\d+)/contact-entries/(?P<entry_id>\\d+)",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/contact-entries/(?P<entry_id>\\d+)/restore",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/contact-labels",
+        "DELETE /iarf/v1/groups/(?P<id>\\d+)/contact-links/(?P<link_id>\\d+)",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/contacts",
+        "DELETE /iarf/v1/groups/(?P<id>\\d+)/contacts/(?P<contact_id>\\d+)",
+        "PATCH /iarf/v1/groups/(?P<id>\\d+)/contacts/(?P<contact_id>\\d+)",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/contacts/(?P<contact_id>\\d+)/entries",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/contacts/(?P<contact_id>\\d+)/links",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/contacts/matches"
+      ]
+    },
+    {
+      "family": "contacts",
+      "callback": "IARF_Group_Contacts_Controller::can_view",
+      "actors": "X",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "Site administrators (X): the kernel admits a site administrator on group reads. The contacts view audience (default: members) does not include site administrators, so the policy refuses them. The contacts workspace takes its rights from the same policy (ContactRights), so no list is offered to them. Second lock.",
+      "routes": [
+        "GET /iarf/v1/groups/(?P<id>\\d+)/contact-labels",
+        "GET /iarf/v1/groups/(?P<id>\\d+)/contacts",
+        "GET /iarf/v1/groups/(?P<id>\\d+)/contacts/(?P<contact_id>\\d+)",
+        "GET /iarf/v1/groups/(?P<id>\\d+)/contacts/(?P<contact_id>\\d+)/entries",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/contacts/search"
+      ]
+    },
+    {
+      "family": "contacts",
+      "callback": "IARF_Group_Contacts_Controller::can_steward",
+      "actors": "GRAX",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "Official contact stewardship: the kernel admits any member on these routes. The policy's steward right is not granted to anyone in this world (no steward is configured), and the official-contact screens take their rights from the same policy. Second lock.",
+      "routes": [
+        "POST /iarf/v1/groups/(?P<id>\\d+)/contacts/(?P<contact_id>\\d+)/official/link",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/contacts/(?P<contact_id>\\d+)/official/propose",
+        "GET /iarf/v1/groups/(?P<id>\\d+)/contacts/official",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/contacts/official/search",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/contacts/official/sharing",
+        "DELETE /iarf/v1/groups/(?P<id>\\d+)/contacts/official/sharing/(?P<sharing_id>\\d+)"
+      ]
+    },
+    {
+      "family": "contacts",
+      "callback": "IARF_Group_Contacts_Controller::can_administer",
+      "actors": "GRX",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "Group contacts settings and access: the kernel admits members and moderators (and site administrators), while the policy admits group administrators only. The settings screen takes its rights from the same policy, so members and moderators see no settings. Second lock; site administrators as for the view rows.",
+      "routes": [
+        "GET /iarf/v1/groups/(?P<id>\\d+)/contacts/access",
+        "GET /iarf/v1/groups/(?P<id>\\d+)/contacts/settings",
+        "PATCH /iarf/v1/groups/(?P<id>\\d+)/contacts/settings"
+      ]
+    },
+    {
+      "family": "contacts",
+      "callback": "IARF_Group_Contacts_Controller::can_acknowledge",
+      "actors": "GRAX",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "Statement acknowledgement: the kernel admits any approved member on this route. The policy's acknowledgement right is not granted in this world, which has no statement to accept; the acknowledgement control is shown only when a statement is required. Second lock.",
+      "routes": [
+        "POST /iarf/v1/groups/(?P<id>\\d+)/contacts/acknowledgement"
+      ]
+    },
+    {
+      "family": "lms-course",
+      "callback": "IARF_LMS_API_Controller::check_edit_permission",
+      "actors": "S",
+      "kernel": "refuses",
+      "callback_answer": "admits",
+      "reason": "Course staff holding the 'Edit course content' right, which the team screen grants and the callback honours. The kernel refuses them: for edit, delete and manage routes whose scope is not course management it admits only the instructor (inc/security/class-policy-kernel.php, the instructor branch near line 252). The enforcer refuses, so the granted right does nothing on these routes. The course management workspace reads only can_edit_source_subtitles and can_manage_course_staff.",
+      "routes": [
+        "DELETE /iarf-lms/v1/courses/(?P<id>\\d+)",
+        "PATCH /iarf-lms/v1/courses/(?P<id>\\d+)",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)",
+        "PUT /iarf-lms/v1/courses/(?P<id>\\d+)",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/enrollments/(?P<user_id>\\d+)",
+        "DELETE /iarf-lms/v1/courses/(?P<id>\\d+)/media-tracks/(?P<track_id>\\d+)",
+        "PATCH /iarf-lms/v1/courses/(?P<id>\\d+)/media-tracks/(?P<track_id>\\d+)",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/media-tracks/(?P<track_id>\\d+)",
+        "PUT /iarf-lms/v1/courses/(?P<id>\\d+)/media-tracks/(?P<track_id>\\d+)"
+      ]
+    },
+    {
+      "family": "lms-course",
+      "callback": "IARF_LMS_API_Controller::check_edit_permission",
+      "actors": "VMGRAPOTE",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "Course cover routes, which carry the course-management scope. The kernel admits whoever the course-scoped callback admits, because the flag permission_callback_authorized comes from the inventory's permission model; so the kernel's answer here is not an independent check, and the callback decides. The callback refuses everyone but course editors, and the cover editor in frontend/src/api/lms.ts is the caller. Not a screen gap.",
+      "routes": [
+        "GET /iarf-lms/v1/courses/(?P<id>\\d+)/covers",
+        "PATCH /iarf-lms/v1/courses/(?P<id>\\d+)/covers",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/covers/import",
+        "GET /iarf-lms/v1/courses/(?P<id>\\d+)/covers/schema",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/covers/uploads",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/covers/uploads/complete"
+      ]
+    },
+    {
+      "family": "lms-course",
+      "callback": "IARF_LMS_API_Controller::check_edit_permission",
+      "actors": "VMGRAPOTE",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "Course writes with an empty scope (languages, delivery preflight, image import, media-track create, media upload). The kernel admits members and visitors on these, and the callback admits only course editors, so the enforcer refuses non-editors. The callers are the course management API functions in frontend/src/api/lms.ts. Second lock.",
+      "routes": [
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/delivery/preflight",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/image-import",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/media-tracks"
+      ]
+    },
+    {
+      "family": "lms-course",
+      "callback": "IARF_LMS_API_Controller::check_edit_permission",
+      "actors": "MGRAPOTE",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "Course writes with an empty scope (languages, delivery preflight, image import, media-track create, media upload). The kernel admits members and visitors on these, and the callback admits only course editors, so the enforcer refuses non-editors. The callers are the course management API functions in frontend/src/api/lms.ts. Second lock.",
+      "routes": [
+        "PATCH /iarf-lms/v1/courses/(?P<id>\\d+)/languages",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/languages",
+        "PUT /iarf-lms/v1/courses/(?P<id>\\d+)/languages"
+      ]
+    },
+    {
+      "family": "lms-course",
+      "callback": "IARF_LMS_API_Controller::check_edit_permission",
+      "actors": "VMGRAP",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "Course writes with an empty scope (languages, delivery preflight, image import, media-track create, media upload). The kernel admits members and visitors on these, and the callback admits only course editors, so the enforcer refuses non-editors. The callers are the course management API functions in frontend/src/api/lms.ts. Second lock.",
+      "routes": [
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/media-uploads/file"
+      ]
+    },
+    {
+      "family": "lms-course",
+      "callback": "IARF_LMS_API_Controller::check_edit_permission",
+      "actors": "OTE",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "Course writes outside the course-management scope (media uploads, editor-only). The kernel admits the editor, the author and the visitor here, and the callback admits only course editors, so the enforcer refuses those who are not editors. Second lock.",
+      "routes": [
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/media-uploads/file"
+      ]
+    },
+    {
+      "family": "lms-course",
+      "callback": "IARF_LMS_API_Controller::check_edit_permission",
+      "actors": "VMGRAPOTE",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "Course writes outside the course-management scope (media uploads, editor-only). The kernel admits the editor, the author and the visitor here, and the callback admits only course editors, so the enforcer refuses those who are not editors. Second lock.",
+      "routes": [
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/media-uploads/google-drive",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/media-uploads/google-drive/adopt",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/media-uploads/youtube",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/media-uploads/youtube/link",
+        "GET /iarf-lms/v1/courses/(?P<id>\\d+)/publication",
+        "GET /iarf-lms/v1/courses/(?P<id>\\d+)/publication-preview",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/publication-requests",
+        "GET /iarf-lms/v1/courses/(?P<id>\\d+)/publication-requests/(?P<revision_id>\\d+)",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/publication-requests/(?P<revision_id>\\d+)/cancel",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/publication/withdraw",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/subtitle-import/(?P<entity_type>course|syllabus|attachment)/(?P<entity_id>\\d+)/(?P<language>[A-Za-z0-9-]+)",
+        "GET /iarf-lms/v1/courses/(?P<id>\\d+)/syllabus",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/syllabus",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/syllabus/preview",
+        "GET /iarf-lms/v1/courses/(?P<id>\\d+)/syllabus/schema",
+        "GET /iarf-lms/v1/courses/(?P<id>\\d+)/sync-metrics",
+        "GET /iarf-lms/v1/courses/(?P<id>\\d+)/translation-assignees",
+        "GET /iarf-lms/v1/courses/(?P<id>\\d+)/translation-invitations",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/translation-invitations"
+      ]
+    },
+    {
+      "family": "lms-course",
+      "callback": "IARF_LMS_API_Controller::check_edit_permission",
+      "actors": "S",
+      "kernel": "refuses",
+      "callback_answer": "admits",
+      "reason": "Course staff with an editing right: the callback admits them, the kernel refuses them. The kernel's rule for edit, delete and manage on routes outside the course-management scope admits only the instructor (inc/security/class-policy-kernel.php, the instructor branch near line 252). The enforcer refuses the request, so the staff right does nothing on this route.",
+      "routes": [
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/media-uploads/google-drive/complete",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/media-uploads/youtube/claim",
+        "PATCH /iarf-lms/v1/courses/(?P<id>\\d+)/syllabus/items",
+        "PATCH /iarf-lms/v1/courses/(?P<id>\\d+)/syllabus/items/(?P<syllabus_id>\\d+)",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/sync-jobs/(?P<job_id>\\d+)/retry",
+        "DELETE /iarf-lms/v1/courses/(?P<id>\\d+)/translation-invitations/(?P<invite_id>\\d+)",
+        "PATCH /iarf-lms/v1/courses/(?P<id>\\d+)/translation-source/(?P<entity_type>course|syllabus|attachment)/(?P<entity_id>\\d+)",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/translation-source/(?P<entity_type>course|syllabus|attachment)/(?P<entity_id>\\d+)",
+        "PUT /iarf-lms/v1/courses/(?P<id>\\d+)/translation-source/(?P<entity_type>course|syllabus|attachment)/(?P<entity_id>\\d+)"
+      ]
+    },
+    {
+      "family": "lms-course",
+      "callback": "IARF_LMS_API_Controller::check_edit_permission",
+      "actors": "VMGRAPOTE",
+      "kernel": "admits",
+      "callback_answer": "refuses",
+      "reason": "Course-management route (the course's own management scope). The kernel defers to the course-scoped callback: its course-management branch admits whatever permission_callback_authorized says, which the repository sets from the inventory's resource permission model, so the kernel admits every actor here and the callback decides. Not an independent gate and not a screen gap: the callback refuses everyone but course editors.",
+      "routes": [
+        "GET /iarf-lms/v1/courses/(?P<id>\\d+)/pages",
+        "DELETE /iarf-lms/v1/courses/(?P<id>\\d+)/pages/(?P<page_id>\\d+)",
+        "PUT /iarf-lms/v1/courses/(?P<id>\\d+)/pages/(?P<page_id>\\d+)",
+        "GET /iarf-lms/v1/courses/(?P<id>\\d+)/pages/schema",
+        "GET /iarf-lms/v1/courses/(?P<id>\\d+)/publication/schema",
+        "GET /iarf-lms/v1/courses/(?P<id>\\d+)/resources",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/resources",
+        "DELETE /iarf-lms/v1/courses/(?P<id>\\d+)/resources/(?P<resource_id>\\d+)",
+        "GET /iarf-lms/v1/courses/(?P<id>\\d+)/resources/(?P<resource_id>\\d+)",
+        "PATCH /iarf-lms/v1/courses/(?P<id>\\d+)/resources/(?P<resource_id>\\d+)",
+        "GET /iarf-lms/v1/courses/(?P<id>\\d+)/resources/library",
+        "GET /iarf-lms/v1/courses/(?P<id>\\d+)/resources/navigation/(?P<version_id>\\d+)",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/resources/navigation/(?P<version_id>\\d+)",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/resources/navigation/(?P<version_id>\\d+)/resolve",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/resources/uploads",
+        "GET /iarf-lms/v1/courses/(?P<id>\\d+)/resources/uploads/(?P<operation_id>[a-fA-F0-9]{64})",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/resources/uploads/(?P<operation_id>[a-fA-F0-9]{64})/cancel",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/resources/uploads/(?P<operation_id>[a-fA-F0-9]{64})/complete",
+        "GET /iarf-lms/v1/courses/(?P<id>\\d+)/structure",
+        "PUT /iarf-lms/v1/courses/(?P<id>\\d+)/structure",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/syllabus/(?P<syllabus_id>\\d+)/pages",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/syllabus/(?P<syllabus_id>\\d+)/pages/order",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/syllabus/items",
+        "POST /iarf-lms/v1/courses/(?P<id>\\d+)/syllabus/order"
+      ]
+    }
+  ],
+  "decided_in_handler": [
+    {
+      "family": "groups",
+      "callbacks": [
+        "is_user_logged_in"
+      ],
+      "handlers": [
+        "IARF_Group_Controller::approve_parent",
+        "IARF_Group_Controller::remove_parent",
+        "IARF_Group_Controller::accept_invite",
+        "IARF_Group_Controller::reject_invite"
+      ],
+      "reason": "The callback admits any signed-in account, and the handler decides. Approving a parent link needs a site administrator or an administrator of the parent group; removing one (or rejecting a request) needs a site administrator or an administrator of either group. The service refuses anyone else with an error before it changes anything. Accepting or declining an invitation acts on the signed-in account's own invitation, through BuddyPress; an account without one gets an error from the service.",
+      "routes": [
+        "DELETE /iarf/v1/groups/(?P<id>\\d+)/parents/(?P<parent_id>\\d+)",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/parents/(?P<parent_id>\\d+)/approve",
+        "POST /iarf/v1/groups/(?P<id>\\d+)/parents/(?P<parent_id>\\d+)/reject",
+        "POST /iarf/v1/groups/invites/(?P<id>\\d+)/accept",
+        "POST /iarf/v1/groups/invites/(?P<id>\\d+)/reject"
+      ]
+    },
+    {
+      "family": "calendar",
+      "callbacks": [
+        "is_user_logged_in",
+        "__return_true"
+      ],
+      "handlers": [
+        "IARF_Cal_REST_Events_Controller::get_items",
+        "IARF_Cal_REST_Events_Controller::get_event_templates",
+        "IARF_Cal_REST_Events_Controller::create_item",
+        "IARF_Cal_REST_Events_Controller::delete_item",
+        "IARF_Cal_REST_Events_Controller::update_item",
+        "IARF_Cal_Protected_Media::serve",
+        "IARF_Personal_Calendar_Controller::get_feed"
+      ],
+      "reason": "The callbacks admit every visitor (__return_true) or every signed-in account (is_user_logged_in), and the handler decides. The event list applies the visibility rule to each viewer. The template list offers only the events the account may open to edit. Create, update and delete check edit_posts, the managers of the event's working group and the creator, so an editor passes the handler. The enforcer still applies the kernel's answer, and the golden matrix shows the kernel refusing an editor who is neither the creator nor a group manager on PATCH, POST, PUT and DELETE events/{id}. The calendar admin sends those calls (its bundle's PUT and DELETE events/{id}), so an editor's update or delete of someone else's event is refused although the handler admits it. The protected media route serves an event's image, and the feed is answered by its token.",
+      "routes": [
+        "GET /iarf-cal/v1/events",
+        "GET /iarf-cal/v1/events/templates",
+        "POST /iarf-cal/v1/events",
+        "DELETE /iarf-cal/v1/events/(?P<id>[\\d]+)",
+        "PATCH /iarf-cal/v1/events/(?P<id>[\\d]+)",
+        "POST /iarf-cal/v1/events/(?P<id>[\\d]+)",
+        "PUT /iarf-cal/v1/events/(?P<id>[\\d]+)",
+        "GET /iarf-calendar/v1/protected-media/(?P<event_id>\\d+)/(?P<profile>[a-z0-9_-]+)",
+        "HEAD /iarf-calendar/v1/protected-media/(?P<event_id>\\d+)/(?P<profile>[a-z0-9_-]+)",
+        "GET /iarf/v1/calendar/feed/(?P<user_id>\\d+)/(?P<token>[a-f0-9]{24}\\.[a-f0-9]{64})\\.ics"
+      ]
+    },
+    {
+      "family": "polls",
+      "callbacks": [
+        "Closure",
+        "__return_true"
+      ],
+      "handlers": [
+        "IARF_Polls_Controller::create_scheduler_poll",
+        "IARF_Polls_Controller::delete_scheduler_poll",
+        "IARF_Polls_Controller::get_scheduler_poll",
+        "IARF_Polls_Controller::update_scheduler_poll",
+        "IARF_Polls_Controller::call_scheduler_poll_date",
+        "IARF_Polls_Controller::reschedule_scheduler_poll",
+        "IARF_Polls_Controller::submit_scheduler_response",
+        "IARF_Polls_Controller::delete_scheduler_response",
+        "IARF_Polls_Controller::get_public_scheduler_poll",
+        "IARF_Polls_Controller::submit_public_scheduler_response",
+        "IARF_Polls_Controller::get_data",
+        "IARF_Polls_Controller::cast_vote"
+      ],
+      "reason": "Each of these routes admits every visitor (__return_true) or every signed-in account (the eight closures registered in inc/api/class-polls-controller.php return is_user_logged_in()), so the poll handler decides. The closures are listed by route in the test. The public poll routes are addressed by a slug and a token.",
+      "routes": [
+        "POST /iarf-polls/v1/polls",
+        "DELETE /iarf-polls/v1/polls/(?P<id>\\d+)",
+        "GET /iarf-polls/v1/polls/(?P<id>\\d+)",
+        "PATCH /iarf-polls/v1/polls/(?P<id>\\d+)",
+        "PUT /iarf-polls/v1/polls/(?P<id>\\d+)",
+        "POST /iarf-polls/v1/polls/(?P<id>\\d+)/call-date",
+        "POST /iarf-polls/v1/polls/(?P<id>\\d+)/reschedule",
+        "POST /iarf-polls/v1/polls/(?P<id>\\d+)/responses",
+        "DELETE /iarf-polls/v1/polls/(?P<id>\\d+)/responses/(?P<response_id>\\d+)",
+        "GET /iarf-polls/v1/public/(?P<slug>[a-zA-Z0-9_-]+)/(?P<token>[a-zA-Z0-9]+)",
+        "POST /iarf-polls/v1/public/(?P<slug>[a-zA-Z0-9_-]+)/(?P<token>[a-zA-Z0-9]+)/responses",
+        "GET /iarf/v1/activity-polls/(?P<id>\\d+)",
+        "POST /iarf/v1/activity-polls/vote"
+      ]
+    },
+    {
+      "family": "roster",
+      "callbacks": [
+        "is_user_logged_in",
+        "__return_true"
+      ],
+      "handlers": [
+        "IARF_Cal_REST_Roster_Controller::send_contact_message",
+        "IARF_Cal_REST_Roster_Controller::volunteer_for_item",
+        "IARF_Cal_REST_Roster_Controller::get_roster_by_token"
+      ],
+      "reason": "The contact route admits every visitor (__return_true), the volunteer route admits any signed-in account (is_user_logged_in), and the token route admits every visitor. The roster handlers decide. The token route is the share-link guest's read; that guest is outside the thirteen actors and is listed as documented below.",
+      "routes": [
+        "POST /iarf-cal/v1/rosters/(?P<roster_id>[\\d]+)/contact",
+        "POST /iarf-cal/v1/rosters/items/(?P<id>[\\d]+)/volunteer",
+        "GET /iarf-cal/v1/rosters/token/(?P<token>[a-zA-Z0-9]+)"
+      ]
+    },
+    {
+      "family": "activity",
+      "callbacks": [
+        "Closure",
+        "__return_true"
+      ],
+      "handlers": [
+        "IARF_Activity_Service::resolve_activity_context",
+        "IARF_Activity_Service::get_shared_group_topic_thread",
+        "IARF_Activity_Service::get_pinned_activity",
+        "IARF_Activity_Service::get_global_topics",
+        "IARF_Activity_Service::get_group_topics",
+        "IARF_Activity_Service::get_all_tags",
+        "IARF_Activity_Service::get_tagged_topics"
+      ],
+      "reason": "The activity context and the group's shared-thread routes admit any signed-in account (a closure), and the activity service decides: the context route applies the activity visibility guard (iarf_user_can_view_activity, covered by activity_context_visibility_test.php), and the shared thread applies topic access. The pinned, topic, group topic, tag and tagged-topic lists admit every visitor (__return_true) and the service filters what each caller may see.",
+      "routes": [
+        "GET /iarf/v1/activity/(?P<id>\\d+)/context",
+        "GET /iarf/v1/groups/(?P<id>\\d+)/topics/shared-thread",
+        "GET /iarf/v1/activity/pinned",
+        "GET /iarf/v1/activity/topics",
+        "GET /iarf/v1/groups/(?P<id>\\d+)/topics",
+        "GET /iarf/v1/tags",
+        "GET /iarf/v1/tags/(?P<tag>[\\w-]+)/topics"
+      ]
+    }
+  ],
+  "documented": [
+    {
+      "family": "roster",
+      "callback": "IARF_Cal_REST_Roster_Controller (token-aware callbacks)",
+      "actors": "roster share-link guest (not one of the thirteen actors)",
+      "kernel": "refuses",
+      "callback_answer": "admits",
+      "verified": false,
+      "reason": "The guest page sends the roster token and the roster callback accepts it, but no policy resolver reads the token. The kernel sees an outsider, so reads of items fail for private and hidden groups, and submitting or editing an item fails for every group.",
+      "routes": [
+        "GET /iarf-cal/v1/rosters/(?P<id>[\\d]+)",
+        "POST /iarf-cal/v1/rosters/(?P<roster_id>[\\d]+)/assignments",
+        "GET /iarf-cal/v1/rosters/(?P<roster_id>[\\d]+)/context",
+        "POST /iarf-cal/v1/rosters/(?P<roster_id>[\\d]+)/generate",
+        "GET /iarf-cal/v1/rosters/(?P<roster_id>[\\d]+)/items",
+        "POST /iarf-cal/v1/rosters/items",
+        "DELETE /iarf-cal/v1/rosters/items/(?P<id>[\\d]+)",
+        "GET /iarf-cal/v1/rosters/items/(?P<id>[\\d]+)",
+        "PATCH /iarf-cal/v1/rosters/items/(?P<id>[\\d]+)",
+        "POST /iarf-cal/v1/rosters/items/(?P<id>[\\d]+)",
+        "PUT /iarf-cal/v1/rosters/items/(?P<id>[\\d]+)"
+      ]
+    },
+    {
+      "family": "activity",
+      "callback": "IARF_Activity_Service::check_create_activity_permissions",
+      "actors": "T",
+      "kernel": "refuses",
+      "callback_answer": "admits",
+      "verified": false,
+      "reason": "Topic guests and meeting participants can read a private group thread. The kernel resolves an activity for members, administrators and invitees only, so a reply, like or subscription is refused. The reply service's own check knows topic guests but not meeting participants.",
+      "routes": [
+        "POST /iarf/v1/activity"
+      ]
+    }
+  ]
+}

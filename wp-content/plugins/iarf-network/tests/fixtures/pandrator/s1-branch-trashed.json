@@ -1,0 +1,341 @@
+{
+  "name": "s1-branch-trashed",
+  "recorded_from": "Pandrator 0.17.0 (local disposable instance, see tools/pandrator/README.md)",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/translation-projects/2c5d6c49-b8f3-4670-8d4e-fbfa2d483ee2",
+    "headers": {
+      "Authorization": "<redacted>"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Cache-Control": "private, no-store",
+      "Connection": "close",
+      "Content-Length": "6602",
+      "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-qYBygtv9nqnPJ07c6RM+L0lk4dMUfq6Na1kIZ2QXvW8='",
+      "Content-Type": "application/json",
+      "Permissions-Policy": "camera=(), geolocation=(), microphone=(self)",
+      "Referrer-Policy": "no-referrer",
+      "Server": "waitress",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "SAMEORIGIN",
+      "X-Request-Id": "eea86979-8c4f-4670-b130-77c0f0c1391d"
+    },
+    "body": {
+      "project": {
+        "branches": [
+          {
+            "active_translation_run_id": null,
+            "created_at": "2026-12-14T19:34:09.262361",
+            "id": "2857c25d-d2ab-4997-bcdd-c6cb2957b620",
+            "name": "TR-63a1 fixture source d82c6c49 — pl",
+            "readiness": {
+              "exports": {
+                "configured": {
+                  "artifact_ids": [],
+                  "reasons": [],
+                  "session_unavailable": true,
+                  "status": "blocked"
+                },
+                "subtitles": {
+                  "artifact_ids": [],
+                  "reasons": [],
+                  "session_unavailable": true,
+                  "status": "blocked"
+                }
+              },
+              "generation": {
+                "reasons": [],
+                "session_unavailable": true,
+                "status": "not_requested"
+              },
+              "review": {
+                "reasons": [],
+                "session_unavailable": true,
+                "status": "blocked"
+              },
+              "speech_plan": {
+                "reasons": [],
+                "session_unavailable": true,
+                "status": "not_requested"
+              },
+              "translation": {
+                "reasons": [],
+                "session_unavailable": true,
+                "status": "blocked"
+              },
+              "voice": {
+                "reasons": [],
+                "session_unavailable": true,
+                "status": "not_requested"
+              }
+            },
+            "selected_translation": {
+              "artifact_id": "8000681d-2862-462b-8ccf-3bc789d4d83f",
+              "composition_hash": "471d0c4f1c81b7adaed2bd28ce84a588d6c5cc649c50e7869419aa454862ea9c",
+              "content_hash": "96ac203fd8e13c390940e394ed22ea110e19f5dbbee210ccb3f082e6341963ff",
+              "revision": 3,
+              "revision_id": "256557bc-685b-45d5-be63-3e3c3bbbe536"
+            },
+            "session_id": "5fd9dac2-dd86-4631-9350-921100bef28d",
+            "source_checkpoint_artifact_id": "1a883261-b9d4-44c8-b805-2e4aa8da71f8",
+            "source_checkpoint_revision_id": "2c004650-d320-4a6a-9b5e-beb6b225c487",
+            "source_checkpoint_role": "transcription",
+            "source_content_hash": "9c4527c55aa2a8237d3d48785dcccaccf283bf2d9cafd4e246062ec4856a11f1",
+            "status": "trashed",
+            "target_language": "pl",
+            "translation_artifact_id": "8000681d-2862-462b-8ccf-3bc789d4d83f",
+            "translation_status": "completed",
+            "trashed_at": "2026-12-14T19:34:17.598361",
+            "workflow_kind": "subtitles"
+          }
+        ],
+        "checkpoint_artifact_id": "6c50682e-c365-489f-ae87-52595a806de4",
+        "checkpoint_created_at": "2026-12-14T19:34:08.033291",
+        "checkpoint_revision_created_at": "2026-12-14T19:34:08.020996",
+        "checkpoint_revision_id": "6ac0bcd6-2b6d-4f10-bf10-b687554454c3",
+        "checkpoint_role": "transcription",
+        "created_at": "2026-12-14T19:34:08.495890",
+        "id": "2c5d6c49-b8f3-4670-8d4e-fbfa2d483ee2",
+        "name": "TR-63a1 fixture languages d82c6c49",
+        "revision": 2,
+        "source_content_hash": "9c4527c55aa2a8237d3d48785dcccaccf283bf2d9cafd4e246062ec4856a11f1",
+        "source_language": "en",
+        "source_media_edit_content_hash": null,
+        "source_media_edit_revision_id": null,
+        "source_session_id": "6e5da4ce-24f1-407d-8f1e-ec694903e9e3",
+        "source_session_name": "TR-63a1 fixture source d82c6c49",
+        "source_settings": {
+          "creation_origin": null,
+          "subtitles": {
+            "effective": {
+              "boundary_correction_enabled": false,
+              "clamp_overlaps": false,
+              "hard_gap_ms": 1500,
+              "language_defaults": true,
+              "max_chars_per_line": 60,
+              "max_cps": 20.0,
+              "max_duration_ms": 7000,
+              "max_lines": 2,
+              "min_duration_ms": 833,
+              "min_gap_ms": 80,
+              "phrase_gap_ms": 900,
+              "sentence_boundary_threshold": 0.25
+            },
+            "global_revision": 0,
+            "origin": "unknown_historical",
+            "provenance": {
+              "builtin": {
+                "boundary_correction_enabled": false,
+                "clamp_overlaps": false,
+                "hard_gap_ms": 1500,
+                "language_defaults": true,
+                "max_chars_per_line": 60,
+                "max_cps": 20.0,
+                "max_duration_ms": 7000,
+                "max_lines": 2,
+                "min_duration_ms": 833,
+                "min_gap_ms": 80,
+                "phrase_gap_ms": 900,
+                "sentence_boundary_threshold": 0.25
+              },
+              "global": {},
+              "override": {},
+              "session_context": {}
+            },
+            "revision": 0,
+            "settings_hash": "c1e37e07f6f312b2b4ac3e28518b556410058d284bbff74774103b8c0f05d448",
+            "subtitle_profile_scope": "source_target_alternatives",
+            "subtitle_profiles": {
+              "source": {
+                "language": "en",
+                "language_defaults": {
+                  "causes": [],
+                  "effective": true,
+                  "origin": "builtin",
+                  "supplied": true
+                },
+                "language_origin": "session_source_language",
+                "limits": {
+                  "hard_gap_ms": {
+                    "effective": 1500,
+                    "effective_origin": "builtin",
+                    "origin": "builtin",
+                    "supplied": 1500
+                  },
+                  "max_chars_per_line": {
+                    "effective": 60,
+                    "effective_origin": "automatic_language_default",
+                    "origin": "builtin",
+                    "supplied": 60
+                  },
+                  "max_chars_per_second": {
+                    "effective": 20.0,
+                    "effective_origin": "automatic_language_default",
+                    "origin": "builtin",
+                    "supplied": 20.0
+                  },
+                  "max_duration_ms": {
+                    "effective": 7000,
+                    "effective_origin": "builtin",
+                    "origin": "builtin",
+                    "supplied": 7000
+                  },
+                  "max_lines": {
+                    "effective": 2,
+                    "effective_origin": "builtin",
+                    "origin": "builtin",
+                    "supplied": 2
+                  },
+                  "min_duration_ms": {
+                    "effective": 833,
+                    "effective_origin": "builtin",
+                    "origin": "builtin",
+                    "supplied": 833
+                  },
+                  "min_gap_ms": {
+                    "effective": 80,
+                    "effective_origin": "builtin",
+                    "origin": "builtin",
+                    "supplied": 80
+                  },
+                  "phrase_gap_ms": {
+                    "effective": 900,
+                    "effective_origin": "builtin",
+                    "origin": "builtin",
+                    "supplied": 900
+                  },
+                  "sentence_boundary_threshold": {
+                    "effective": 0.25,
+                    "effective_origin": "builtin",
+                    "origin": "builtin",
+                    "supplied": 0.25
+                  }
+                },
+                "warning": null
+              },
+              "target": null
+            },
+            "subtitle_settings_provenance": {
+              "fields": {
+                "hard_gap_ms": {
+                  "origin": "builtin",
+                  "supplied": 1500
+                },
+                "language_defaults": {
+                  "origin": "builtin",
+                  "supplied": true
+                },
+                "max_chars_per_line": {
+                  "origin": "builtin",
+                  "supplied": 60
+                },
+                "max_cps": {
+                  "origin": "builtin",
+                  "supplied": 20.0
+                },
+                "max_duration_ms": {
+                  "origin": "builtin",
+                  "supplied": 7000
+                },
+                "max_lines": {
+                  "origin": "builtin",
+                  "supplied": 2
+                },
+                "min_duration_ms": {
+                  "origin": "builtin",
+                  "supplied": 833
+                },
+                "min_gap_ms": {
+                  "origin": "builtin",
+                  "supplied": 80
+                },
+                "phrase_gap_ms": {
+                  "origin": "builtin",
+                  "supplied": 900
+                },
+                "sentence_boundary_threshold": {
+                  "origin": "builtin",
+                  "supplied": 0.25
+                }
+              }
+            }
+          },
+          "tts": {
+            "effective": {
+              "casting_enabled": false,
+              "language": "en",
+              "model": "qwen3_tts_1_7b_base_q8_0",
+              "service": "audio_cpp",
+              "voice": "",
+              "voice_mode_version": 0
+            },
+            "global_revision": 0,
+            "origin": "unknown_historical",
+            "provenance": {
+              "builtin": {
+                "casting_enabled": false,
+                "language": "en",
+                "model": "",
+                "service": "audio_cpp",
+                "voice": "",
+                "voice_mode_version": 0
+              },
+              "global": {},
+              "override": {},
+              "session_context": {
+                "language": "en"
+              }
+            },
+            "revision": 0,
+            "settings_hash": "bd9fb98bc075ef6b1fec7457198c91a1b8798ec748592719f8fc20cf0e889f2a"
+          }
+        },
+        "source_status": {
+          "current_checkpoint": {
+            "artifact_id": "6c50682e-c365-489f-ae87-52595a806de4",
+            "content_hash": "9c4527c55aa2a8237d3d48785dcccaccf283bf2d9cafd4e246062ec4856a11f1",
+            "created_at": "2026-12-14T19:34:08.033291",
+            "revision_created_at": "2026-12-14T19:34:08.020996",
+            "revision_id": "6ac0bcd6-2b6d-4f10-bf10-b687554454c3",
+            "role": "transcription",
+            "state": "current"
+          },
+          "current_checkpoint_revision_id": "6ac0bcd6-2b6d-4f10-bf10-b687554454c3",
+          "current_correction": {
+            "artifact_id": null,
+            "content_hash": null,
+            "created_at": null,
+            "revision_created_at": null,
+            "revision_id": null,
+            "state": null
+          },
+          "current_correction_revision_id": null,
+          "current_media_edit": {
+            "content_hash": null,
+            "created_at": null,
+            "revision_id": null
+          },
+          "pinned_checkpoint": {
+            "artifact_id": "6c50682e-c365-489f-ae87-52595a806de4",
+            "content_hash": "9c4527c55aa2a8237d3d48785dcccaccf283bf2d9cafd4e246062ec4856a11f1",
+            "created_at": "2026-12-14T19:34:08.033291",
+            "revision_created_at": "2026-12-14T19:34:08.020996",
+            "revision_id": "6ac0bcd6-2b6d-4f10-bf10-b687554454c3",
+            "role": "transcription",
+            "state": "current"
+          },
+          "pinned_media_edit": {
+            "content_hash": null,
+            "revision_id": null
+          },
+          "reasons": [],
+          "source_changed": false
+        }
+      }
+    }
+  }
+}

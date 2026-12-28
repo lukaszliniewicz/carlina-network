@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Meeting appearance regression harness</title>
+        <style>
+            :root {
+                --iarf-color-primary: #246fbd;
+                --iarf-color-primary-dark: #1a5494;
+                --iarf-color-primary-light: #4a8ad6;
+                --iarf-color-primary-subtle: #e8f2ff;
+            }
+        </style>
+        <script>
+            window.IARF_Settings = {
+                root: '/wp-json/',
+                nonce: 'visual-harness',
+                app_root: '/network',
+                base_path: '/',
+                user_id: 7,
+                user_slug: 'luke',
+                user_name: 'Meeting Owner',
+                timezone: 'Europe/Warsaw',
+                approval_status: 'approved',
+                capabilities: {
+                    actions: {
+                        create_personal_meetings: { allowed: true },
+                    },
+                },
+            };
+        </script>
+        <script
+            src="/appearance-bootstrap.js"
+            data-iarf-owner="network"
+            data-iarf-scope="products"
+            data-iarf-storage-policy="allowed"
+        ></script>
+    </head>
+    <body style="margin: 0; background: #fff; color: #111">
+        <aside id="neutral-host">Neutral host — outside Network</aside>
+        <div
+            id="root"
+            class="iarf-network"
+            data-iarf-appearance="v1"
+            data-iarf-product="network"
+        ></div>
+        <script type="module" src="/appearance-meetings.tsx"></script>
+    </body>
+</html>

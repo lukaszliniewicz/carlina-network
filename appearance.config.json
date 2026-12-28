@@ -1,0 +1,5 @@
+{
+    "version": 1,
+    "vendorDir": "wp-content/plugins/iarf-network/inc/appearance-v1",
+    "boundary": "frontend/src/shared/appearance/boundary.ts"
+}

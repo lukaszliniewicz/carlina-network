@@ -1,0 +1,17 @@
+{
+    "id": 3,
+    "course_id": 74,
+    "assessment_id": 20,
+    "status": "active",
+    "scope_type": "course",
+    "scope_id": 0,
+    "required": true,
+    "sort_order": 1,
+    "availability_mode": "absolute",
+    "available_at": "2035-03-01T09:00:00Z",
+    "due_at": "2035-03-10T15:00:42Z",
+    "attempt_policy_override": [],
+    "completion_contribution": "passed",
+    "config_revision": 4,
+    "scope": null
+}

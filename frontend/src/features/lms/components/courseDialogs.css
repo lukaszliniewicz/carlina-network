@@ -1,0 +1,91 @@
+.iarf-network .course-dialog {
+    background: var(--iarf-ui-surface);
+    color: var(--iarf-ui-text);
+    border-color: var(--iarf-ui-border);
+    font-family: var(--iarf-ui-font-body);
+}
+.iarf-network .course-dialog header,
+.iarf-network .course-dialog footer {
+    border-color: var(--iarf-ui-border);
+}
+.iarf-network .course-leave-dialog {
+    width: min(36rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--iarf-ui-border);
+    border-radius: 1rem;
+    box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 25%);
+    overflow-y: auto;
+}
+.course-leave-dialog::backdrop {
+    background: rgb(15 23 42 / 55%);
+    backdrop-filter: blur(2px);
+}
+.iarf-network .course-leave-dialog a {
+    color: var(--iarf-appearance-link);
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+.iarf-network .course-dialog footer {
+    background: var(--iarf-ui-surface-muted);
+}
+.iarf-network .course-dialog-note {
+    background: var(--iarf-appearance-info-surface);
+    color: var(--iarf-appearance-info);
+    border-color: var(--iarf-ui-border);
+}
+.iarf-network .course-dialog-choice {
+    background: var(--iarf-ui-surface);
+    border-color: var(--iarf-ui-border);
+}
+.iarf-network .course-dialog-choice:hover {
+    background: var(--iarf-ui-surface-muted);
+}
+.iarf-network .course-dialog-choice.is-selected {
+    background: var(--iarf-appearance-selection);
+    border-color: var(--iarf-appearance-action);
+    color: var(--iarf-appearance-selection-text);
+}
+.iarf-network .course-dialog-choice:has(input:focus-visible) {
+    outline: 2px solid var(--iarf-appearance-focus);
+    outline-offset: 2px;
+}
+.iarf-network .course-dialog-radio {
+    appearance: auto;
+    accent-color: var(--iarf-appearance-action);
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0.125rem 0 0;
+    flex-shrink: 0;
+}
+.iarf-network .course-dialog-button,
+.iarf-network .course-dialog-primary,
+.iarf-network .course-dialog-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    gap: 0.5rem;
+    color: var(--iarf-ui-text);
+    text-decoration: none;
+}
+.iarf-network .course-dialog-primary {
+    background: var(--iarf-appearance-action);
+    color: var(--iarf-appearance-on-action);
+}
+.iarf-network .course-dialog-primary:hover {
+    background: var(--iarf-appearance-action-hover);
+}
+.iarf-network .course-dialog-button:hover,
+.iarf-network .course-dialog-close:hover {
+    background: var(--iarf-ui-surface-muted);
+}
+.iarf-network .course-dialog .iarf-icon {
+    display: block;
+    flex-shrink: 0;
+}
+.iarf-network .course-dialog :focus-visible {
+    outline: 2px solid var(--iarf-appearance-focus);
+    outline-offset: 2px;
+}

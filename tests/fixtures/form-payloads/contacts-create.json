@@ -1,0 +1,200 @@
+{
+  "form": "group contact create (groups/{id}/contacts), bodies from buildContactCreate and buildQuickAddInput",
+  "method": "POST",
+  "route": "/iarf/v1/groups/{id}/contacts",
+  "cases": [
+    {
+      "name": "person from the form with details",
+      "body": {
+        "kind": "person",
+        "display_name": "Anna Kowalska",
+        "stage": "contacted",
+        "location": "Kraków",
+        "country": "Polska",
+        "emails": [
+          {
+            "email": "anna@example.test",
+            "label": "praca",
+            "is_primary": true
+          }
+        ],
+        "phones": [
+          {
+            "number": "+48 600 100 200",
+            "label": "komórka"
+          }
+        ],
+        "languages": [
+          "pl",
+          "en"
+        ],
+        "next_step": "Zadzwonić po Wielkanocy",
+        "next_step_due": "2027-04-01",
+        "labels": [
+          3,
+          5
+        ]
+      },
+      "expect": {
+        "status": 200
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "organisation under a parent",
+      "body": {
+        "kind": "organisation",
+        "display_name": "Fundacja Przykład",
+        "stage": "identified",
+        "parent_id": 4
+      },
+      "expect": {
+        "status": 200
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "quick add with a new organisation and a first entry",
+      "body": {
+        "kind": "person",
+        "display_name": "Piotr Nowak",
+        "new_organisation": {
+          "display_name": "Parafia św. Anny"
+        },
+        "first_entry": {
+          "occurred_on": "2027-01-12",
+          "kind": "event",
+          "summary": "Konferencja\nUmówić się na lunch"
+        }
+      },
+      "expect": {
+        "status": 200
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "quick add for an existing organisation at a level",
+      "body": {
+        "kind": "person",
+        "display_name": "Ewa Zając",
+        "affiliations": [
+          {
+            "organisation_id": 9,
+            "is_current": true
+          }
+        ],
+        "labels": [
+          5
+        ]
+      },
+      "expect": {
+        "status": 200
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "name sent empty",
+      "body": {
+        "kind": "person",
+        "display_name": "",
+        "stage": "contacted",
+        "location": "Kraków",
+        "country": "Polska",
+        "emails": [
+          {
+            "email": "anna@example.test",
+            "label": "praca",
+            "is_primary": true
+          }
+        ],
+        "phones": [
+          {
+            "number": "+48 600 100 200",
+            "label": "komórka"
+          }
+        ],
+        "languages": [
+          "pl",
+          "en"
+        ],
+        "next_step": "Zadzwonić po Wielkanocy",
+        "next_step_due": "2027-04-01",
+        "labels": [
+          3,
+          5
+        ]
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "stage outside the list",
+      "body": {
+        "kind": "person",
+        "display_name": "Anna Kowalska",
+        "stage": "vip",
+        "location": "Kraków",
+        "country": "Polska",
+        "emails": [
+          {
+            "email": "anna@example.test",
+            "label": "praca",
+            "is_primary": true
+          }
+        ],
+        "phones": [
+          {
+            "number": "+48 600 100 200",
+            "label": "komórka"
+          }
+        ],
+        "languages": [
+          "pl",
+          "en"
+        ],
+        "next_step": "Zadzwonić po Wielkanocy",
+        "next_step_due": "2027-04-01",
+        "labels": [
+          3,
+          5
+        ]
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "parent sent as text",
+      "body": {
+        "kind": "organisation",
+        "display_name": "Fundacja Przykład",
+        "stage": "identified",
+        "parent_id": "x"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "7"
+      }
+    }
+  ]
+}

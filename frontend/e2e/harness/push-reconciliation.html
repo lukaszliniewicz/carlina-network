@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Push reconciliation harness</title>
+        <script>
+            // English-only fixture for WordPress' runtime-owned translation bridge.
+            window.wp = {
+                i18n: {
+                    __: (text) => text,
+                    _x: (text) => text,
+                    _n: (single, plural, count) => (count === 1 ? single : plural),
+                    _nx: (single, plural, count) => (count === 1 ? single : plural),
+                    sprintf: (format, ...args) => {
+                        let next = 0;
+                        return format.replace(/%(?:(\d+)\$)?([%sdf])/g, (_match, position, type) => {
+                            if (type === '%') return '%';
+                            const value = args[position ? Number(position) - 1 : next++];
+                            if (type === 'd') return String(Math.trunc(Number(value)) || 0);
+                            if (type === 'f') return String(Number(value) || 0);
+                            return String(value ?? '');
+                        });
+                    },
+                },
+            };
+            const params = new URLSearchParams(location.search);
+            window.IARF_Settings = {
+                root: '/wp-json/',
+                nonce: 'fixture-session',
+                user_id: Number(params.get('actor') ?? 7),
+                approval_status: params.get('approval') || 'approved',
+                vapid_public_key: params.has('unconfigured') ? '' : 'AQID',
+            };
+        </script>
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="module" src="/push-reconciliation.tsx"></script>
+    </body>
+</html>

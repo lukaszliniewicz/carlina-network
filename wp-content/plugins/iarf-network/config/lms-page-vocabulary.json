@@ -1,0 +1,584 @@
+{
+  "version": 1,
+  "limits": {
+    "max_bytes": 262144,
+    "max_elements": 4096,
+    "max_depth": 32
+  },
+  "url_protocols": ["https", "http", "mailto"],
+  "embed_hosts": [
+    "drive.google.com",
+    "docs.google.com",
+    "player.vimeo.com",
+    "vimeo.com",
+    "www.youtube.com",
+    "youtube.com",
+    "www.youtube-nocookie.com",
+    "youtube-nocookie.com"
+  ],
+  "root": {
+    "children": ["@block"]
+  },
+  "groups": {
+    "block": [
+      "p",
+      "h2",
+      "h3",
+      "h4",
+      "ul",
+      "ol",
+      "blockquote",
+      "blockquote.iarf-rich-quote",
+      "pre",
+      "hr",
+      "div.tableWrapper",
+      "figure.iarf-mermaid",
+      "figure.iarf-figure",
+      "div.iarf-iframe-wrapper"
+    ],
+    "inline": [
+      "strong",
+      "em",
+      "s",
+      "code",
+      "sup",
+      "sub",
+      "br",
+      "a",
+      "a.iarf-lms-seek",
+      "a.iarf-lms-material",
+      "time.iarf-local-time"
+    ]
+  },
+  "elements": {
+    "p": {
+      "tag": "p",
+      "children": ["#text", "@inline"]
+    },
+    "h2": {
+      "tag": "h2",
+      "children": ["#text", "@inline"],
+      "attributes": {
+        "id": {
+          "kind": "heading_id"
+        }
+      }
+    },
+    "h3": {
+      "tag": "h3",
+      "children": ["#text", "@inline"],
+      "attributes": {
+        "id": {
+          "kind": "heading_id"
+        }
+      }
+    },
+    "h4": {
+      "tag": "h4",
+      "children": ["#text", "@inline"],
+      "attributes": {
+        "id": {
+          "kind": "heading_id"
+        }
+      }
+    },
+    "ul": {
+      "tag": "ul",
+      "children": ["li"]
+    },
+    "ol": {
+      "tag": "ol",
+      "children": ["li"],
+      "attributes": {
+        "start": {
+          "kind": "pattern",
+          "pattern": "^[0-9]{1,6}$"
+        },
+        "type": {
+          "kind": "enum",
+          "values": ["1", "a", "A", "i", "I"]
+        }
+      }
+    },
+    "li": {
+      "tag": "li",
+      "children": ["@block"]
+    },
+    "blockquote": {
+      "tag": "blockquote",
+      "children": ["@block"]
+    },
+    "blockquote.iarf-rich-quote": {
+      "tag": "blockquote",
+      "match_class": "iarf-rich-quote",
+      "children": ["div.iarf-quote-header", "div.iarf-quote-content"],
+      "attributes": {
+        "data-activity-id": {
+          "kind": "pattern",
+          "pattern": "^[0-9]{1,20}$"
+        },
+        "data-author": {
+          "kind": "text"
+        },
+        "class": {
+          "kind": "classes",
+          "values": ["iarf-rich-quote"],
+          "patterns": []
+        }
+      },
+      "required_attributes": ["data-activity-id"]
+    },
+    "div.iarf-quote-header": {
+      "tag": "div",
+      "match_class": "iarf-quote-header",
+      "children": ["strong", "span"],
+      "attributes": {
+        "class": {
+          "kind": "classes",
+          "values": ["iarf-quote-header"],
+          "patterns": []
+        },
+        "contenteditable": {
+          "kind": "enum",
+          "values": ["false"]
+        }
+      }
+    },
+    "span": {
+      "tag": "span",
+      "children": ["#text"]
+    },
+    "div.iarf-quote-content": {
+      "tag": "div",
+      "match_class": "iarf-quote-content",
+      "children": ["@block"],
+      "attributes": {
+        "class": {
+          "kind": "classes",
+          "values": ["iarf-quote-content"],
+          "patterns": []
+        }
+      }
+    },
+    "pre": {
+      "tag": "pre",
+      "children": ["code"]
+    },
+    "code": {
+      "tag": "code",
+      "children": ["#text"],
+      "attributes": {
+        "class": {
+          "kind": "classes",
+          "values": [],
+          "patterns": ["^language-[A-Za-z0-9][A-Za-z0-9._+#/-]{0,63}$"]
+        }
+      }
+    },
+    "hr": {
+      "tag": "hr",
+      "children": []
+    },
+    "br": {
+      "tag": "br",
+      "children": []
+    },
+    "strong": {
+      "tag": "strong",
+      "children": ["#text", "@inline"]
+    },
+    "em": {
+      "tag": "em",
+      "children": ["#text", "@inline"]
+    },
+    "s": {
+      "tag": "s",
+      "children": ["#text", "@inline"]
+    },
+    "sup": {
+      "tag": "sup",
+      "children": ["#text", "@inline"]
+    },
+    "sub": {
+      "tag": "sub",
+      "children": ["#text", "@inline"]
+    },
+    "a": {
+      "tag": "a",
+      "children": ["#text", "@inline"],
+      "attributes": {
+        "href": {
+          "kind": "url"
+        },
+        "target": {
+          "kind": "enum",
+          "values": ["_blank"]
+        },
+        "rel": {
+          "kind": "enum",
+          "values": ["noopener noreferrer nofollow"]
+        },
+        "class": {
+          "kind": "classes",
+          "values": ["text-primary", "hover:underline"],
+          "patterns": []
+        },
+        "title": {
+          "kind": "text"
+        }
+      },
+      "required_attributes": ["href"]
+    },
+    "a.iarf-lms-seek": {
+      "tag": "a",
+      "match_class": "iarf-lms-seek",
+      "children": ["#text", "@inline"],
+      "attributes": {
+        "class": {
+          "kind": "classes",
+          "values": ["iarf-lms-seek"],
+          "patterns": []
+        },
+        "data-iarf-seek": {
+          "kind": "pattern",
+          "pattern": "^[0-9]{1,6}$"
+        },
+        "data-iarf-slot": {
+          "kind": "pattern",
+          "pattern": "^[1-9][0-9]{0,19}$"
+        },
+        "href": {
+          "kind": "enum",
+          "values": ["#recording"]
+        }
+      },
+      "required_attributes": ["href", "data-iarf-seek"]
+    },
+    "a.iarf-lms-material": {
+      "tag": "a",
+      "match_class": "iarf-lms-material",
+      "children": ["#text", "@inline"],
+      "attributes": {
+        "class": {
+          "kind": "classes",
+          "values": ["iarf-lms-material"],
+          "patterns": []
+        },
+        "data-iarf-resource-id": {
+          "kind": "pattern",
+          "pattern": "^[1-9][0-9]{0,19}$"
+        },
+        "data-iarf-page": {
+          "kind": "pattern",
+          "pattern": "^[1-9][0-9]{0,5}$"
+        },
+        "href": {
+          "kind": "url"
+        }
+      },
+      "required_attributes": ["href", "data-iarf-resource-id"]
+    },
+    "time.iarf-local-time": {
+      "tag": "time",
+      "match_class": "iarf-local-time",
+      "children": ["#text"],
+      "attributes": {
+        "class": {
+          "kind": "classes",
+          "values": ["iarf-local-time"],
+          "patterns": []
+        },
+        "datetime": {
+          "kind": "pattern",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+        },
+        "data-iarf-source-local": {
+          "kind": "pattern",
+          "pattern": "^[0-9]{2}-[0-9]{2}-[0-9]{4} [0-9]{2}:[0-9]{2}$"
+        },
+        "data-iarf-source-timezone": {
+          "kind": "pattern",
+          "pattern": "^[A-Za-z][A-Za-z0-9_+/-]{0,63}$"
+        },
+        "data-iarf-time-version": {
+          "kind": "enum",
+          "values": ["1"]
+        },
+        "contenteditable": {
+          "kind": "enum",
+          "values": ["false"]
+        },
+        "title": {
+          "kind": "text"
+        }
+      },
+      "required_attributes": ["datetime"]
+    },
+    "div.tableWrapper": {
+      "tag": "div",
+      "match_class": "tableWrapper",
+      "children": ["table"],
+      "attributes": {
+        "class": {
+          "kind": "classes",
+          "values": ["tableWrapper"],
+          "patterns": []
+        }
+      }
+    },
+    "table": {
+      "tag": "table",
+      "children": ["colgroup", "tbody"],
+      "attributes": {
+        "style": {
+          "kind": "style",
+          "patterns": ["^width: [0-9]{1,5}px$", "^min-width: [0-9]{1,5}px$"]
+        }
+      }
+    },
+    "colgroup": {
+      "tag": "colgroup",
+      "children": ["col"]
+    },
+    "col": {
+      "tag": "col",
+      "children": [],
+      "attributes": {
+        "style": {
+          "kind": "style",
+          "patterns": ["^width: [0-9]{1,5}px$", "^min-width: [0-9]{1,5}px$"]
+        }
+      }
+    },
+    "tbody": {
+      "tag": "tbody",
+      "children": ["tr"]
+    },
+    "tr": {
+      "tag": "tr",
+      "children": ["th", "td"]
+    },
+    "th": {
+      "tag": "th",
+      "children": ["@block"],
+      "attributes": {
+        "colspan": {
+          "kind": "pattern",
+          "pattern": "^[1-9][0-9]{0,2}$"
+        },
+        "rowspan": {
+          "kind": "pattern",
+          "pattern": "^[1-9][0-9]{0,2}$"
+        },
+        "colwidth": {
+          "kind": "pattern",
+          "pattern": "^[0-9]{1,5}(,[0-9]{1,5})*$"
+        },
+        "style": {
+          "kind": "style",
+          "patterns": ["^text-align: (left|center|right)$"]
+        }
+      }
+    },
+    "td": {
+      "tag": "td",
+      "children": ["@block"],
+      "attributes": {
+        "colspan": {
+          "kind": "pattern",
+          "pattern": "^[1-9][0-9]{0,2}$"
+        },
+        "rowspan": {
+          "kind": "pattern",
+          "pattern": "^[1-9][0-9]{0,2}$"
+        },
+        "colwidth": {
+          "kind": "pattern",
+          "pattern": "^[0-9]{1,5}(,[0-9]{1,5})*$"
+        },
+        "style": {
+          "kind": "style",
+          "patterns": ["^text-align: (left|center|right)$"]
+        }
+      }
+    },
+    "figure.iarf-mermaid": {
+      "tag": "figure",
+      "match_class": "iarf-mermaid",
+      "children": [
+        "div.iarf-mermaid-header",
+        "div.iarf-mermaid-stage",
+        "figcaption.iarf-mermaid-caption",
+        "span.iarf-mermaid-description"
+      ],
+      "attributes": {
+        "class": {
+          "kind": "classes",
+          "values": ["iarf-mermaid"],
+          "patterns": []
+        }
+      }
+    },
+    "figure.iarf-figure": {
+      "tag": "figure",
+      "match_class": "iarf-figure",
+      "children": ["img", "figcaption"],
+      "attributes": {
+        "class": {
+          "kind": "classes",
+          "values": ["iarf-figure"],
+          "patterns": []
+        },
+        "data-iarf-width": {
+          "kind": "enum",
+          "values": ["text", "wide", "small"]
+        }
+      }
+    },
+    "img": {
+      "tag": "img",
+      "children": [],
+      "attributes": {
+        "data-iarf-attachment-id": {
+          "kind": "pattern",
+          "pattern": "^[1-9][0-9]{0,18}$"
+        },
+        "alt": {
+          "kind": "text",
+          "max_length": 500
+        }
+      },
+      "required_attributes": ["data-iarf-attachment-id"]
+    },
+    "figcaption": {
+      "tag": "figcaption",
+      "children": ["#text"]
+    },
+    "div.iarf-mermaid-header": {
+      "tag": "div",
+      "match_class": "iarf-mermaid-header",
+      "children": ["span.iarf-mermaid-badge", "strong.iarf-mermaid-title"],
+      "attributes": {
+        "class": {
+          "kind": "classes",
+          "values": ["iarf-mermaid-header"],
+          "patterns": []
+        }
+      }
+    },
+    "span.iarf-mermaid-badge": {
+      "tag": "span",
+      "match_class": "iarf-mermaid-badge",
+      "children": ["#text"],
+      "attributes": {
+        "class": {
+          "kind": "classes",
+          "values": ["iarf-mermaid-badge"],
+          "patterns": []
+        }
+      }
+    },
+    "strong.iarf-mermaid-title": {
+      "tag": "strong",
+      "match_class": "iarf-mermaid-title",
+      "children": ["#text"],
+      "attributes": {
+        "class": {
+          "kind": "classes",
+          "values": ["iarf-mermaid-title"],
+          "patterns": []
+        }
+      }
+    },
+    "div.iarf-mermaid-stage": {
+      "tag": "div",
+      "match_class": "iarf-mermaid-stage",
+      "children": ["pre.iarf-mermaid-source"],
+      "attributes": {
+        "class": {
+          "kind": "classes",
+          "values": ["iarf-mermaid-stage"],
+          "patterns": []
+        }
+      }
+    },
+    "pre.iarf-mermaid-source": {
+      "tag": "pre",
+      "match_class": "iarf-mermaid-source",
+      "children": ["code"],
+      "attributes": {
+        "class": {
+          "kind": "classes",
+          "values": ["iarf-mermaid-source"],
+          "patterns": []
+        }
+      }
+    },
+    "figcaption.iarf-mermaid-caption": {
+      "tag": "figcaption",
+      "match_class": "iarf-mermaid-caption",
+      "children": ["#text"],
+      "attributes": {
+        "class": {
+          "kind": "classes",
+          "values": ["iarf-mermaid-caption"],
+          "patterns": []
+        }
+      }
+    },
+    "span.iarf-mermaid-description": {
+      "tag": "span",
+      "match_class": "iarf-mermaid-description",
+      "children": ["#text"],
+      "attributes": {
+        "class": {
+          "kind": "classes",
+          "values": ["iarf-mermaid-description"],
+          "patterns": []
+        }
+      }
+    },
+    "div.iarf-iframe-wrapper": {
+      "tag": "div",
+      "match_class": "iarf-iframe-wrapper",
+      "children": ["iframe"],
+      "attributes": {
+        "class": {
+          "kind": "classes",
+          "values": ["aspect-video", "w-full", "my-3", "iarf-iframe-wrapper"],
+          "patterns": []
+        }
+      }
+    },
+    "iframe": {
+      "tag": "iframe",
+      "children": [],
+      "attributes": {
+        "src": {
+          "kind": "embed_url"
+        },
+        "frameborder": {
+          "kind": "enum",
+          "values": ["0"]
+        },
+        "allowfullscreen": {
+          "kind": "enum",
+          "values": ["true"]
+        },
+        "class": {
+          "kind": "classes",
+          "values": ["w-full", "h-full", "rounded-lg"],
+          "patterns": []
+        }
+      },
+      "required_attributes": ["src"]
+    }
+  },
+  "checks": [
+    "heading_level_skipped",
+    "material_not_attached",
+    "seek_without_recording",
+    "empty_heading",
+    "image_without_alt"
+  ]
+}

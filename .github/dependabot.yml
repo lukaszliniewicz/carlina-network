@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /socket-server
+    schedule:
+      interval: weekly
+  - package-ecosystem: composer
+    directory: /tools/php-quality
+    schedule:
+      interval: weekly
+  - package-ecosystem: composer
+    directory: /wp-content/plugins/iarf-network
+    schedule:
+      interval: weekly

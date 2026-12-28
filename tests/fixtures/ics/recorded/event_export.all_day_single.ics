@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//IARF//IARF Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:101@www.example.org
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:Study day
+DESCRIPTION:For more details\, visit: https://www.example.org/event/study-d
+ ay/\n\nBring a notebook.
+LOCATION:Room 4\, Poland
+URL:https://www.example.org/event/study-day/
+END:VEVENT
+END:VCALENDAR

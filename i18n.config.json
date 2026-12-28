@@ -1,0 +1,39 @@
+{
+    "version": 1,
+    "domain": "iarf-network",
+    "sourceRoots": [
+        "wp-content/plugins/iarf-network",
+        "frontend/src"
+    ],
+    "exclude": [
+        "wp-content/plugins/iarf-network/inc/appearance-v1",
+        "frontend/src/**/__tests__",
+        "frontend/src/**/*.test.ts"
+    ],
+    "languages": "wp-content/plugins/iarf-network/languages",
+    "handles": [
+        "iarf-react",
+        "iarf-network-shell",
+        "iarf-network-search",
+        "iarf-cal-script",
+        "iarf-cal-carousel",
+        "iarf-cal-admin-script"
+    ],
+    "handleEntries": {
+        "iarf-react": "frontend/src/main.tsx",
+        "iarf-network-shell": "frontend/src/network-shell.tsx",
+        "iarf-network-search": "frontend/src/search/search-bootstrap.ts",
+        "iarf-cal-script": "wp-content/plugins/iarf-network/inc/modules/events/calendar/src/index.js",
+        "iarf-cal-carousel": "wp-content/plugins/iarf-network/inc/modules/events/calendar/src/carousel.js",
+        "iarf-cal-admin-script": "wp-content/plugins/iarf-network/inc/modules/events/calendar/src/admin.js"
+    },
+    "importAliases": {
+        "@/": "frontend/src/"
+    },
+    "typedProjection": true,
+    "toolchain": "frontend",
+    "parts": {
+        "handle": "iarf-react",
+        "routes": "frontend/src/shared/navigation/routePreloads.tsx"
+    }
+}

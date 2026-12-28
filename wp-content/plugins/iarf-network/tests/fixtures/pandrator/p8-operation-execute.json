@@ -1,0 +1,415 @@
+{
+  "name": "p8-operation-execute",
+  "recorded_from": "Pandrator 0.17.0 (local disposable instance, see tools/pandrator/README.md)",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/translation-project-operations/38008bc6-91f0-4229-8b93-5c5474edfb4f/execute",
+    "headers": {
+      "Authorization": "<redacted>",
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "Idempotency-Key": "64a123a4-3c58-4ef5-bec6-65afc502e266"
+    },
+    "body": {
+      "preview_digest": "6140fdee5693833551dbfb90af942c71a9e4f2e1c837cd6051649c3dcecc4114",
+      "accepted_confirmations": []
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "Cache-Control": "private, no-store",
+      "Connection": "close",
+      "Content-Length": "7378",
+      "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-qYBygtv9nqnPJ07c6RM+L0lk4dMUfq6Na1kIZ2QXvW8='",
+      "Content-Type": "application/json",
+      "Permissions-Policy": "camera=(), geolocation=(), microphone=(self)",
+      "Referrer-Policy": "no-referrer",
+      "Server": "waitress",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "SAMEORIGIN",
+      "X-Request-Id": "43685801-aaac-42cf-ad49-dc345f1980e7"
+    },
+    "body": {
+      "action": "export",
+      "cancel_requested": false,
+      "child_job_count": 1,
+      "children": [
+        {
+          "attempt": 1,
+          "branch_id": "2857c25d-d2ab-4997-bcdd-c6cb2957b620",
+          "eligible": true,
+          "error": null,
+          "job_id": "1e083971-2cbf-4e12-bc1b-40bdc6ccfe19",
+          "preview": {
+            "created_at": "2026-12-14T19:34:11.018769+00:00",
+            "creator": {
+              "kind": "api_token",
+              "subject": "api-token:3a8efbd3-b613-4ff6-9599-a2f76060c2cc"
+            },
+            "data_categories": [],
+            "estimated_cost": {
+              "amount": null,
+              "currency": "USD",
+              "status": "not_applicable_or_local"
+            },
+            "execution_mode": "direct",
+            "expires_at": "2026-12-14T20:04:11.018769+00:00",
+            "external_services": [],
+            "ordered_steps": [
+              {
+                "artifact_id": null,
+                "current_status": "ready",
+                "decision": "run",
+                "order": 1,
+                "stage": "export",
+                "title": "Export"
+              }
+            ],
+            "outcome_plan_revision": 1,
+            "plan_digest": "417121bf5455f3547b2dc87e70b7d71e0a4b3ab3152fcecdc743e44ce9e83d22",
+            "plan_id": "7e35a144-9bcc-4dab-a3f4-fcc155ce539a",
+            "required_confirmations": [],
+            "resource_locks": [
+              "session:5fd9dac2-dd86-4631-9350-921100bef28d"
+            ],
+            "reuse_decisions": [],
+            "schema_version": "1",
+            "selected_providers": [],
+            "session": {
+              "id": "5fd9dac2-dd86-4631-9350-921100bef28d",
+              "revision": 1,
+              "workflow_kind": "subtitles"
+            },
+            "settings": {
+              "effective": {
+                "audio_mode": {
+                  "effective": "preserve",
+                  "origin": "session_context"
+                },
+                "export_mode": {
+                  "effective": "subtitles",
+                  "origin": "session_context"
+                },
+                "subtitle_mode": {
+                  "effective": "none",
+                  "origin": "session_context"
+                },
+                "subtitle_selection": {
+                  "effective": "source",
+                  "origin": "session_context"
+                },
+                "synchronization_speed": {
+                  "effective": 1.15,
+                  "origin": "builtin"
+                },
+                "video_tail_extension_policy": {
+                  "effective": "ask",
+                  "origin": "builtin"
+                }
+              },
+              "hash": "ade698cf78f038bd1adbf2b1ba5c558e665535d7240392b751002025c23a61a7",
+              "resolved_snapshot": {
+                "audio": {
+                  "audio_verification_mode": "off",
+                  "clause_silence_ms": 83,
+                  "fade_enabled": false,
+                  "fade_in_ms": 0,
+                  "fade_out_ms": 0,
+                  "in_segment_voice_change_silence_ms": 100,
+                  "paragraph_silence_ms": 700,
+                  "sentence_silence_ms": 250,
+                  "synchronization_delay_ms": 800,
+                  "synchronization_min_block_gap_ms": 100,
+                  "synchronization_sentence_gap_ms": 100,
+                  "synchronization_slowdown_enabled": true,
+                  "synchronization_speed": 1.15,
+                  "synchronization_trim_silence": true,
+                  "voice_change_silence_ms": 0
+                },
+                "output": {
+                  "album": "",
+                  "artist": "",
+                  "audio_match_source_duration": true,
+                  "audio_mode": "preserve",
+                  "bitrate": "192k",
+                  "book_alignment": "center",
+                  "book_alignment_engine": "auto",
+                  "book_background": "#202427",
+                  "book_cue_mode": "passages",
+                  "book_font_path": "",
+                  "book_font_size": 80,
+                  "book_foreground": "#f0eade",
+                  "book_heading_font_size": 44,
+                  "book_max_lines": 4,
+                  "book_max_seconds": 20,
+                  "book_resolution": "1080p",
+                  "book_show_heading": true,
+                  "book_style": "reading",
+                  "book_target_seconds": 12,
+                  "book_text_mode": "auto",
+                  "book_use_native_timings": true,
+                  "burn_audio_bitrate": "192k",
+                  "burn_audio_codec": "copy",
+                  "burn_video_encoder": "libx264",
+                  "burn_video_quality": 18,
+                  "burn_video_resolution": "source",
+                  "burn_video_speed": "balanced",
+                  "cover_artifact_id": "",
+                  "export_mode": "subtitles",
+                  "format": "wav",
+                  "genre": "Audiobook",
+                  "include_sounds": true,
+                  "language": "pl",
+                  "mix_attack_ms": 25,
+                  "mix_audio_bitrate": "192k",
+                  "mix_ducking": "strong",
+                  "mix_release_ms": 350,
+                  "mix_source_gain_db": 0.0,
+                  "mix_voice_gain_db": 0.0,
+                  "mix_voice_lufs": -16.0,
+                  "subtitle_format": "srt",
+                  "subtitle_mode": "none",
+                  "subtitle_selection": "source",
+                  "subtitle_text_source": "current",
+                  "title": "",
+                  "video_tail_extension_policy": "ask",
+                  "video_transcode": false
+                },
+                "subtitles": {
+                  "boundary_correction_enabled": false,
+                  "clamp_overlaps": false,
+                  "hard_gap_ms": 1500,
+                  "language_defaults": true,
+                  "max_chars_per_line": 60,
+                  "max_cps": 20.0,
+                  "max_duration_ms": 7000,
+                  "max_lines": 2,
+                  "min_duration_ms": 833,
+                  "min_gap_ms": 80,
+                  "phrase_gap_ms": 900,
+                  "sentence_boundary_threshold": 0.25
+                }
+              }
+            },
+            "source": {
+              "artifact_id": "8000681d-2862-462b-8ccf-3bc789d4d83f",
+              "content_hash": "96ac203fd8e13c390940e394ed22ea110e19f5dbbee210ccb3f082e6341963ff"
+            },
+            "speech_timing": null,
+            "subtitle_review": {
+              "counts_status": "available_after_render",
+              "profile_scope": "source_target_alternatives",
+              "profiles": {
+                "source": {
+                  "language": "en",
+                  "language_defaults": {
+                    "causes": [],
+                    "effective": true,
+                    "origin": "session_override",
+                    "supplied": true
+                  },
+                  "language_origin": "session_source_language",
+                  "limits": {
+                    "hard_gap_ms": {
+                      "effective": 1500,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 1500
+                    },
+                    "max_chars_per_line": {
+                      "effective": 60,
+                      "effective_origin": "automatic_language_default",
+                      "origin": "builtin",
+                      "supplied": 60
+                    },
+                    "max_chars_per_second": {
+                      "effective": 20.0,
+                      "effective_origin": "automatic_language_default",
+                      "origin": "builtin",
+                      "supplied": 20.0
+                    },
+                    "max_duration_ms": {
+                      "effective": 7000,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 7000
+                    },
+                    "max_lines": {
+                      "effective": 2,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 2
+                    },
+                    "min_duration_ms": {
+                      "effective": 833,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 833
+                    },
+                    "min_gap_ms": {
+                      "effective": 80,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 80
+                    },
+                    "phrase_gap_ms": {
+                      "effective": 900,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 900
+                    },
+                    "sentence_boundary_threshold": {
+                      "effective": 0.25,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 0.25
+                    }
+                  },
+                  "warning": null
+                },
+                "target": {
+                  "language": "pl",
+                  "language_defaults": {
+                    "causes": [],
+                    "effective": true,
+                    "origin": "session_override",
+                    "supplied": true
+                  },
+                  "language_origin": "session_target_language",
+                  "limits": {
+                    "hard_gap_ms": {
+                      "effective": 1500,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 1500
+                    },
+                    "max_chars_per_line": {
+                      "effective": 60,
+                      "effective_origin": "automatic_language_default",
+                      "origin": "builtin",
+                      "supplied": 60
+                    },
+                    "max_chars_per_second": {
+                      "effective": 20.0,
+                      "effective_origin": "automatic_language_default",
+                      "origin": "builtin",
+                      "supplied": 20.0
+                    },
+                    "max_duration_ms": {
+                      "effective": 7000,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 7000
+                    },
+                    "max_lines": {
+                      "effective": 2,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 2
+                    },
+                    "min_duration_ms": {
+                      "effective": 833,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 833
+                    },
+                    "min_gap_ms": {
+                      "effective": 80,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 80
+                    },
+                    "phrase_gap_ms": {
+                      "effective": 900,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 900
+                    },
+                    "sentence_boundary_threshold": {
+                      "effective": 0.25,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 0.25
+                    }
+                  },
+                  "warning": null
+                }
+              },
+              "provenance": {
+                "fields": {
+                  "hard_gap_ms": {
+                    "origin": "builtin",
+                    "supplied": 1500
+                  },
+                  "language_defaults": {
+                    "origin": "session_override",
+                    "supplied": true
+                  },
+                  "max_chars_per_line": {
+                    "origin": "builtin",
+                    "supplied": 60
+                  },
+                  "max_cps": {
+                    "origin": "builtin",
+                    "supplied": 20.0
+                  },
+                  "max_duration_ms": {
+                    "origin": "builtin",
+                    "supplied": 7000
+                  },
+                  "max_lines": {
+                    "origin": "builtin",
+                    "supplied": 2
+                  },
+                  "min_duration_ms": {
+                    "origin": "builtin",
+                    "supplied": 833
+                  },
+                  "min_gap_ms": {
+                    "origin": "builtin",
+                    "supplied": 80
+                  },
+                  "phrase_gap_ms": {
+                    "origin": "builtin",
+                    "supplied": 900
+                  },
+                  "sentence_boundary_threshold": {
+                    "origin": "builtin",
+                    "supplied": 0.25
+                  }
+                }
+              }
+            },
+            "target": {
+              "application_version": "0.17.0",
+              "canonical_origin": "http://127.0.0.1:18063",
+              "instance_id": "5129a7bc-8bd7-431c-9bf7-fb4b82a99b06"
+            },
+            "target_stage": "export",
+            "warnings": []
+          },
+          "progress": 0.0,
+          "session_id": "5fd9dac2-dd86-4631-9350-921100bef28d",
+          "state": "queued",
+          "target_language": "pl"
+        }
+      ],
+      "created_at": "2026-12-14T19:34:11.050315",
+      "eligible_count": 1,
+      "existing_count": 0,
+      "expected_project_revision": 2,
+      "expired": false,
+      "expires_at": "2026-12-14T20:04:11.040891",
+      "export_kind": "subtitles",
+      "id": "38008bc6-91f0-4229-8b93-5c5474edfb4f",
+      "preview_digest": "6140fdee5693833551dbfb90af942c71a9e4f2e1c837cd6051649c3dcecc4114",
+      "previous_operation_id": null,
+      "project_id": "2c5d6c49-b8f3-4670-8d4e-fbfa2d483ee2",
+      "retrying_count": 0,
+      "revision": 2,
+      "skipped_count": 0,
+      "status": "running"
+    }
+  }
+}

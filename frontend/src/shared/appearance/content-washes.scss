@@ -1,0 +1,197 @@
+@use './scope';
+
+/*
+ * The light washes and dark words that content.scss does not name one by one: translucent and
+ * hover shades, gradients and the darkest text. Each goes to the role it plays. The classes are
+ * written as in the screens, and tests/dark-mode-classes.test.mjs fails when a screen uses a
+ * light background or a dark word that no rule here or in content.scss knows.
+ */
+
+@include scope.dark($fallback: true) {
+    /* -- Surfaces and washes -- */
+    :is(
+        [class~='bg-white/50'],
+        [class~='bg-white/60'],
+        [class~='bg-white/70'],
+        [class~='bg-white/80'],
+        [class~='bg-white/90'],
+        [class~='bg-white/95'],
+        [class~='bg-white/98'],
+        [class~='hover:bg-white']:hover,
+        [class~='hover:bg-white/60']:hover,
+        [class~='hover:bg-white/80']:hover
+    ) {
+        background-color: var(--iarf-appearance-surface) !important;
+    }
+    :is(
+        [class~='bg-gray-50/30'],
+        [class~='bg-gray-50/40'],
+        [class~='bg-gray-50/50'],
+        [class~='bg-gray-50/60'],
+        [class~='bg-gray-50/70'],
+        [class~='bg-gray-50/80'],
+        [class~='bg-gray-50/95'],
+        [class~='!bg-gray-100'],
+        [class~='bg-gray-100/80'],
+        [class~='bg-slate-50/60'],
+        [class~='sm:bg-gray-50'],
+        [class~='hover:!bg-gray-50']:hover,
+        [class~='hover:bg-slate-50']:hover,
+        [class~='hover:bg-slate-100']:hover
+    ) {
+        background-color: var(--iarf-appearance-sunken) !important;
+    }
+    :is(
+        [class~='bg-slate-200'],
+        [class~='bg-gray-200/70'],
+        [class~='hover:bg-gray-200']:hover,
+        [class~='hover:bg-gray-200/50']:hover,
+        [class~='hover:bg-gray-200/70']:hover,
+        [class~='hover:bg-slate-200']:hover
+    ) {
+        background-color: var(--iarf-appearance-elevated) !important;
+    }
+    :is(
+        [class~='bg-blue-50/30'],
+        [class~='bg-blue-50/40'],
+        [class~='bg-blue-50/50'],
+        [class~='bg-blue-50/60'],
+        [class~='bg-blue-50/70'],
+        [class~='bg-blue-50/80'],
+        [class~='bg-blue-100/80'],
+        [class~='bg-teal-50'],
+        [class~='hover:bg-blue-50/40']:hover,
+        [class~='hover:bg-blue-50']:hover,
+        [class~='hover:bg-blue-50/50']:hover,
+        [class~='hover:bg-blue-100']:hover
+    ) {
+        background-color: var(--iarf-appearance-info-surface) !important;
+    }
+    :is(
+        [class~='bg-indigo-50/40'],
+        [class~='bg-indigo-50/50'],
+        [class~='bg-violet-50/60'],
+        [class~='bg-violet-100'],
+        [class~='hover:bg-indigo-100']:hover
+    ) {
+        background-color: var(--iarf-appearance-selection) !important;
+    }
+    :is(
+        [class~='bg-rose-50/60'],
+        [class~='hover:bg-red-50']:hover,
+        [class~='hover:bg-red-100']:hover,
+        [class~='hover:bg-rose-100']:hover
+    ) {
+        background-color: var(--iarf-appearance-danger-surface) !important;
+    }
+    :is(
+        [class~='bg-orange-50'],
+        [class~='bg-amber-50/40'],
+        [class~='bg-amber-50/80'],
+        [class~='hover:bg-amber-50']:hover,
+        [class~='hover:bg-amber-100']:hover,
+        [class~='hover:bg-yellow-200']:hover
+    ) {
+        background-color: var(--iarf-appearance-warning-surface) !important;
+    }
+    :is([class~='hover:bg-green-50']:hover, [class~='hover:bg-green-100']:hover) {
+        background-color: var(--iarf-appearance-success-surface) !important;
+    }
+    /* -- Words -- */
+    :is(
+        [class~='text-slate-950'],
+        [class~='!text-gray-900'],
+        [class~='hover:text-gray-800']:hover,
+        [class~='hover:!text-gray-900']:hover,
+        [class~='hover:text-slate-900']:hover
+    ) {
+        color: var(--iarf-appearance-text) !important;
+    }
+    :is([class~='text-indigo-950'], [class~='text-indigo-900/70'], [class~='text-violet-900']) {
+        color: var(--iarf-appearance-selection-text) !important;
+    }
+    :is(
+        [class~='text-blue-900/70'],
+        [class~='text-blue-800/80'],
+        [class~='text-blue-900/75'],
+        [class~='text-teal-800'],
+        [class~='text-blue-900/80'],
+        [class~='text-sky-700']
+    ) {
+        color: var(--iarf-appearance-info) !important;
+    }
+    :is([class~='text-violet-700/80']) {
+        color: var(--iarf-appearance-link) !important;
+    }
+    :is(
+        [class~='hover:text-blue-700']:hover,
+        [class~='hover:text-blue-800']:hover,
+        [class~='hover:text-blue-900']:hover,
+        [class~='hover:text-indigo-700']:hover,
+        [class~='hover:text-violet-800']:hover
+    ) {
+        color: var(--iarf-appearance-link-hover) !important;
+    }
+    :is([class~='text-red-950'], [class~='text-rose-700'], [class~='hover:text-red-700']:hover) {
+        color: var(--iarf-appearance-danger) !important;
+    }
+    :is(
+        [class~='text-orange-800'],
+        [class~='text-orange-900'],
+        [class~='text-yellow-900'],
+        [class~='text-amber-700/70'],
+        [class~='text-amber-900/75'],
+        [class~='hover:text-amber-700']:hover,
+        [class~='hover:text-amber-800']:hover
+    ) {
+        color: var(--iarf-appearance-warning) !important;
+    }
+    :is([class~='text-emerald-900'], [class~='text-green-900'], [class~='text-emerald-950']) {
+        color: var(--iarf-appearance-success) !important;
+    }
+    /* -- Gradients -- */
+    [class~='from-white'] {
+        --tw-gradient-from: var(--iarf-appearance-surface) !important;
+    }
+    [class~='from-blue-50'] {
+        --tw-gradient-from: var(--iarf-appearance-info-surface) !important;
+    }
+    :is([class~='via-white']) {
+        --tw-gradient-via: var(--iarf-appearance-surface) !important;
+    }
+    :is([class~='to-white']) {
+        --tw-gradient-to: var(--iarf-appearance-surface) !important;
+    }
+    :is([class~='from-gray-50']) {
+        --tw-gradient-from: var(--iarf-appearance-sunken) !important;
+    }
+    :is([class~='to-blue-50'], [class~='to-sky-50']) {
+        --tw-gradient-to: var(--iarf-appearance-info-surface) !important;
+    }
+    :is([class~='from-indigo-50']) {
+        --tw-gradient-from: var(--iarf-appearance-selection) !important;
+    }
+    :is([class~='to-indigo-50']) {
+        --tw-gradient-to: var(--iarf-appearance-selection) !important;
+    }
+    :is([class~='from-amber-50']) {
+        --tw-gradient-from: var(--iarf-appearance-warning-surface) !important;
+    }
+    :is([class~='from-emerald-50']) {
+        --tw-gradient-from: var(--iarf-appearance-success-surface) !important;
+    }
+    :is([class~='to-emerald-50']) {
+        --tw-gradient-to: var(--iarf-appearance-success-surface) !important;
+    }
+
+    /* -- Rows under the pointer -- */
+    .group:hover [class~='group-hover:bg-gray-100'] {
+        background-color: var(--iarf-appearance-sunken) !important;
+    }
+    .group:hover [class~='group-hover:bg-blue-50'] {
+        background-color: var(--iarf-appearance-info-surface) !important;
+    }
+    .group:hover [class~='group-hover:text-gray-900'] {
+        color: var(--iarf-appearance-text) !important;
+    }
+}

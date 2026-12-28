@@ -1,0 +1,284 @@
+{
+  "form": "private message: new conversation or reply (activity-like body, see frontend/src/api/messagingRequests.ts)",
+  "method": "POST",
+  "route": "/iarf/v1/messages",
+  "cases": [
+    {
+      "name": "new conversation with two recipients",
+      "body": {
+        "message": "Dzień dobry, Anno.\nDo zobaczenia w czwartek.",
+        "context": "edit",
+        "idempotency_key": "2c1f0a9e-6b3d-4e7a-9f10-8d2c5b6a7e41",
+        "recipients": [
+          3,
+          4
+        ],
+        "subject": "Private Message"
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "thread_id": 0,
+          "recipients": [
+            3,
+            4
+          ],
+          "content": "Dzień dobry, Anno.\nDo zobaczenia w czwartek.",
+          "attachment_id": null,
+          "idempotency_key": "2c1f0a9e-6b3d-4e7a-9f10-8d2c5b6a7e41"
+        }
+      }
+    },
+    {
+      "name": "reply to a conversation",
+      "body": {
+        "message": "Zgoda, wrzucam plik.",
+        "context": "edit",
+        "idempotency_key": "7d4e2b19-0a6c-4f35-8e21-b9c3d5f7a102",
+        "id": 57
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "thread_id": 57,
+          "recipients": [],
+          "content": "Zgoda, wrzucam plik.",
+          "attachment_id": null,
+          "idempotency_key": "7d4e2b19-0a6c-4f35-8e21-b9c3d5f7a102"
+        }
+      }
+    },
+    {
+      "name": "attachment-only reply",
+      "body": {
+        "message": "",
+        "context": "edit",
+        "idempotency_key": "7d4e2b19-0a6c-4f35-8e21-b9c3d5f7a102",
+        "attachment_id": 9001,
+        "id": 57
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "thread_id": 57,
+          "recipients": [],
+          "content": "",
+          "attachment_id": 9001,
+          "idempotency_key": "7d4e2b19-0a6c-4f35-8e21-b9c3d5f7a102"
+        }
+      }
+    },
+    {
+      "name": "conversation id sent as text",
+      "body": {
+        "message": "Hi",
+        "idempotency_key": "7d4e2b19-0a6c-4f35-8e21-b9c3d5f7a102",
+        "id": "57"
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "thread_id": 57,
+          "recipients": [],
+          "content": "Hi",
+          "attachment_id": null,
+          "idempotency_key": "7d4e2b19-0a6c-4f35-8e21-b9c3d5f7a102"
+        }
+      }
+    },
+    {
+      "name": "markup kept by the content filter",
+      "body": {
+        "message": "<p>Hi <strong>there</strong></p>",
+        "context": "edit",
+        "idempotency_key": "2c1f0a9e-6b3d-4e7a-9f10-8d2c5b6a7e41",
+        "recipients": [
+          3
+        ],
+        "subject": "Private Message"
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "thread_id": 0,
+          "recipients": [
+            3
+          ],
+          "content": "<p>Hi <strong>there</strong></p>",
+          "attachment_id": null,
+          "idempotency_key": "2c1f0a9e-6b3d-4e7a-9f10-8d2c5b6a7e41"
+        }
+      }
+    },
+    {
+      "name": "new conversation with id null",
+      "body": {
+        "message": "Hi",
+        "id": null,
+        "idempotency_key": "2c1f0a9e-6b3d-4e7a-9f10-8d2c5b6a7e41",
+        "recipients": [
+          3
+        ]
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "thread_id": 0,
+          "recipients": [
+            3
+          ],
+          "content": "Hi",
+          "attachment_id": null,
+          "idempotency_key": "2c1f0a9e-6b3d-4e7a-9f10-8d2c5b6a7e41"
+        }
+      }
+    },
+    {
+      "name": "message sent as a number",
+      "body": {
+        "message": 12,
+        "recipients": [
+          3
+        ]
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "message null in a new conversation",
+      "body": {
+        "message": null,
+        "recipients": [
+          3
+        ]
+      },
+      "expect": {
+        "status": 400,
+        "code": "invalid_message_content"
+      }
+    },
+    {
+      "name": "recipients sent as numeric text",
+      "body": {
+        "message": "Hi",
+        "recipients": "3"
+      },
+      "expect": {
+        "status": 400,
+        "code": "invalid_message_recipients"
+      }
+    },
+    {
+      "name": "recipients sent as a word",
+      "body": {
+        "message": "Hi",
+        "recipients": "abc"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "recipients as an object",
+      "body": {
+        "message": "Hi",
+        "recipients": {
+          "5": 3
+        }
+      },
+      "expect": {
+        "status": 400,
+        "code": "invalid_message_recipients"
+      }
+    },
+    {
+      "name": "recipient sent as true",
+      "body": {
+        "message": "Hi",
+        "recipients": [
+          true
+        ]
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "id not a number",
+      "body": {
+        "message": "Hi",
+        "id": "abc"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "id sent as true",
+      "body": {
+        "message": "Hi",
+        "id": true
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "attachment id not a number",
+      "body": {
+        "message": "Hi",
+        "recipients": [
+          3
+        ],
+        "attachment_id": "abc"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "idempotency key sent as a number",
+      "body": {
+        "message": "Hi",
+        "recipients": [
+          3
+        ],
+        "idempotency_key": 12345678
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "no recipients and no conversation",
+      "body": {
+        "message": "Hi"
+      },
+      "expect": {
+        "status": 400,
+        "code": "invalid_message_recipients"
+      }
+    },
+    {
+      "name": "empty message without an attachment",
+      "body": {
+        "message": "",
+        "recipients": [
+          3
+        ]
+      },
+      "expect": {
+        "status": 400,
+        "code": "missing_message_content"
+      }
+    }
+  ]
+}

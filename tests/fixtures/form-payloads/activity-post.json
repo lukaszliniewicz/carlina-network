@@ -1,0 +1,71 @@
+{
+  "form": "activity-post",
+  "method": "POST",
+  "route": "/iarf/v1/activity",
+  "cases": [
+    {
+      "name": "post with everything filled in",
+      "body": {
+        "content": "<p>Zażółć gęślą jaźń: it's a \\ test &lt;b&gt; 😀</p>\n<p>Druga linia</p>",
+        "component": "activity",
+        "type": "activity_update",
+        "tags": ["Zażółć", "governance"],
+        "iarf_topic_title": "Zażółć gęślą jaźń: it's a \\ test 😀",
+        "theme": "governance",
+        "notification_subject": "Nowy wpis: it's \\ 😀",
+        "notification_audience": { "mode": "only", "user_ids": [3, 5] },
+        "attachments": [{ "attachment_id": 17, "url": "https://example.test/files/diagram.svg", "name": "diagram.svg" }]
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "type": "activity_update",
+          "content": "<p>Zażółć gęślą jaźń: it's a \\ test &lt;b&gt; 😀</p>\n<p>Druga linia</p>",
+          "tags": "Zażółć,governance",
+          "title": "Zażółć gęślą jaźń: it's a \\ test 😀",
+          "theme": "governance",
+          "notification_subject": "Nowy wpis: it's \\ 😀"
+        }
+      }
+    },
+    {
+      "name": "post with only what the feed leaves: no theme, subject or audience",
+      "body": {
+        "content": "<p>Czy to działa?</p>",
+        "component": "activity",
+        "type": "activity_update",
+        "tags": [],
+        "iarf_topic_title": ""
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "type": "activity_update",
+          "content": "<p>Czy to działa?</p>",
+          "tags": "",
+          "title": ""
+        }
+      }
+    },
+    {
+      "name": "title typed with a less-than sign",
+      "body": {
+        "content": "<p>Stan grupy</p>",
+        "component": "activity",
+        "type": "activity_update",
+        "tags": [],
+        "iarf_topic_title": "Stan < 5 osób"
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "type": "activity_update",
+          "content": "<p>Stan grupy</p>",
+          "tags": "",
+          "title": "Stan < 5 osób"
+        }
+      },
+      "known_problem": "The title goes through sanitize_text_field, which stores '<' as '&lt;', and the feed shows the title as text, so a member reads '&lt;'."
+    }
+  ]
+}

@@ -1,0 +1,1628 @@
+{
+  "form": "calendar event create (iarf-cal/v1/events): the React EventModal (eventWritePayload), the calendar's own event form (FormData with booleans and hidden fields), its all-day and multi-session variants, the worship series publication, and the agents' guide; the ?_minimal=true query is not modelled (both sent through dispatch_request), and nulls for the optional text and date fields; the form never sends null for image_id, recurrence_occurrences or a session id (it sends 0, a required number, or no id)",
+  "method": "POST",
+  "route": "/iarf-cal/v1/events",
+  "cases": [
+    {
+      "name": "online event with the form defaults",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "ask_attendance": 0,
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "online event that asks who is coming",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "ask_attendance": 1,
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "physical event with registration",
+      "body": {
+        "title": "Warsztaty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "physical",
+        "location_detail": "Sala parafialna",
+        "online_link": "",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 1,
+        "registration_link": "https://forms.example.test/zapis",
+        "registration_deadline": "2027-01-10T12:00",
+        "ask_attendance": 0,
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "recurring event ending after a number of occurrences",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "ask_attendance": 0,
+        "is_recurring": 1,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "recurrence_type": "weekly",
+        "recurrence_end_type": "after_occurrences",
+        "recurrence_occurrences": 6,
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "recurring event ending on a date",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "ask_attendance": 0,
+        "is_recurring": 1,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "recurrence_type": "monthly",
+        "recurrence_end_type": "on_date",
+        "recurrence_end_date": "2027-06-30",
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "event with sessions",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [
+          {
+            "title": "Sesja 1",
+            "start_date": "2027-02-01T10:00",
+            "end_date": "2027-02-01T11:00"
+          }
+        ],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "ask_attendance": 0,
+        "is_recurring": 0,
+        "has_sessions": 1,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "bypass requirements sent as text",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl",
+        "bypass_requirements": "banana"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "source sync sent as text",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl",
+        "source_sync": "yes please"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "status outside the mutable list",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl",
+        "status": "deleted"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "React form, online event with every optional value empty",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "ask_attendance": 0,
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "Grupa",
+        "category_id": "3",
+        "group_reminder_choice": "",
+        "working_group_id": 7
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "React form, multi-session event without a start date and a session without an end",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "",
+        "end_date": "",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [
+          {
+            "title": "Sesja 1",
+            "start_date": "2027-02-01T10:00",
+            "end_date": "2027-02-01T11:00"
+          },
+          {
+            "title": "Sesja 2",
+            "start_date": "2027-02-08T10:00",
+            "end_date": ""
+          }
+        ],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "ask_attendance": 0,
+        "is_recurring": 0,
+        "has_sessions": 1,
+        "organiser_type": "member_group",
+        "organiser_detail": "Grupa",
+        "category_id": "3",
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "React form, biweekly series with the count sent as text",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "ask_attendance": 0,
+        "is_recurring": 1,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "Grupa",
+        "category_id": "3",
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "recurrence_type": "biweekly",
+        "recurrence_end_type": "after_occurrences",
+        "recurrence_occurrences": "8",
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "React form, triweekly series ending on a date",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "ask_attendance": 0,
+        "is_recurring": 1,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "Grupa",
+        "category_id": "3",
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "recurrence_type": "triweekly",
+        "recurrence_end_type": "on_date",
+        "recurrence_end_date": "2027-06-30",
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "calendar form, single online event with the hidden fields empty",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "description": "<p>Krótki opis</p>",
+        "event_id": "",
+        "image_id": "",
+        "image_url": "",
+        "video_id": "",
+        "video_type": "",
+        "video_url": "",
+        "contact_user_id": "",
+        "contact_search": "",
+        "working_group_id": "",
+        "category_id": "3",
+        "organiser_type": "member_group",
+        "organiser_detail": "Grupa",
+        "organisers": [
+          "Grupa"
+        ],
+        "tags": [],
+        "event_format": "single",
+        "is_recurring": false,
+        "has_sessions": false,
+        "sessions": [],
+        "all_day": false,
+        "start_date": "2027-01-14T17:00",
+        "end_date": "",
+        "event_timezone": "Europe/Warsaw",
+        "recurrence_type": "weekly",
+        "recurrence_end_type": "on_date",
+        "recurrence_end_date": "",
+        "recurrence_occurrences": "10",
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": false,
+        "country": "",
+        "requires_registration": false,
+        "registration_link": "",
+        "registration_deadline": "",
+        "ask_attendance": false,
+        "use_override_link": false,
+        "override_link": "",
+        "course_link": "",
+        "read_more_link": "",
+        "login_not_required": false,
+        "group_reminder_choice": "",
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "calendar form, all-day event with date-only dates",
+      "body": {
+        "title": "Dzień wspólnoty",
+        "description": "<p>Krótki opis</p>",
+        "event_id": "",
+        "image_id": "",
+        "image_url": "",
+        "video_id": "",
+        "video_type": "",
+        "video_url": "",
+        "contact_user_id": "",
+        "contact_search": "",
+        "working_group_id": "7",
+        "category_id": "3",
+        "organiser_type": "member_group",
+        "organiser_detail": "Grupa",
+        "organisers": [
+          "Grupa"
+        ],
+        "tags": [],
+        "event_format": "single",
+        "is_recurring": false,
+        "has_sessions": false,
+        "sessions": [],
+        "all_day": true,
+        "start_date": "2027-01-14",
+        "end_date": "",
+        "event_timezone": "Europe/Warsaw",
+        "recurrence_type": "weekly",
+        "recurrence_end_type": "on_date",
+        "recurrence_end_date": "",
+        "recurrence_occurrences": "10",
+        "location_type": "physical",
+        "location_detail": "Sala parafialna",
+        "online_link": "",
+        "online_link_pending": false,
+        "country": "Polska",
+        "requires_registration": false,
+        "registration_link": "",
+        "registration_deadline": "",
+        "ask_attendance": false,
+        "use_override_link": false,
+        "override_link": "",
+        "course_link": "",
+        "read_more_link": "",
+        "login_not_required": false,
+        "group_reminder_choice": "",
+        "content_language": ""
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "calendar form, multi-session event whose new session has no id",
+      "body": {
+        "title": "Cykl warsztatów",
+        "description": "<p>Krótki opis</p>",
+        "event_id": "",
+        "image_id": "",
+        "image_url": "",
+        "video_id": "",
+        "video_type": "",
+        "video_url": "",
+        "contact_user_id": "",
+        "contact_search": "",
+        "working_group_id": "",
+        "category_id": "3",
+        "organiser_type": "member_group",
+        "organiser_detail": "Grupa",
+        "organisers": [
+          "Grupa"
+        ],
+        "tags": [],
+        "event_format": "multisession",
+        "is_recurring": false,
+        "has_sessions": true,
+        "sessions": [
+          {
+            "id": "",
+            "title": "Sesja 1",
+            "start_date": "2027-02-01T10:00",
+            "end_date": "2027-02-01T10:00"
+          }
+        ],
+        "all_day": false,
+        "start_date": "",
+        "end_date": "",
+        "event_timezone": "Europe/Warsaw",
+        "recurrence_type": "weekly",
+        "recurrence_end_type": "on_date",
+        "recurrence_end_date": "",
+        "recurrence_occurrences": "10",
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": false,
+        "country": "",
+        "requires_registration": false,
+        "registration_link": "",
+        "registration_deadline": "",
+        "ask_attendance": false,
+        "use_override_link": false,
+        "override_link": "",
+        "course_link": "",
+        "read_more_link": "",
+        "login_not_required": false,
+        "group_reminder_choice": "",
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "calendar form, a picture, a group and a reminder choice sent as text",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "description": "<p>Krótki opis</p>",
+        "event_id": "",
+        "image_id": "42",
+        "image_url": "",
+        "video_id": "",
+        "video_type": "",
+        "video_url": "",
+        "contact_user_id": "",
+        "contact_search": "",
+        "working_group_id": "7",
+        "category_id": "3",
+        "organiser_type": "member_group",
+        "organiser_detail": "Grupa",
+        "organisers": [
+          "Grupa"
+        ],
+        "tags": [
+          "modlitwa",
+          "wspólnota"
+        ],
+        "event_format": "single",
+        "is_recurring": false,
+        "has_sessions": false,
+        "sessions": [],
+        "all_day": false,
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "recurrence_type": "weekly",
+        "recurrence_end_type": "on_date",
+        "recurrence_end_date": "",
+        "recurrence_occurrences": "10",
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": false,
+        "country": "",
+        "requires_registration": false,
+        "registration_link": "",
+        "registration_deadline": "",
+        "ask_attendance": false,
+        "use_override_link": false,
+        "override_link": "",
+        "course_link": "",
+        "read_more_link": "",
+        "login_not_required": false,
+        "group_reminder_choice": "60",
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "calendar form, monthly series with an occurrence count",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "description": "<p>Krótki opis</p>",
+        "event_id": "",
+        "image_id": "",
+        "image_url": "",
+        "video_id": "",
+        "video_type": "",
+        "video_url": "",
+        "contact_user_id": "",
+        "contact_search": "",
+        "working_group_id": "",
+        "category_id": "3",
+        "organiser_type": "member_group",
+        "organiser_detail": "Grupa",
+        "organisers": [
+          "Grupa"
+        ],
+        "tags": [],
+        "event_format": "recurring",
+        "is_recurring": true,
+        "has_sessions": false,
+        "sessions": [],
+        "all_day": false,
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "recurrence_type": "monthly",
+        "recurrence_end_type": "after_occurrences",
+        "recurrence_end_date": "",
+        "recurrence_occurrences": "10",
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": false,
+        "country": "",
+        "requires_registration": false,
+        "registration_link": "",
+        "registration_deadline": "",
+        "ask_attendance": false,
+        "use_override_link": false,
+        "override_link": "",
+        "course_link": "",
+        "read_more_link": "",
+        "login_not_required": false,
+        "group_reminder_choice": "",
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "local text with seconds and an explicit offset",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00:00+01:00",
+        "end_date": "2027-01-14 18:00:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "Grupa",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "worship series publication, as the worship form sends it",
+      "body": {
+        "title": "Nabożeństwo niedzielne",
+        "description": "Krótki opis",
+        "organiser_type": "member_group",
+        "start_date": "2027-03-07 18:00:00",
+        "end_date": "2027-03-07 19:30:00",
+        "event_timezone": "Europe/Warsaw",
+        "category_id": 5,
+        "location_type": "online",
+        "status": "approved",
+        "is_recurring": true,
+        "has_sessions": false,
+        "all_day": false,
+        "login_not_required": false,
+        "requires_registration": false,
+        "bypass_requirements": true,
+        "notification_policy": {
+          "announcements": "suppress",
+          "reminders": "suppress"
+        },
+        "worship_links": [
+          {
+            "entity_id": 12,
+            "offering_id": "sunday-service"
+          }
+        ],
+        "worship_recurrence_rule": {
+          "freq": "WEEKLY",
+          "interval": 1,
+          "byweekday": [
+            7
+          ]
+        },
+        "idempotency_key": "worship-ui-0123456789abcdef0123456789abcdef"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "location type outside the three the forms offer",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "zzz",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "start date that is not a date",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "nonsense",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "registration deadline that is not a date",
+      "body": {
+        "title": "Warsztaty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "physical",
+        "location_detail": "Sala parafialna",
+        "online_link": "",
+        "online_link_pending": 0,
+        "country": "Polska",
+        "requires_registration": 1,
+        "registration_link": "https://forms.example.test/zapis",
+        "registration_deadline": "tomorrow",
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "recurrence type outside the four the forms offer",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "is_recurring": 1,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "recurrence_type": "daily",
+        "recurrence_end_type": "after_occurrences",
+        "recurrence_occurrences": 6,
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "session id that is text",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "",
+        "end_date": "",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [
+          {
+            "id": "abc",
+            "title": "Sesja 1",
+            "start_date": "2027-02-01T10:00",
+            "end_date": "2027-02-01T11:00"
+          }
+        ],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "is_recurring": 0,
+        "has_sessions": 1,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "picture id that is text",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": "abc",
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "course publication: a single-date online course",
+      "body": {
+        "title": "Introduction to meditation",
+        "description": "<p>Eight weeks of practice.</p>",
+        "event_timezone": "Europe/Warsaw",
+        "category_id": 2,
+        "location_type": "online",
+        "contact_user_id": 0,
+        "requires_registration": true,
+        "registration_link": "https://example.test/courses/12",
+        "course_link": "https://example.test/courses/12/content/44",
+        "bypass_requirements": true,
+        "image_id": 0,
+        "image_url": "",
+        "start_date": "2027-02-03 17:00:00",
+        "end_date": "2027-02-03 18:30:00",
+        "organiser_type": "iarf_fri",
+        "organiser_detail": "IARF Free Religion Institute",
+        "organisers": [
+          "IARF Free Religion Institute"
+        ],
+        "contributors": [
+          {
+            "library_author_id": 12,
+            "role": "teacher",
+            "name": "Anna Example",
+            "photo_url": "",
+            "bio": "",
+            "profile_url": "",
+            "network_profile_url": ""
+          }
+        ],
+        "source_type": "iarf_lms",
+        "source_id": 12,
+        "source_sub_id": 44,
+        "source_revision": "b3f1c2d4e5a60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f9",
+        "source_sync": true,
+        "notification_policy": {
+          "announcements": "default",
+          "reminders": "inherit"
+        }
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "course publication: a course with sessions",
+      "body": {
+        "title": "Introduction to meditation",
+        "description": "<p>Eight weeks of practice.</p>",
+        "event_timezone": "Europe/Warsaw",
+        "category_id": 2,
+        "location_type": "online",
+        "contact_user_id": 0,
+        "requires_registration": true,
+        "registration_link": "https://example.test/courses/12",
+        "course_link": "https://example.test/courses/12/content/44",
+        "bypass_requirements": true,
+        "image_id": 0,
+        "image_url": "",
+        "organiser_type": "iarf_fri",
+        "organiser_detail": "IARF Free Religion Institute",
+        "organisers": [
+          "IARF Free Religion Institute"
+        ],
+        "contributors": [
+          {
+            "library_author_id": 12,
+            "role": "teacher",
+            "name": "Anna Example",
+            "photo_url": "",
+            "bio": "",
+            "profile_url": "",
+            "network_profile_url": ""
+          }
+        ],
+        "source_type": "iarf_lms",
+        "source_id": 12,
+        "source_sub_id": 44,
+        "source_revision": "b3f1c2d4e5a60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f9",
+        "source_sync": true,
+        "notification_policy": {
+          "announcements": "default",
+          "reminders": "inherit"
+        },
+        "has_sessions": true,
+        "sessions": [
+          {
+            "id": 0,
+            "source_sub_id": 45,
+            "title": "Week 1",
+            "start_date": "2027-02-03 17:00:00",
+            "end_date": "2027-02-03 18:30:00"
+          },
+          {
+            "id": 0,
+            "source_sub_id": 46,
+            "title": "Week 2",
+            "start_date": "2027-02-10 17:00:00",
+            "end_date": "2027-02-10 18:30:00"
+          }
+        ]
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "course publication: a course without a description (null)",
+      "body": {
+        "title": "Introduction to meditation",
+        "description": null,
+        "event_timezone": "Europe/Warsaw",
+        "category_id": 2,
+        "location_type": "online",
+        "contact_user_id": 0,
+        "requires_registration": true,
+        "registration_link": "https://example.test/courses/12",
+        "course_link": "https://example.test/courses/12/content/44",
+        "bypass_requirements": true,
+        "image_id": 0,
+        "image_url": "",
+        "start_date": "2027-02-03 17:00:00",
+        "end_date": "2027-02-03 18:30:00",
+        "organiser_type": "iarf_fri",
+        "organiser_detail": "IARF Free Religion Institute",
+        "organisers": [
+          "IARF Free Religion Institute"
+        ],
+        "contributors": [
+          {
+            "library_author_id": 12,
+            "role": "teacher",
+            "name": "Anna Example",
+            "photo_url": "",
+            "bio": "",
+            "profile_url": "",
+            "network_profile_url": ""
+          }
+        ],
+        "source_type": "iarf_lms",
+        "source_id": 12,
+        "source_sub_id": 44,
+        "source_revision": "b3f1c2d4e5a60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f9",
+        "source_sync": true,
+        "notification_policy": {
+          "announcements": "default",
+          "reminders": "inherit"
+        }
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "meeting calendar: a meeting with its Zoom link",
+      "body": {
+        "title": "Trustees' quarterly meeting",
+        "description": "<p>Agenda and minutes.</p>",
+        "start_date": "2027-03-10T18:00",
+        "end_date": "2027-03-10T19:30",
+        "event_timezone": "Europe/Warsaw",
+        "location_type": "online",
+        "online_link": "https://zoom.example.test/j/123456",
+        "online_link_pending": 0,
+        "working_group_id": 10,
+        "organiser_type": "member_group",
+        "organiser_detail": "Trustees",
+        "calendar_audience": "network_members",
+        "visibility": "network_members",
+        "meeting_id": 91,
+        "source_type": "iarf_meeting",
+        "source_id": 91,
+        "source_sub_id": 10,
+        "source_sync": true,
+        "source_revision": "b3f1c2d4e5a60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f9",
+        "category_id": 3,
+        "_minimal": true
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "meeting calendar: a meeting without a link",
+      "body": {
+        "title": "Trustees' quarterly meeting",
+        "description": "<p>Agenda and minutes.</p>",
+        "start_date": "2027-03-10T18:00",
+        "end_date": "2027-03-10T19:30",
+        "event_timezone": "Europe/Warsaw",
+        "location_type": "online",
+        "online_link": "",
+        "online_link_pending": 1,
+        "working_group_id": 10,
+        "organiser_type": "member_group",
+        "organiser_detail": "Trustees",
+        "calendar_audience": "public",
+        "visibility": "public",
+        "meeting_id": 91,
+        "source_type": "iarf_meeting",
+        "source_id": 91,
+        "source_sub_id": 10,
+        "source_sync": true,
+        "source_revision": "b3f1c2d4e5a60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f9",
+        "category_id": 3,
+        "_minimal": true
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "null image_url (optional field the app may send as null)",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": null,
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "null location_detail (optional field the app may send as null)",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": null,
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "null online_link (optional field the app may send as null)",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": null,
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "null country (optional field the app may send as null)",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": null,
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "null registration_link (optional field the app may send as null)",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": null,
+        "registration_deadline": "",
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "null registration_deadline (optional field the app may send as null)",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": null,
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "null recurrence_type (optional field the app may send as null)",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl",
+        "recurrence_type": null
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "null recurrence_end_type (optional field the app may send as null)",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl",
+        "recurrence_end_type": null
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "null recurrence_end_date (optional field the app may send as null)",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl",
+        "recurrence_end_date": null
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "null group_reminder_choice (optional field the app may send as null)",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": null,
+        "working_group_id": 7,
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "null content_language (optional field the app may send as null)",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": [],
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": null
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "null sessions (optional field the app may send as null)",
+      "body": {
+        "title": "Spotkanie wspólnoty",
+        "image_url": "",
+        "image_id": 0,
+        "description": "Krótki opis",
+        "start_date": "2027-01-14T17:00",
+        "end_date": "2027-01-14T18:00",
+        "event_timezone": "Europe/Warsaw",
+        "sessions": null,
+        "location_type": "online",
+        "location_detail": "",
+        "online_link": "https://meet.example.test/room",
+        "online_link_pending": 0,
+        "country": "",
+        "requires_registration": 0,
+        "registration_link": "",
+        "registration_deadline": "",
+        "is_recurring": 0,
+        "has_sessions": 0,
+        "organiser_type": "member_group",
+        "organiser_detail": "",
+        "category_id": 3,
+        "group_reminder_choice": "",
+        "working_group_id": 7,
+        "content_language": "pl"
+      },
+      "expect": {
+        "status": 200
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# WordPress core for the PHP tests that need it (scripts/fetch-wordpress-core.mjs,
+# the Free Library and WordPress core checks job in quality.yml). The script
+# downloads this archive and refuses it unless its SHA-256 matches. To move to a
+# later release, download its archive from wordpress.org, run sha256sum on it, and
+# change version, url and sha256 together.
+version=7.2
+url=https://wordpress.org/wordpress-7.2.tar.gz
+sha256=acacf7a3a824549863e0815ad0f6b2733af8e57483957d44144bf1ba0fa8fc40

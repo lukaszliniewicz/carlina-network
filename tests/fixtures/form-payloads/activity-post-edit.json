@@ -1,0 +1,46 @@
+{
+  "form": "activity-post-edit",
+  "method": "POST",
+  "route": "/iarf/v1/activity/{id}",
+  "cases": [
+    {
+      "name": "edit changes the text, the topic, the tags and the theme",
+      "body": {
+        "content": "<p>Poprawiony wpis: it's \\ 😀</p>",
+        "attachments": [{ "attachment_id": 17, "url": "https://example.test/files/diagram.svg", "name": "diagram.svg" }],
+        "topic": "Nowy temat: Zażółć & it's \\ 😀",
+        "tags": ["Zażółć", "governance"],
+        "theme": "governance"
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "content": "<p>Poprawiony wpis: it's \\ 😀</p>",
+          "topic": "Nowy temat: Zażółć & it's \\ 😀",
+          "tags": ["Zażółć", "governance"],
+          "theme": "governance"
+        }
+      }
+    },
+    {
+      "name": "edit empties the topic, the tags and the theme",
+      "body": {
+        "content": "<p>Bez tematu.</p>",
+        "attachments": [],
+        "topic": "",
+        "tags": [],
+        "theme": ""
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "content": "<p>Bez tematu.</p>",
+          "attachments": [],
+          "topic": "",
+          "tags": [],
+          "theme": ""
+        }
+      }
+    }
+  ]
+}

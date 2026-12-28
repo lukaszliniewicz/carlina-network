@@ -1,0 +1,576 @@
+@use './scope';
+
+/* Desktop forum navigation blends into the canvas. Mobile keeps its opaque
+   drawer surface and shadow. */
+@media (min-width: 1024px) {
+    html[data-iarf-mode='dark']
+        :is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+        .forum-sidebar,
+    :is(
+            .iarf-network[data-iarf-appearance='v1'],
+            .iarf-network [data-iarf-appearance='v1']
+        )[data-iarf-mode='dark']
+        .forum-sidebar {
+        background: transparent !important;
+        border: 0 !important;
+        border-color: transparent !important;
+        box-shadow: none !important;
+    }
+}
+
+/* Driven by data-iarf-mode on the boundary itself (standalone/portal */
+/* roots) or on html (Theme host). Single declaration list.            */
+
+/* Legacy content awaiting component-owned palettes. */
+@include scope.dark() {
+    .activity-action-count {
+        background-color: var(--iarf-appearance-elevated) !important;
+        color: var(--iarf-appearance-muted) !important;
+    }
+
+    /* -- Expanded-post collapse control (compact feed).                    */
+    .expanded-post-collapse {
+        background-color: var(--iarf-appearance-sunken) !important;
+        border-color: transparent !important;
+        color: var(--iarf-appearance-muted) !important;
+    }
+    :is(.expanded-post-collapse:hover, .expanded-post-collapse:focus-visible) {
+        background-color: var(--iarf-appearance-selection) !important;
+        border-color: transparent !important;
+        color: var(--iarf-appearance-selection-text) !important;
+    }
+
+    /* -- Post action bar: subtle surface wash instead of the pale light   */
+    /* -- wash; post action buttons follow the ghost-button treatment so   */
+    /* -- Reply/Like/Share/Follow stay legible with a visible dark hover.  */
+    .activity-action-bar {
+        background-color: var(--iarf-appearance-sunken) !important;
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    .activity-action-bar--comment {
+        background-color: var(--iarf-appearance-surface) !important;
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    .activity-action-button {
+        color: var(--iarf-appearance-muted) !important;
+    }
+    :is(.activity-action-button:hover, .activity-action-button:focus-visible) {
+        background-color: var(--iarf-appearance-elevated) !important;
+        border-color: var(--iarf-appearance-border) !important;
+        color: var(--iarf-appearance-link) !important;
+    }
+    .activity-action-button--liked {
+        background-color: var(--iarf-appearance-danger-surface) !important;
+        border-color: var(--iarf-appearance-border) !important;
+        color: var(--iarf-appearance-danger) !important;
+    }
+    :is(.activity-action-button--liked:hover, .activity-action-button--liked:focus-visible) {
+        border-color: var(--iarf-appearance-danger) !important;
+        color: var(--iarf-appearance-danger) !important;
+    }
+    .activity-action-button--selected {
+        background-color: var(--iarf-appearance-selection) !important;
+        border-color: var(--iarf-appearance-border) !important;
+        color: var(--iarf-appearance-selection-text) !important;
+    }
+    .activity-action-button--warning {
+        background-color: var(--iarf-appearance-warning-surface) !important;
+        border-color: var(--iarf-appearance-border) !important;
+        color: var(--iarf-appearance-warning) !important;
+    }
+    .activity-action-button--danger {
+        color: var(--iarf-appearance-muted) !important;
+    }
+    :is(.activity-action-button--danger:hover, .activity-action-button--danger:focus-visible) {
+        background-color: var(--iarf-appearance-danger-surface) !important;
+        border-color: var(--iarf-appearance-danger) !important;
+        color: var(--iarf-appearance-danger) !important;
+    }
+
+    /* -- Post action admin menu: lifted surface, token borders, link      */
+    /* -- hover; warning/danger items keep their status meaning.           */
+    :is(.iarf-ui-menu, .activity-action-menu) {
+        background-color: var(--iarf-appearance-elevated) !important;
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    :is(.iarf-ui-menu-item, .activity-action-menu-item) {
+        background-color: transparent !important;
+        color: var(--iarf-appearance-muted) !important;
+    }
+    :is(
+        .iarf-ui-menu-item:hover,
+        .iarf-ui-menu-item:focus-visible,
+        .activity-action-menu-item:hover,
+        .activity-action-menu-item:focus-visible
+    ) {
+        background-color: var(--iarf-appearance-sunken) !important;
+        color: var(--iarf-appearance-link) !important;
+    }
+    :is(.activity-action-menu-item--warning) {
+        color: var(--iarf-appearance-warning) !important;
+    }
+    :is(
+        .activity-action-menu-item--warning:hover,
+        .activity-action-menu-item--warning:focus-visible
+    ) {
+        background-color: var(--iarf-appearance-warning-surface) !important;
+        color: var(--iarf-appearance-warning) !important;
+    }
+    :is(.activity-action-menu-item--danger) {
+        color: var(--iarf-appearance-danger) !important;
+    }
+    :is(
+        .activity-action-menu-item--danger:hover,
+        .activity-action-menu-item--danger:focus-visible
+    ) {
+        background-color: var(--iarf-appearance-danger-surface) !important;
+        color: var(--iarf-appearance-danger) !important;
+    }
+
+    /* -- Forums theme rows: faint selection wash for the active theme,    */
+    /* -- sunken hover otherwise. The sidebar container itself stays       */
+    /* -- transparent (section 1 guard).                                   */
+    .forum-theme-item.is-active {
+        background-color: var(--iarf-appearance-selection) !important;
+        border-left-color: var(--iarf-appearance-link) !important;
+    }
+    .forum-theme-item.is-active .forum-theme-label {
+        color: var(--iarf-appearance-link) !important;
+    }
+    :is(.forum-theme-item:hover, .forum-theme-item:focus-visible) {
+        background-color: var(--iarf-appearance-sunken) !important;
+    }
+
+    /* -- Collapsible sidebar toggle buttons keep a surface with a proper  */
+    /* -- dark hover instead of the pale blue flash.                       */
+    .activity-sidebar-toggle {
+        background-color: var(--iarf-appearance-surface) !important;
+        border-color: var(--iarf-appearance-border) !important;
+        color: var(--iarf-appearance-muted) !important;
+    }
+    :is(.activity-sidebar-toggle:hover, .activity-sidebar-toggle:focus-visible) {
+        background-color: var(--iarf-appearance-selection) !important;
+        border-color: var(--iarf-appearance-link) !important;
+        color: var(--iarf-appearance-link) !important;
+    }
+
+    /* -- Composer affordances (scoped to iarf-modal-scope, which only the */
+    /* -- non-LMS/non-calendar dialogs use): option hover, selected book   */
+    /* -- row and active dropzone resolve to selection/info washes with a  */
+    /* -- link border instead of invisible pale fills.                     */
+    .iarf-modal-scope
+        :is(
+            .composer-segment-option:hover,
+            .composer-segment-option:focus-visible,
+            .composer-book-result:hover,
+            .composer-book-result:focus-visible,
+            .composer-tag-suggestion:hover,
+            .composer-tag-suggestion:focus-visible
+        ) {
+        background-color: var(--iarf-appearance-selection) !important;
+        border-color: var(--iarf-appearance-link) !important;
+    }
+    .iarf-modal-scope .composer-book-result.is-selected {
+        background-color: var(--iarf-appearance-selection) !important;
+        border-color: var(--iarf-appearance-link) !important;
+    }
+    .iarf-modal-scope .composer-dropzone.is-active {
+        background-color: var(--iarf-appearance-info-surface) !important;
+        border-color: var(--iarf-appearance-link) !important;
+    }
+
+    /* -- The lists in the panels beside the menu. */
+    .flyout-list li a {
+        color: var(--iarf-appearance-muted) !important;
+    }
+    :is(.flyout-list li a:hover, .flyout-list li a:focus-visible) {
+        background-color: var(--iarf-appearance-selection) !important;
+        color: var(--iarf-appearance-link) !important;
+    }
+
+    /* -- Quick-action launcher menu (message/translate): hardcoded light  */
+    /* -- hex in the shell chrome. The floating action button itself is an */
+    /* -- intentional brand fill and is left alone. The menu mounts inside */
+    /* -- the v1 shell root on every route, including the home page.       */
+    .iarf-universal-action-menu {
+        background: var(--iarf-appearance-elevated) !important;
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    :is(.iarf-universal-action-menu-title, .iarf-universal-action-menu-item-label) {
+        color: var(--iarf-appearance-text) !important;
+    }
+    .iarf-universal-action-menu-item-description {
+        color: var(--iarf-appearance-muted) !important;
+    }
+    .iarf-universal-action-menu-item {
+        color: var(--iarf-appearance-text) !important;
+    }
+    :is(
+        .iarf-universal-action-menu-item:hover:not(:disabled),
+        .iarf-universal-action-menu-item:focus-visible
+    ) {
+        background: var(--iarf-appearance-sunken) !important;
+    }
+    .iarf-universal-action-menu-item-icon-wrap {
+        background: var(--iarf-appearance-selection) !important;
+        color: var(--iarf-appearance-link) !important;
+    }
+    .iarf-universal-action-menu-close {
+        color: var(--iarf-appearance-muted) !important;
+    }
+    :is(.iarf-universal-action-menu-close:hover, .iarf-universal-action-menu-close:focus-visible) {
+        background: var(--iarf-appearance-sunken) !important;
+        color: var(--iarf-appearance-link) !important;
+    }
+    :is(
+        .iarf-universal-action-button:focus-visible,
+        .iarf-universal-action-menu-close:focus-visible,
+        .iarf-universal-action-menu-item:focus-visible
+    ) {
+        outline-color: var(--iarf-appearance-focus) !important;
+    }
+
+    /* -- Chat header chrome: the header keeps its action fill, but the    */
+    /* -- layered white title/icons/flashes fail on the pale dark action,  */
+    /* -- so they move to on-action (same narrow correction as primary).   */
+    :is(
+        .quick-message-title,
+        .quick-message-header-icon,
+        .quick-message-header-button-icon,
+        .quick-message-back-button-icon
+    ) {
+        color: var(--iarf-appearance-on-action) !important;
+    }
+    :is(.quick-message-header-button, .quick-message-back-button) {
+        color: var(--iarf-appearance-on-action) !important;
+    }
+    :is(
+        .quick-message-header-button:hover,
+        .quick-message-header-button:focus-visible,
+        .quick-message-back-button:hover,
+        .quick-message-back-button:focus-visible
+    ) {
+        background-color: rgb(255 255 255 / 0.24) !important;
+        color: var(--iarf-appearance-on-action) !important;
+    }
+    .quick-message-new-button {
+        color: var(--iarf-appearance-on-action) !important;
+    }
+    .quick-message-launcher--closed .quick-message-launcher-icon {
+        color: var(--iarf-appearance-on-action) !important;
+    }
+
+    /* -- Messages widget header: the widget HeaderRow carries bg-primary   */
+    /* -- (dark action #9ecbff, a pale blue fill in dark mode). Per the     */
+    /* -- latest review it rests on the dark surface instead (with a calm */
+    /* -- token border separating it from the thread list), so title and  */
+    /* -- chrome re-home to text/muted with a calm sunken hover -- NOT the  */
+    /* -- on-action pairing above (which assumed the blue fill and loses    */
+    /* -- its meaning on a dark surface). The extra                        */
+    /* -- .quick-message-widget-header ancestor outranks the on-action      */
+    /* -- rules above at equal !important weight, and beats the             */
+    /* -- index.css text-white/white-80 washes and the bg-primary fill.     */
+    /* -- Intentional primary fills elsewhere (new-message button,          */
+    /* -- launcher, sent bubbles) are untouched.                            */
+    .quick-message-widget-header {
+        background-color: var(--iarf-appearance-surface) !important;
+        border-bottom: 1px solid var(--iarf-appearance-border) !important;
+    }
+    .quick-message-widget-header .iarf-ui-header-row__title {
+        color: var(--iarf-appearance-text) !important;
+    }
+    .quick-message-widget-header .quick-message-title {
+        color: var(--iarf-appearance-text) !important;
+    }
+    .quick-message-widget-header
+        :is(
+            .quick-message-header-icon,
+            .quick-message-header-button-icon,
+            .quick-message-back-button-icon
+        ) {
+        color: var(--iarf-appearance-muted) !important;
+    }
+    .quick-message-widget-header :is(.quick-message-header-button, .quick-message-back-button) {
+        background-color: transparent !important;
+        color: var(--iarf-appearance-muted) !important;
+    }
+    .quick-message-widget-header
+        :is(
+            .quick-message-header-button:hover,
+            .quick-message-header-button:focus-visible,
+            .quick-message-back-button:hover,
+            .quick-message-back-button:focus-visible
+        ) {
+        background-color: var(--iarf-appearance-sunken) !important;
+        color: var(--iarf-appearance-link) !important;
+    }
+
+    /* -- Message thread rows: faint selection wash for the active thread. */
+    .quick-message-thread.is-active {
+        background-color: var(--iarf-appearance-selection) !important;
+        border-left-color: var(--iarf-appearance-link) !important;
+    }
+
+    /* -- Full-page messages chrome: hardcoded light washes outside the    */
+    /* -- generic layer (header, titles, icon buttons). The search shell   */
+    /* -- itself is already converted by content.scss.                      */
+    .message-sidebar-header {
+        background-color: var(--iarf-appearance-surface) !important;
+        border-bottom-color: var(--iarf-appearance-border) !important;
+    }
+    .message-list-title {
+        color: var(--iarf-appearance-text) !important;
+    }
+    .message-sidebar-icon-button {
+        color: var(--iarf-appearance-muted) !important;
+    }
+    :is(.message-sidebar-icon-button:hover, .message-sidebar-icon-button:focus-visible) {
+        background-color: var(--iarf-appearance-selection) !important;
+        color: var(--iarf-appearance-link) !important;
+    }
+    .message-sidebar-icon-button--primary {
+        color: var(--iarf-appearance-on-action) !important;
+    }
+
+    /* -- Chat participant modal profile affordance: keep the fill/ink     */
+    /* -- correction on hover instead of white text on the pale action.    */
+    .chat-participant-profile:hover {
+        background-color: var(--iarf-appearance-action) !important;
+        color: var(--iarf-appearance-on-action) !important;
+    }
+
+    /* -- Chat participant modal profile affordance: keep the fill/ink     */
+    /* -- correction on hover instead of white text on the pale action.    */
+    .chat-participant-profile:hover {
+        background-color: var(--iarf-appearance-action) !important;
+        color: var(--iarf-appearance-on-action) !important;
+    }
+
+    /* -- Group topic latest-reply strip + flat reply context strip: pale  */
+    /* -- gray washes become a dark sunken surface with a muted/text pair.  */
+    :is(.topic-latest-strip, .activity-reply-context) {
+        background-color: var(--iarf-appearance-sunken) !important;
+        border-color: var(--iarf-appearance-border) !important;
+        color: var(--iarf-appearance-muted) !important;
+    }
+    :is(.topic-latest-strip .topic-latest-name, .activity-reply-context strong) {
+        color: var(--iarf-appearance-text) !important;
+    }
+    .topic-latest-strip img {
+        border-color: var(--iarf-appearance-border) !important;
+        background-color: var(--iarf-appearance-elevated) !important;
+    }
+    /* -- Latest-strip children: the Tailwind text utilities on the inner   */
+    /* -- div/spans resolve via the generic layer, but this hook-structural */
+    /* -- pair is the explicit winner (later layer, hook ancestor): every   */
+    /* -- non-name child rests on muted so CompactActivityCard and TopicList */
+    /* -- render identically, and the decorative reply glyph calms to muted */
+    /* -- instead of the literal gray-300 the generic layer preserves. The  */
+    /* -- name hook above keeps the text tone; no bare utilities targeted.  */
+    .topic-latest-strip :is(div, span):not(.topic-latest-name) {
+        color: var(--iarf-appearance-muted) !important;
+    }
+    .topic-latest-strip .iarf-icon {
+        color: var(--iarf-appearance-muted) !important;
+    }
+    .activity-reply-context button {
+        color: var(--iarf-appearance-link) !important;
+    }
+    :is(.activity-reply-context button:hover, .activity-reply-context button:focus-visible) {
+        color: var(--iarf-appearance-link-hover) !important;
+    }
+
+    /* -- Website post + library recommendation activity cards: headings    */
+    /* -- use the text tone, excerpts stay muted, cards rest on surface.    */
+    :is(.wp-post-activity-card, .library-recommendation-card) {
+        background-color: var(--iarf-appearance-surface) !important;
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    :is(.wp-post-activity-title, .library-recommendation-title) {
+        color: var(--iarf-appearance-text) !important;
+    }
+    :is(.wp-post-activity-title:hover, .library-recommendation-title:hover) {
+        color: var(--iarf-appearance-link) !important;
+    }
+    :is(.wp-post-activity-excerpt, .library-recommendation-excerpt) {
+        color: var(--iarf-appearance-muted) !important;
+    }
+    .library-recommendation-cta {
+        background-color: var(--iarf-appearance-sunken) !important;
+        border-color: var(--iarf-appearance-border) !important;
+        color: var(--iarf-appearance-muted) !important;
+    }
+    :is(.library-recommendation-cta:hover, .library-recommendation-cta:focus-visible) {
+        background-color: var(--iarf-appearance-action-hover) !important;
+        border-color: var(--iarf-appearance-action-hover) !important;
+        color: var(--iarf-appearance-on-action) !important;
+    }
+
+    /* -- Group meeting activity card: description uses the info wash with  */
+    /* -- a text tone. The date panel keeps its authored per-meeting-type   */
+    /* -- hue untouched (admin-configured type identity, also encoded in    */
+    /* -- the collection dot and detail-modal type label): no background,   */
+    /* -- shadow or filter override is applied there. The date/Zoom links   */
+    /* -- are authored white on that hue (white on the default #246FBD      */
+    /* -- measures 5.14:1; the dark on-action tone would drop to 3.09:1),   */
+    /* -- but the bare text-white utility loses to the generic link colour, */
+    /* -- so the foreground is restored explicitly below for resting,       */
+    /* -- hover and keyboard-focus states. QA must confirm computed color   */
+    /* -- resolves to white in the integrated fixture; no browser proof is  */
+    /* -- claimed from source alone.                                        */
+    .meeting-activity-card {
+        background-color: var(--iarf-appearance-surface) !important;
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    .meeting-activity-title {
+        color: var(--iarf-appearance-text) !important;
+    }
+    :is(.meeting-activity-title:hover, .meeting-activity-title:focus-visible) {
+        color: var(--iarf-appearance-link) !important;
+    }
+    .meeting-activity-description {
+        background-color: var(--iarf-appearance-info-surface) !important;
+        border-color: var(--iarf-appearance-border) !important;
+        color: var(--iarf-appearance-text) !important;
+    }
+    .meeting-activity-documents {
+        background-color: var(--iarf-appearance-sunken) !important;
+    }
+    :is(.meeting-activity-document-link:hover, .meeting-activity-document-link:focus-visible) {
+        background-color: var(--iarf-appearance-elevated) !important;
+    }
+    :is(.meeting-activity-date-link, .meeting-activity-zoom-link) {
+        color: #ffffff !important;
+    }
+    :is(
+        .meeting-activity-date-link:hover,
+        .meeting-activity-date-link:focus-visible,
+        .meeting-activity-zoom-link:hover,
+        .meeting-activity-zoom-link:focus-visible
+    ) {
+        color: #ffffff !important;
+    }
+
+    /* -- Group event cards (GroupEvents card view): title/meta follow the */
+    /* -- text/muted pair; the white date badge, copy button and fallback   */
+    /* -- art use surface/sunken; the featured pill uses the warning pair;  */
+    /* -- dark-blue primary accents lift to the link tone. Cover photos     */
+    /* -- keep their content treatment (never filtered).                    */
+    .event-card {
+        background-color: var(--iarf-appearance-surface) !important;
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    .event-card-title {
+        color: var(--iarf-appearance-text) !important;
+    }
+    :is(.event-card-title:hover, .event-card-title:focus-visible) {
+        color: var(--iarf-appearance-link) !important;
+    }
+    .event-card-meta {
+        color: var(--iarf-appearance-muted) !important;
+    }
+    .event-card-accent {
+        color: var(--iarf-appearance-link) !important;
+    }
+    :is(.event-card-date-badge, .event-card-copy-button) {
+        background-color: var(--iarf-appearance-surface) !important;
+        border-color: var(--iarf-appearance-border) !important;
+        color: var(--iarf-appearance-muted) !important;
+    }
+    .event-card-date-day {
+        color: var(--iarf-appearance-text) !important;
+    }
+    :is(.event-card-copy-button:hover, .event-card-copy-button:focus-visible) {
+        background-color: var(--iarf-appearance-selection) !important;
+        border-color: var(--iarf-appearance-link) !important;
+        color: var(--iarf-appearance-link) !important;
+    }
+    .event-card-featured {
+        background-color: var(--iarf-appearance-warning-surface) !important;
+        border-color: var(--iarf-appearance-border) !important;
+        color: var(--iarf-appearance-warning) !important;
+    }
+    .event-card-media-fallback {
+        background-color: var(--iarf-appearance-sunken) !important;
+        color: var(--iarf-appearance-muted) !important;
+    }
+    .event-card-footnote {
+        background-color: var(--iarf-appearance-info-surface) !important;
+        border-color: var(--iarf-appearance-border) !important;
+        color: var(--iarf-appearance-link) !important;
+    }
+
+    /* -- People directory cards: footer rests on sunken, avatar whites    */
+    /* -- move to surface so rings/borders stop flashing bright in dark.    */
+    .member-directory-card {
+        background-color: var(--iarf-appearance-surface) !important;
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    .member-directory-footer {
+        background-color: var(--iarf-appearance-sunken) !important;
+        border-top-color: var(--iarf-appearance-border) !important;
+    }
+    .member-directory-footer a {
+        color: var(--iarf-appearance-muted) !important;
+    }
+    :is(.member-directory-footer a:hover, .member-directory-footer a:focus-visible) {
+        color: var(--iarf-appearance-link) !important;
+    }
+    .member-directory-card img {
+        border-color: var(--iarf-appearance-surface) !important;
+        background-color: var(--iarf-appearance-surface) !important;
+    }
+    .avatar-status-dot {
+        --tw-ring-color: var(--iarf-appearance-surface) !important;
+    }
+
+    /* -- Task board activity card: literal light utilities stay pale in dark.
+   Scoped to the stable data hook so LMS/calendar utilities sharing the
+   same Tailwind classes are untouched. Outer rests on elevated, preview
+   and history wells on sunken, chips on status surfaces. */
+    [data-pandatask-board-card] {
+        background-color: var(--iarf-appearance-elevated) !important;
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    [data-pandatask-board-card]:hover {
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    [data-pandatask-board-card] :is(.text-gray-900) {
+        color: var(--iarf-appearance-text) !important;
+    }
+    [data-pandatask-board-card] :is(.text-primary) {
+        color: var(--iarf-appearance-link) !important;
+    }
+    [data-pandatask-board-card] :is(.text-gray-700, .text-gray-600) {
+        color: var(--iarf-appearance-text) !important;
+    }
+    [data-pandatask-board-card] :is(.text-gray-500, .text-gray-400) {
+        color: var(--iarf-appearance-muted) !important;
+    }
+    [data-pandatask-board-card] :is(.bg-primary.text-white, .bg-primary .text-white) {
+        background-color: var(--iarf-appearance-action) !important;
+        color: var(--iarf-appearance-on-action) !important;
+    }
+    [data-pandatask-board-card] :is(.border-gray-200, .border-gray-100, .divide-gray-100) {
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    [data-pandatask-board-card] :is(.bg-gray-50, .bg-gray-50\/60, .bg-gray-50\/70, .bg-white) {
+        background-color: var(--iarf-appearance-sunken) !important;
+    }
+    [data-pandatask-board-card] :is(.bg-red-50) {
+        background-color: var(--iarf-appearance-danger-surface) !important;
+        border-color: var(--iarf-appearance-border) !important;
+        color: var(--iarf-appearance-danger) !important;
+    }
+    [data-pandatask-board-card] :is(.bg-amber-50) {
+        background-color: var(--iarf-appearance-warning-surface) !important;
+        border-color: var(--iarf-appearance-border) !important;
+        color: var(--iarf-appearance-warning) !important;
+    }
+    [data-pandatask-board-card] :is(.text-red-700) {
+        color: var(--iarf-appearance-danger) !important;
+    }
+    [data-pandatask-board-card] :is(.text-amber-700) {
+        color: var(--iarf-appearance-warning) !important;
+    }
+}

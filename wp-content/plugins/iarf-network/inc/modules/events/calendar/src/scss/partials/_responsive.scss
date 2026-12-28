@@ -1,0 +1,272 @@
+/* Responsive Design */
+@media (max-width: 768px) {
+    .iarf-cal-action-display-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .iarf-cal-action-buttons {
+        justify-content: center;
+    }
+
+    .iarf-cal-display-selector {
+        justify-content: center;
+    }
+
+    .iarf-cal-filter-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .iarf-cal-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .iarf-cal-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .iarf-cal-card {
+        min-height: auto; /* Allow height to be determined by content on mobile */
+    }
+
+    .iarf-cal-calendar-grid {
+        font-size: 12px;
+    }
+
+    .iarf-cal-day {
+        min-height: 80px;
+    }
+
+    #iarf-cal-taxonomy-modal {
+        padding: 16px 10px;
+    }
+
+    .iarf-cal-taxonomy-modal-content {
+        width: calc(100vw - 20px);
+        max-height: calc(100vh - 32px);
+    }
+
+    .iarf-cal-taxonomy-modal-header {
+        padding: 20px 20px 14px;
+    }
+
+    .iarf-cal-taxonomy-modal-content .iarf-cal-modal-title {
+        font-size: 19px;
+        padding-right: 36px;
+    }
+
+    .iarf-cal-tabs {
+        padding: 12px 16px 0;
+    }
+
+    .iarf-cal-tab {
+        flex: 1;
+        justify-content: center;
+        padding: 11px 10px 12px;
+    }
+
+    .iarf-cal-tab-content {
+        padding: 20px 16px;
+    }
+
+    .iarf-cal-add-taxonomy-form {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    #iarf-cal-organisers-tab .iarf-cal-add-taxonomy-form {
+        grid-template-columns: 1fr;
+    }
+
+    .iarf-cal-add-taxonomy-form input,
+    .iarf-cal-add-taxonomy-form select {
+        width: 100%;
+    }
+
+    /* List View Mobile Overrides */
+    .iarf-cal-list-item {
+        flex-direction: column; /* Stack top to bottom */
+        align-items: stretch;
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .iarf-cal-list-date-block {
+        border-right: none;
+        padding-right: 0;
+        padding-top: 0;
+        flex-direction: row; /* Horizontal date on mobile */
+        justify-content: flex-start;
+        align-items: baseline;
+        gap: 8px;
+
+        .month { font-size: 14px; }
+        .day { font-size: 18px; font-weight: bold; }
+    }
+
+    /* Hide the image thumbnail entirely on mobile to save vertical space */
+    .iarf-cal-list-thumb {
+        display: none;
+    }
+
+    .iarf-cal-list-title {
+        white-space: normal; /* Let the title wrap on mobile screens */
+    }
+
+    .iarf-cal-list-actions {
+        align-self: stretch;
+        justify-content: space-between; /* Space out buttons and icons */
+        border-top: 1px solid var(--color-border);
+        padding-top: 12px;
+        flex-wrap: wrap;
+    }
+
+    .iarf-cal-list-icon-actions {
+        margin-left: auto; /* Push the action icons to the right edge */
+    }
+
+    .iarf-cal-radio-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .iarf-cal-form-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .iarf-cal-submit-btn,
+    .iarf-cal-cancel-btn {
+        justify-content: center;
+    }
+
+    .iarf-cal-hero-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .iarf-cal-individual-event {
+        max-width: 100%;
+    }
+    .iarf-cal-detail-hero {
+        height: 360px;
+        min-height: 340px;
+    }
+    .iarf-cal-detail-hero-cover-details {
+        inset: 0;
+        width: auto;
+        min-width: 0;
+        max-height: none;
+        padding: 12px clamp(118px, 46%, 230px) 68px 16px;
+        gap: 9px;
+        overflow: auto;
+        background: linear-gradient(90deg, rgba(18, 29, 42, 0.76) 0%, rgba(18, 29, 42, 0.66) 20%, rgba(18, 29, 42, 0.5) 38%, rgba(18, 29, 42, 0.3) 56%, rgba(18, 29, 42, 0.13) 72%, rgba(18, 29, 42, 0.05) 84%, rgba(18, 29, 42, 0) 100%);
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .iarf-cal-cover-detail-item {
+        gap: 2px;
+    }
+    .iarf-cal-cover-detail-label {
+        font-size: 0.62rem;
+    }
+    .iarf-cal-cover-detail-value {
+        font-size: 0.82rem;
+        line-height: 1.25;
+    }
+    .iarf-cal-cover-date-ribbon {
+        top: 10px;
+        right: 10px;
+        min-width: 72px;
+        max-width: 118px;
+        padding: 8px 10px 12px;
+    }
+    .iarf-cal-cover-date-ribbon .date-day {
+        font-size: 1.25rem;
+    }
+    .iarf-cal-cover-date-ribbon .date-month,
+    .iarf-cal-cover-date-ribbon .date-time,
+    .iarf-cal-cover-date-ribbon .date-zone {
+        font-size: 0.66rem;
+    }
+    .iarf-cal-cover-date-ribbon.is-range {
+        min-width: 112px;
+    }
+    .iarf-cal-cover-date-ribbon.is-range .date-day {
+        font-size: 1.08rem;
+    }
+    .iarf-cal-detail-hero-wrapper.has-date-range-ribbon .iarf-cal-detail-hero-cover-details {
+        width: min(50%, 210px);
+    }
+    .iarf-cal-detail-hero-title {
+        font-size: 1.5rem;
+        min-width: 0;
+    }
+
+    .iarf-cal-detail-intro {
+        padding-top: 24px;
+    }
+
+    .iarf-cal-cover-position-controls {
+        right: 8px;
+        top: 8px;
+        max-width: calc(100% - 16px);
+        flex-wrap: wrap;
+    }
+    .iarf-cal-detail-hero-wrapper.has-date-ribbon .iarf-cal-cover-position-controls,
+    .iarf-cal-detail-hero-wrapper.has-date-range-ribbon .iarf-cal-cover-position-controls {
+        top: 10px;
+        left: 10px;
+        right: auto;
+        max-width: calc(100% - 148px);
+        flex-wrap: wrap;
+    }
+
+    .iarf-cal-event-details {
+        .iarf-cal-detail-header-actions {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .iarf-cal-detail-hero-actions {
+            right: 10px;
+            bottom: 10px;
+            left: 10px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 8px;
+
+            .iarf-cal-action-btn {
+                padding: 8px 12px;
+                min-width: 40px;
+                flex-grow: 0;
+                flex-basis: auto;
+
+                .iarf-cal-btn-text {
+                    display: none;
+                }
+            }
+        }
+
+        .iarf-cal-contact-profile {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .iarf-cal-contact-avatar {
+            margin-right: 0;
+            margin-bottom: 15px;
+
+            img {
+                width: 100px !important;
+                height: 100px !important;
+                max-width: 100px !important;
+            }
+        }
+    }
+}

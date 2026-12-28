@@ -1,0 +1,92 @@
+{
+  "form": "member notification preferences (members/me/notifications): the top-level calls the app makes; nested group and course values are checked by the service",
+  "method": "POST",
+  "route": "/iarf/v1/members/me/notifications",
+  "cases": [
+    {
+      "name": "network digest set to weekly",
+      "body": {
+        "network_digest_frequency": "weekly"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "comment view set to threaded",
+      "body": {
+        "comment_view_mode": "threaded"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "course notification set",
+      "body": {
+        "courses": {
+          "12": "immediate"
+        }
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "group email set to inherit",
+      "body": {
+        "groups": {
+          "7": {
+            "email_frequency": "inherit"
+          }
+        }
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "group push set to inherit",
+      "body": {
+        "groups": {
+          "7": {
+            "push_enabled": null
+          }
+        }
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "digest frequency outside the list",
+      "body": {
+        "network_digest_frequency": "monthly"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "comment view outside the list",
+      "body": {
+        "comment_view_mode": "tree"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "push enabled sent as null at the top",
+      "body": {
+        "push_enabled": null
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    }
+  ]
+}

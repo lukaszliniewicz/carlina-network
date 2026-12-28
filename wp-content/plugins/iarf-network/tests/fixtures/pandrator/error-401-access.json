@@ -1,0 +1,22 @@
+{
+  "name": "error-401-access",
+  "recorded_from": "Hand-written: a Cloudflare Access 401 in front of Pandrator (HTML, not Pandrator's error JSON).",
+  "note": "hand-written: not a Pandrator response",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/translation-projects/2c5d6c49-b8f3-4670-8d4e-fbfa2d483ee2",
+    "headers": {
+      "Authorization": "<redacted>",
+      "Accept": "application/json"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "Content-Type": "text/html; charset=UTF-8",
+      "Server": "cloudflare"
+    },
+    "body": "<!DOCTYPE html><title>401 Authorization Required</title><h1>401 Authorization Required</h1>\n"
+  }
+}

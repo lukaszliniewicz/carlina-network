@@ -1,0 +1,497 @@
+/* Catalogue calendar. Owns its colour roles through the appearance tokens, with
+   light fallbacks for a host without them; no literal Tailwind colours. */
+.iarf-network .catalogue-calendar {
+    --cc-surface: var(--iarf-appearance-surface, #ffffff);
+    --cc-sunken: var(--iarf-appearance-sunken, #f8fafc);
+    --cc-border: var(--iarf-appearance-border, #e5e7eb);
+    --cc-text: var(--iarf-appearance-text, #111827);
+    --cc-muted: var(--iarf-appearance-muted, #6b7280);
+    --cc-link: var(--iarf-appearance-link, #1d5fa8);
+    --cc-selection: var(--iarf-appearance-selection, #e8f0fb);
+    --cc-selection-text: var(--iarf-appearance-selection-text, #12406f);
+    --cc-action: var(--iarf-appearance-action, #1d5fa8);
+    --cc-on-action: var(--iarf-appearance-on-action, #ffffff);
+    --cc-accent-course: var(--iarf-appearance-action, #1d5fa8);
+    --cc-accent-webinar: var(--iarf-appearance-info, #0f766e);
+    --cc-accent-series: var(--iarf-appearance-success, #4d7c0f);
+    --cc-accent-event: var(--iarf-appearance-warning, #b45309);
+    min-width: 0;
+    color: var(--cc-text);
+}
+
+/* Toolbar: month steps on the left, layout and time zone on the right. */
+.iarf-network .catalogue-calendar-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.25rem;
+}
+.iarf-network .catalogue-calendar-nav,
+.iarf-network .catalogue-calendar-controls,
+.iarf-network .catalogue-calendar-views,
+.iarf-network .catalogue-calendar-timezone,
+.iarf-network .catalogue-calendar-timezone-picker {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.iarf-network .catalogue-calendar-controls {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+.iarf-network .catalogue-calendar-title {
+    min-width: 11ch;
+    margin: 0;
+    color: var(--cc-text);
+    text-align: center;
+}
+.iarf-network .catalogue-calendar-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--cc-border);
+    border-radius: 999px;
+    background: var(--cc-surface);
+    color: var(--cc-text);
+}
+.iarf-network .catalogue-calendar-step:hover:not(:disabled) {
+    background: var(--cc-sunken);
+}
+.iarf-network .catalogue-calendar-step:disabled {
+    color: var(--cc-muted);
+    opacity: 0.45;
+    cursor: default;
+}
+.iarf-network .catalogue-calendar-today,
+.iarf-network .catalogue-calendar-empty button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0 0.875rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--cc-link);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+.iarf-network .catalogue-calendar-today:hover,
+.iarf-network .catalogue-calendar-empty button:hover {
+    background: var(--cc-selection);
+    color: var(--cc-selection-text);
+}
+.iarf-network .catalogue-calendar-views {
+    gap: 0;
+    padding: 0.1875rem;
+    border: 1px solid var(--cc-border);
+    border-radius: 0.625rem;
+    background: var(--cc-surface);
+}
+.iarf-network .catalogue-calendar-views button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.25rem;
+    padding: 0 0.75rem;
+    border: 0;
+    border-radius: 0.4375rem;
+    background: transparent;
+    color: var(--cc-muted);
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+.iarf-network .catalogue-calendar-views button[aria-pressed='true'] {
+    background: var(--cc-selection);
+    color: var(--cc-selection-text);
+}
+.iarf-network .catalogue-calendar-timezone {
+    color: var(--cc-muted);
+    font-size: 0.75rem;
+}
+.iarf-network .catalogue-calendar-timezone-label {
+    margin: 0;
+    white-space: nowrap;
+}
+.iarf-network .catalogue-calendar-timezone-input {
+    width: 14rem;
+    height: 2.5rem;
+    padding: 0.5rem 1.75rem 0.5rem 0.5rem;
+    border: 0;
+    border-radius: 0.375rem;
+    background: transparent;
+    color: var(--cc-text);
+    font-size: 0.75rem;
+    text-overflow: ellipsis;
+}
+.iarf-network .catalogue-calendar-timezone-input:hover {
+    background: var(--cc-sunken);
+}
+
+/* Month grid. */
+.iarf-network .catalogue-calendar-grid {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 1px solid var(--cc-border);
+    border-radius: 1rem;
+    background: var(--cc-surface);
+}
+.iarf-network .catalogue-calendar-grid th {
+    padding: 0.625rem 0.5rem;
+    border-bottom: 1px solid var(--cc-border);
+    background: var(--cc-sunken);
+    color: var(--cc-muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-align: left;
+    text-transform: uppercase;
+}
+.iarf-network .catalogue-calendar-grid td {
+    height: 7.25rem;
+    padding: 0.375rem;
+    border-right: 1px solid var(--cc-border);
+    border-bottom: 1px solid var(--cc-border);
+    vertical-align: top;
+}
+.iarf-network .catalogue-calendar-grid tr > td:last-child {
+    border-right: 0;
+}
+.iarf-network .catalogue-calendar-grid tbody tr:last-child > td {
+    border-bottom: 0;
+}
+.iarf-network .catalogue-calendar-blank {
+    background: var(--cc-sunken);
+}
+.iarf-network .catalogue-calendar-date {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.75rem;
+    height: 1.75rem;
+    margin-bottom: 0.25rem;
+    border-radius: 999px;
+    color: var(--cc-text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+.iarf-network .catalogue-calendar-day.is-past .catalogue-calendar-date {
+    color: var(--cc-muted);
+    font-weight: 400;
+}
+.iarf-network .catalogue-calendar-day.is-today .catalogue-calendar-date {
+    background: var(--cc-action);
+    color: var(--cc-on-action);
+}
+.iarf-network .catalogue-calendar-entries {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.iarf-network .catalogue-calendar-entry {
+    --cc-accent: var(--cc-accent-course);
+    display: block;
+    min-width: 0;
+    padding: 0.25rem 0.375rem 0.3125rem 0.5rem;
+    border-left: 3px solid var(--cc-accent);
+    border-radius: 0.375rem;
+    background: color-mix(in srgb, var(--cc-accent) 9%, var(--cc-surface));
+    color: var(--cc-text);
+    line-height: 1.25;
+    text-decoration: none;
+}
+.iarf-network .catalogue-calendar-entry.is-webinar {
+    --cc-accent: var(--cc-accent-webinar);
+}
+.iarf-network .catalogue-calendar-entry.is-series {
+    --cc-accent: var(--cc-accent-series);
+}
+.iarf-network .catalogue-calendar-entry.is-event {
+    --cc-accent: var(--cc-accent-event);
+}
+.iarf-network .catalogue-calendar-entry:hover {
+    background: color-mix(in srgb, var(--cc-accent) 17%, var(--cc-surface));
+}
+.iarf-network .catalogue-calendar-entry-time {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    color: var(--cc-muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+}
+.iarf-network .catalogue-calendar-more-times {
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    background: var(--cc-surface);
+    color: var(--cc-text);
+    font-size: 0.75rem;
+}
+.iarf-network .catalogue-calendar-entry-title {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 0.75rem;
+    font-weight: 600;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+}
+.iarf-network .catalogue-calendar-overflow {
+    margin-top: 0.25rem;
+    padding: 0.125rem 0.25rem;
+    border: 0;
+    background: transparent;
+    color: var(--cc-link);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+.iarf-network .catalogue-calendar-overflow:hover {
+    text-decoration: underline;
+}
+
+/* List: one card per session per day. */
+.iarf-network .catalogue-calendar-list,
+.iarf-network .catalogue-calendar-list ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.iarf-network .catalogue-calendar-list-day + .catalogue-calendar-list-day {
+    margin-top: 1.75rem;
+}
+.iarf-network .catalogue-calendar-list-date {
+    margin: 0 0 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--cc-border);
+    color: var(--cc-text);
+}
+.iarf-network .catalogue-calendar-list-date > [tabindex] {
+    scroll-margin-top: 6rem;
+}
+/* The day heading takes focus so screen readers land on it; after a click it is not a control
+   and needs no ring. Keyboard users still get one (:focus-visible). */
+.iarf-network .catalogue-calendar-list-date > [tabindex]:focus:not(:focus-visible) {
+    outline: none;
+}
+.iarf-network .catalogue-calendar-list-day > ul {
+    display: grid;
+    gap: 0.75rem;
+}
+.iarf-network .catalogue-calendar-card {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr) auto;
+    gap: 1rem 1.25rem;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--cc-border);
+    border-radius: 0.875rem;
+    background: var(--cc-surface);
+}
+.iarf-network .catalogue-calendar-card-when {
+    align-self: stretch;
+    padding-right: 1.25rem;
+    border-right: 1px solid var(--cc-border);
+}
+.iarf-network .catalogue-calendar-card-when li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+    color: var(--cc-text);
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    line-height: 1.5;
+}
+.iarf-network .catalogue-calendar-slot-title {
+    color: var(--cc-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+.iarf-network .catalogue-calendar-zone {
+    margin: 0.25rem 0 0;
+    color: var(--cc-muted);
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+.iarf-network .catalogue-calendar-card-course {
+    margin: 0;
+    color: var(--cc-muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.iarf-network .catalogue-calendar-card-title {
+    margin: 0.125rem 0 0;
+}
+.iarf-network .catalogue-calendar-card-title a {
+    color: var(--cc-text);
+    text-decoration: none;
+}
+.iarf-network .catalogue-calendar-card-title a:hover {
+    color: var(--cc-link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+.iarf-network .catalogue-calendar-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 0.5rem 0 0;
+}
+.iarf-network .catalogue-calendar-card-meta span {
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--cc-border);
+    border-radius: 999px;
+    color: var(--cc-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.iarf-network .catalogue-calendar-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0 0.875rem;
+    border: 1px solid var(--cc-border);
+    border-radius: 0.5rem;
+    background: var(--cc-surface);
+    color: var(--cc-text);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.iarf-network .catalogue-calendar-add:hover:not(:disabled) {
+    background: var(--cc-sunken);
+}
+
+/* Empty month. */
+.iarf-network .catalogue-calendar-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 3.5rem 1.25rem;
+    border: 2px dashed var(--cc-border);
+    border-radius: 1rem;
+    background: var(--cc-sunken);
+    color: var(--cc-text);
+    text-align: center;
+}
+.iarf-network .catalogue-calendar-empty p {
+    margin: 0;
+}
+.iarf-network .catalogue-calendar-muted {
+    color: var(--cc-muted);
+    font-size: 0.875rem;
+}
+
+/* Phone: a compact month of dots above the list. */
+.iarf-network .catalogue-calendar-strip {
+    margin-bottom: 1.25rem;
+    padding: 0.75rem;
+    border: 1px solid var(--cc-border);
+    border-radius: 1rem;
+    background: var(--cc-surface);
+}
+.iarf-network .catalogue-calendar-strip-weekdays,
+.iarf-network .catalogue-calendar-strip-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    text-align: center;
+}
+.iarf-network .catalogue-calendar-strip-weekdays {
+    margin-bottom: 0.25rem;
+    color: var(--cc-muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.iarf-network .catalogue-calendar-strip-days > * {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.75rem;
+    color: var(--cc-muted);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+}
+.iarf-network .catalogue-calendar-strip-days > .has-sessions {
+    border-radius: 0.5rem;
+    color: var(--cc-text);
+    font-weight: 700;
+}
+.iarf-network .catalogue-calendar-strip-days > .has-sessions::after {
+    position: absolute;
+    bottom: 0.375rem;
+    left: 50%;
+    width: 0.3125rem;
+    height: 0.3125rem;
+    border-radius: 999px;
+    background: var(--cc-action);
+    content: '';
+    transform: translateX(-50%);
+}
+.iarf-network .catalogue-calendar-strip-days > .has-sessions:hover {
+    background: var(--cc-selection);
+}
+.iarf-network .catalogue-calendar-strip-days > .is-today {
+    box-shadow: inset 0 0 0 1.5px var(--cc-action);
+    border-radius: 0.5rem;
+}
+
+@media (max-width: 1023px) {
+    .iarf-network .catalogue-calendar-grid td {
+        height: 6.25rem;
+        padding: 0.25rem;
+    }
+    .iarf-network .catalogue-calendar-entry-title {
+        -webkit-line-clamp: 1;
+    }
+}
+@media (max-width: 639px) {
+    .iarf-network .catalogue-calendar-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .iarf-network .catalogue-calendar-nav {
+        justify-content: space-between;
+    }
+    .iarf-network .catalogue-calendar-title {
+        flex: 1;
+    }
+    .iarf-network .catalogue-calendar-timezone-input {
+        width: 100%;
+    }
+    .iarf-network .catalogue-calendar-timezone,
+    .iarf-network .catalogue-calendar-timezone-picker {
+        flex: 1;
+        min-width: 0;
+    }
+    .iarf-network .catalogue-calendar-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
+        padding: 1rem;
+    }
+    .iarf-network .catalogue-calendar-card-when {
+        padding: 0 0 0.75rem;
+        border-right: 0;
+        border-bottom: 1px solid var(--cc-border);
+    }
+    .iarf-network .catalogue-calendar-add {
+        justify-content: center;
+        width: 100%;
+    }
+}

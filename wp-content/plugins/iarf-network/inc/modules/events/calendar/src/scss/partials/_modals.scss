@@ -1,0 +1,1541 @@
+/* Filter Modals */
+.iarf-cal-checkbox-group {
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid var(--color-border);
+    padding: 15px;
+    background: var(--color-white);
+    margin: 0;
+}
+
+.iarf-cal-checkbox-section {
+    margin-bottom: 20px;
+}
+
+.iarf-cal-checkbox-section h4 {
+    margin: 0 0 10px 0;
+    color: var(--color-text);
+    font-size: 16px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.iarf-cal-checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 5px;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 0;
+    border-radius: 0;
+}
+
+.iarf-cal-checkbox-item input[type="checkbox"] {
+    margin: 0;
+    padding: 0;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: var(--color-primary);
+}
+
+.iarf-cal-checkbox-item:hover {
+    background: var(--color-bg-alt);
+}
+
+.iarf-cal-collapsible-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding: 5px 0;
+}
+
+.iarf-cal-collapsible-header label {
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+.iarf-cal-link-btn {
+    background: none;
+    border: none;
+    color: var(--color-link);
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+    font-size: inherit;
+    font-family: inherit;
+    font-weight: bold;
+}
+
+.iarf-cal-link-btn:hover {
+    color: var(--color-link-hover);
+    text-decoration: none;
+}
+
+.iarf-cal-toggle-collapse-icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    transition: transform 0.2s ease-in-out;
+}
+
+.iarf-cal-toggle-collapse-icon::before {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 900;
+    content: "⌄";
+    font-size: 14px;
+    color: var(--color-text-muted);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: content 0.2s ease-in-out;
+}
+
+.iarf-cal-collapsible-header[aria-expanded="true"] .iarf-cal-toggle-collapse-icon::before {
+    content: "\f077";
+}
+
+.iarf-cal-select-all-actions {
+    text-align: right;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.iarf-cal-collapsible-content {
+    padding: 15px;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-alt);
+    margin-top: 8px;
+}
+
+/* Modal */
+.iarf-cal-modal:focus {
+    outline: none;
+}
+
+.iarf-cal-modal {
+    display: none;
+    position: fixed;
+    z-index: 150000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    align-items: center;
+    justify-content: center;
+}
+
+#iarf-cal-notification-modal,
+#iarf-cal-share-modal,
+#iarf-cal-login-required-modal,
+#iarf-cal-timezone-modal {
+    z-index: 150010;
+}
+
+.iarf-cal-modal-content {
+    background-color: var(--color-white);
+    margin: 20px;
+    padding: 30px;
+    border: 1px solid var(--color-border);
+    width: 90%;
+    max-width: 800px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    border-radius: 0;
+    position: relative;
+}
+
+/* Large Modal for Vertical Tabs */
+.iarf-cal-modal-content.iarf-cal-modal-large {
+    max-width: 1000px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh; /* Constrain to viewport */
+    overflow: hidden; /* Prevent modal body from scrolling */
+}
+
+.iarf-cal-modal-large .iarf-cal-modal-title {
+    padding: 20px 30px;
+    margin: 0;
+    background: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    flex-shrink: 0; /* Prevent squishing */
+}
+
+.iarf-cal-modal-large .iarf-cal-modal-close {
+    top: 20px;
+    right: 30px;
+    z-index: 20;
+}
+
+.iarf-cal-modal-content .wp-editor-wrap {
+    border: none;
+}
+
+.iarf-cal-modal-content .wp-editor-container {
+    border-top: 1px solid var(--color-border);
+}
+
+.iarf-cal-modal-content .mce-tinymce {
+    display: block;
+}
+
+.iarf-cal-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    color: var(--color-text-muted);
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.iarf-cal-modal-close:hover {
+    color: #000;
+}
+
+.iarf-cal-pre-title {
+    font-size: 12px;
+    color: #666;
+    text-transform: uppercase;
+    margin: 0 0 8px 0;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.iarf-cal-modal-title {
+    color: var(--color-text);
+    margin: 0 0 20px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.iarf-cal-form-notice {
+    background: var(--color-primary-subtle);
+    border: 1px solid var(--color-primary-light);
+    border-left: 4px solid var(--color-primary);
+    padding: 12px 15px;
+    font-size: 13px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.iarf-cal-form-notice i {
+    color: var(--color-primary);
+    font-size: 16px;
+}
+
+/* Form Elements */
+.iarf-cal-modal .iarf-cal-form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.iarf-cal-modal .iarf-cal-form-group:focus-within,
+.iarf-cal-modal .iarf-cal-form-group.has-suggestions {
+    z-index: 10000;
+}
+
+.iarf-cal-modal .iarf-cal-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--color-text);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.iarf-cal-modal .iarf-cal-form-group label.iarf-cal-toggle-label {
+    display: inline-flex;
+    align-items: center;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.iarf-cal-optional {
+    font-weight: normal;
+    color: #888;
+    font-size: 0.9em;
+    margin-left: 5px;
+}
+
+.iarf-cal-modal .iarf-cal-form-group input[type="text"],
+.iarf-cal-modal .iarf-cal-form-group input[type="email"],
+.iarf-cal-modal .iarf-cal-form-group input[type="url"],
+.iarf-cal-modal .iarf-cal-form-group input[type="datetime-local"],
+.iarf-cal-modal .iarf-cal-form-group input[type="date"],
+.iarf-cal-modal .iarf-cal-form-group input[type="search"],
+.iarf-cal-modal .iarf-cal-form-group input[type="number"],
+.iarf-cal-modal .iarf-cal-form-group textarea,
+.iarf-cal-modal .iarf-cal-form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    background: var(--color-white);
+    color: var(--color-text);
+    font-size: 14px;
+    line-height: 1.4;
+    font-family: inherit;
+    border-radius: 0;
+    margin: 0;
+    box-shadow: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.iarf-cal-modal .iarf-cal-form-group input[type="text"]:focus,
+.iarf-cal-modal .iarf-cal-form-group input[type="email"]:focus,
+.iarf-cal-modal .iarf-cal-form-group input[type="url"]:focus,
+.iarf-cal-modal .iarf-cal-form-group input[type="datetime-local"]:focus,
+.iarf-cal-modal .iarf-cal-form-group input[type="date"]:focus,
+.iarf-cal-modal .iarf-cal-form-group input[type="search"]:focus,
+.iarf-cal-modal .iarf-cal-form-group input[type="number"]:focus,
+.iarf-cal-modal .iarf-cal-form-group textarea:focus,
+.iarf-cal-modal .iarf-cal-form-group select:focus {
+    outline: 0;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px var(--color-primary-subtle);
+}
+
+.iarf-cal-modal .iarf-cal-form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.iarf-cal-modal .iarf-cal-form-group select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%236c757d'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    padding-right: 40px;
+}
+
+.iarf-cal-modal .iarf-cal-form-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0 8px 0 0;
+    cursor: pointer;
+    accent-color: var(--color-primary);
+    vertical-align: middle;
+}
+
+.iarf-cal-modal .iarf-cal-form-group input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    margin: 0 8px 0 0;
+    cursor: pointer;
+    accent-color: var(--color-primary);
+    vertical-align: middle;
+}
+
+.iarf-cal-modal .iarf-cal-form-group input[type="hidden"] {
+    display: none;
+}
+
+.iarf-cal-modal .iarf-cal-form-group small {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    color: #666;
+    line-height: 1.3;
+}
+
+.iarf-cal-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 0;
+}
+
+.iarf-cal-radio-group {
+    display: flex;
+    gap: 20px;
+    margin-top: 5px;
+}
+
+.iarf-cal-radio-group label {
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.iarf-cal-radio-group input[type="radio"] {
+    margin: 0;
+}
+
+/* Format Selector Cards */
+.iarf-cal-format-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.iarf-cal-format-selector label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-alt);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.iarf-cal-format-selector label:hover {
+    border-color: var(--color-primary);
+    background: var(--color-white);
+}
+
+.iarf-cal-format-selector label:has(input:checked) {
+    border-color: var(--color-primary);
+    background: var(--color-primary-subtle);
+    box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.iarf-cal-format-selector input[type="radio"] {
+    margin-bottom: 10px;
+}
+
+.iarf-cal-format-selector strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--color-text);
+}
+
+.iarf-cal-format-selector span {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    line-height: 1.4;
+}
+
+/* Sub Panels */
+.iarf-cal-sub-panel {
+    background: #f8f9fa;
+    padding: 20px;
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-primary);
+    margin-bottom: 20px;
+}
+
+.iarf-cal-sub-panel .iarf-cal-form-group:last-child {
+    margin-bottom: 0;
+}
+
+.iarf-cal-form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+}
+
+.iarf-cal-submit-btn {
+    background: var(--color-primary);
+    color: var(--color-text-on-primary);
+    border: 1px solid var(--color-primary);
+    padding: 12px 24px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, opacity 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 0;
+    margin: 0;
+    font-family: inherit;
+    line-height: 1;
+}
+
+.iarf-cal-cancel-btn {
+    background: var(--color-bg-alt);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    padding: 12px 24px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 0;
+    margin: 0;
+    font-family: inherit;
+    line-height: 1;
+}
+
+.iarf-cal-submit-btn:hover {
+    background: var(--color-primary-light);
+    border-color: var(--color-primary-light);
+    color: var(--color-text-on-primary);
+}
+
+.iarf-cal-cancel-btn:hover {
+    background-color: var(--color-primary-subtle);
+    border-color: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.iarf-cal-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.iarf-cal-submit-btn:disabled:hover {
+    background: white;
+    color: #384D68;
+}
+
+.iarf-cal-submit-btn i,
+.iarf-cal-cancel-btn i {
+    font-size: 14px;
+}
+
+/* Media button */
+.iarf-cal-media-btn {
+    background: var(--color-bg-alt);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    padding: 10px 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 0;
+    font-family: inherit;
+}
+
+.iarf-cal-media-btn:hover {
+    background-color: var(--color-primary-subtle);
+    border-color: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.iarf-cal-media-btn i {
+    font-size: 14px;
+}
+
+#iarf-cal-image-preview,
+#iarf-cal-video-preview {
+    margin-top: 10px;
+}
+
+#iarf-cal-image-preview img {
+    max-width: 200px;
+    height: auto;
+    border: 1px solid #384D68;
+}
+
+#iarf-cal-organiser-select {
+    min-height: 112px;
+    padding: 8px;
+}
+
+#iarf-cal-organiser-select option {
+    padding: 6px 8px;
+}
+
+#iarf-cal-organiser-input {
+    margin-top: 8px;
+}
+
+/* User autocomplete */
+.iarf-cal-user-search-container {
+    position: relative;
+}
+
+.iarf-cal-user-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-top: none;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+}
+
+.iarf-cal-user-suggestion {
+    padding: 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    margin: 0;
+}
+
+.iarf-cal-user-suggestion:hover {
+    background: var(--color-bg-alt);
+}
+
+.iarf-cal-user-suggestion:last-child {
+    border-bottom: none;
+}
+
+/* Country autocomplete */
+.iarf-cal-country-container {
+    position: relative;
+}
+
+.iarf-cal-country-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-top: none;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+}
+
+.iarf-cal-country-suggestion {
+    padding: 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    margin: 0;
+}
+
+.iarf-cal-country-suggestion:hover {
+    background: var(--color-bg-alt);
+}
+
+.iarf-cal-country-suggestion:last-child {
+    border-bottom: none;
+}
+
+/* Timezone Modal */
+#iarf-cal-timezone-modal .iarf-cal-modal-content {
+    max-width: 400px;
+}
+#iarf-cal-timezone-modal .iarf-cal-timezone-modal-body {
+    display: flex;
+    flex-direction: column;
+    max-height: 60vh;
+}
+#iarf-cal-timezone-modal #iarf-cal-timezone-search {
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    font-size: 14px;
+    font-family: inherit;
+    box-sizing: border-box;
+    width: 100%;
+    margin-bottom: 10px;
+}
+#iarf-cal-timezone-modal #iarf-cal-timezone-search:focus {
+    outline: 0;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px var(--color-primary-subtle);
+}
+#iarf-cal-timezone-modal .iarf-cal-timezone-options {
+    overflow-y: auto;
+    flex: 1;
+    border: 1px solid #ddd;
+}
+#iarf-cal-timezone-modal .iarf-cal-timezone-option {
+    padding: 10px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#iarf-cal-timezone-option:hover {
+    background: var(--color-bg-alt);
+}
+
+/* Timezone autocomplete */
+.iarf-cal-timezone-container {
+    position: relative;
+}
+
+.iarf-cal-timezone-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-top: none;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1001;
+    display: none;
+}
+
+.iarf-cal-timezone-suggestion {
+    padding: 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    margin: 0;
+}
+
+.iarf-cal-timezone-suggestion:hover {
+    background: var(--color-bg-alt);
+}
+
+.iarf-cal-timezone-suggestion:last-child {
+    border-bottom: none;
+}
+
+/* Animation for modal */
+.iarf-cal-modal {
+    animation: fadeIn 0.3s ease;
+}
+
+.iarf-cal-modal-content {
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Taxonomy Management */
+.iarf-cal-filter-modal-content {
+    max-width: 640px;
+}
+
+#iarf-cal-taxonomy-modal {
+    align-items: flex-start;
+    padding: 32px 16px;
+}
+
+.iarf-cal-taxonomy-modal-content {
+    width: min(920px, calc(100vw - 32px));
+    max-width: 920px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    box-shadow: 0 24px 70px rgba(20, 34, 54, 0.22);
+}
+
+.iarf-cal-taxonomy-modal-header {
+    padding: 24px 28px 18px;
+    background: linear-gradient(180deg, var(--color-white), var(--color-bg-alt));
+    border-bottom: 1px solid var(--color-border);
+}
+
+.iarf-cal-taxonomy-modal-content .iarf-cal-modal-title {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 22px;
+    line-height: 1.25;
+}
+
+.iarf-cal-taxonomy-modal-content .iarf-cal-modal-close {
+    top: 22px;
+    right: 24px;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    line-height: 1;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.iarf-cal-taxonomy-modal-content .iarf-cal-modal-close:hover {
+    background: var(--color-primary-subtle);
+    color: var(--color-primary-dark);
+}
+
+.iarf-cal-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 16px 28px 0;
+    background: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    margin: 0;
+}
+
+.iarf-cal-tab {
+    background: transparent;
+    color: var(--color-text-muted);
+    border: 0;
+    border-bottom: 3px solid transparent;
+    padding: 12px 16px 13px;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    border-radius: 0;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.iarf-cal-tab:hover,
+.iarf-cal-tab.active {
+    background: var(--color-primary-subtle);
+    color: var(--color-primary-dark);
+    border-bottom-color: var(--color-primary);
+}
+
+.iarf-cal-tab-content {
+    display: none;
+    padding: 24px 28px 28px;
+    background: var(--color-white);
+}
+
+.iarf-cal-tab-content.active {
+    display: block;
+}
+
+.iarf-cal-taxonomy-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.iarf-cal-taxonomy-panel-header h3 {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.35;
+    color: var(--color-text);
+}
+
+.iarf-cal-taxonomy-list {
+    margin-bottom: 18px;
+    max-height: min(420px, 48vh);
+    overflow-y: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 8px;
+    background: var(--color-bg-alt);
+}
+
+.iarf-cal-taxonomy-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border: 1px solid transparent;
+    margin-bottom: 8px;
+    background: var(--color-white);
+    border-radius: 6px;
+    box-shadow: 0 1px 2px rgba(20, 34, 54, 0.06);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.iarf-cal-taxonomy-item:last-child {
+    margin-bottom: 0;
+}
+
+.iarf-cal-taxonomy-item:hover {
+    border-color: var(--color-primary-light);
+    box-shadow: 0 6px 18px rgba(20, 34, 54, 0.1);
+}
+
+.iarf-cal-taxonomy-drag {
+    color: var(--color-text-muted);
+    cursor: grab;
+    display: inline-flex;
+    width: 18px;
+    justify-content: center;
+}
+
+.iarf-cal-taxonomy-drag:active {
+    cursor: grabbing;
+}
+
+.iarf-cal-taxonomy-name {
+    flex: 1;
+    color: var(--color-text);
+    font-size: 14px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.iarf-cal-taxonomy-edit-input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 11px;
+    border: 1px solid var(--color-primary);
+    background: var(--color-white);
+    color: var(--color-text);
+    font-size: 14px;
+    border-radius: 6px;
+    margin: 0;
+    font-family: inherit;
+    box-shadow: 0 0 0 2px var(--color-primary-subtle);
+}
+
+.iarf-cal-taxonomy-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.iarf-cal-taxonomy-edit,
+.iarf-cal-taxonomy-delete {
+    background: var(--color-white);
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    border-radius: 6px;
+    margin: 0;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.iarf-cal-taxonomy-edit:hover {
+    background: var(--color-primary-subtle);
+    border-color: var(--color-primary-light);
+    color: var(--color-primary-dark);
+}
+
+.iarf-cal-taxonomy-delete:hover {
+    background: #fff1f0;
+    border-color: var(--color-danger);
+    color: var(--color-danger-dark);
+}
+
+.iarf-cal-add-taxonomy-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: stretch;
+    padding: 14px;
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+#iarf-cal-organisers-tab .iarf-cal-add-taxonomy-form {
+    grid-template-columns: minmax(150px, 190px) minmax(0, 1fr) auto;
+}
+
+.iarf-cal-add-taxonomy-form input,
+.iarf-cal-add-taxonomy-form select {
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    background: var(--color-white);
+    color: var(--color-text);
+    font-size: 14px;
+    border-radius: 6px;
+    margin: 0;
+    font-family: inherit;
+    min-width: 0;
+}
+
+.iarf-cal-add-taxonomy-form input {
+    width: 100%;
+}
+
+.iarf-cal-add-taxonomy-form select {
+    width: 100%;
+    min-width: 0;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%236c757d'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    padding-right: 40px;
+}
+
+.iarf-cal-add-taxonomy-btn {
+    background: var(--color-primary);
+    color: var(--color-text-on-primary);
+    border: 1px solid var(--color-primary);
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 6px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    justify-content: center;
+}
+
+.iarf-cal-add-taxonomy-btn:hover {
+    background: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+    color: var(--color-text-on-primary);
+}
+
+.iarf-cal-add-taxonomy-btn i {
+    font-size: 14px;
+}
+
+/* Share Modal */
+.iarf-cal-share-content {
+    padding: 10px 0;
+}
+
+.iarf-cal-share-url-container {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.iarf-cal-share-url-container input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #384D68;
+    border-right: none;
+    background: #f9f9f9;
+    font-size: 14px;
+    color: #384D68;
+    border-radius: 0;
+}
+
+.iarf-cal-share-url-container button {
+    background: white;
+    color: #384D68;
+    border: 1px solid #384D68;
+    padding: 10px 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-size: 14px;
+    border-radius: 0;
+}
+
+.iarf-cal-share-url-container button:hover {
+    background: #384D68;
+    color: white;
+}
+
+.iarf-cal-share-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.iarf-cal-share-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: opacity 0.3s ease;
+    border-radius: 0;
+}
+
+.iarf-cal-share-button:hover {
+    opacity: 0.9;
+    color: white;
+}
+
+.iarf-cal-share-button i {
+    font-size: 18px;
+    width: 20px;
+    text-align: center;
+}
+
+.iarf-cal-share-button.gcal { background-color: #4285F4; }
+.iarf-cal-share-button.email { background-color: #777; }
+.iarf-cal-share-button.ics { background-color: #0072c6; }
+.iarf-cal-share-button.facebook { background-color: #3b5998; }
+.iarf-cal-share-button.twitter { background-color: #000000; }
+.iarf-cal-share-button.linkedin { background-color: #0077b5; }
+
+@media (min-width: 600px) {
+    .iarf-cal-share-buttons {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Membership Info box in Login Modal */
+.iarf-cal-membership-info {
+    margin-top: 25px;
+    padding: 15px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 0;
+}
+
+.iarf-cal-membership-info h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #384D68;
+    font-size: 1em;
+    font-weight: bold;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+.iarf-cal-membership-info p {
+    font-size: 0.9em;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.iarf-cal-membership-info p:last-child {
+    margin-bottom: 0;
+}
+
+.iarf-cal-membership-info a {
+    color: #384D68;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.iarf-cal-membership-info a:hover {
+    text-decoration: none;
+}
+
+/* Login Required Modal */
+#iarf-cal-login-required-modal .iarf-cal-form-actions a {
+    text-decoration: none;
+    justify-content: center;
+}
+
+.iarf-cal-signup-btn {
+    background-color: #4CAF50 !important;
+    border-color: #4CAF50 !important;
+    color: white !important;
+}
+
+.iarf-cal-signup-btn:hover {
+    background-color: #45a049 !important;
+    border-color: #45a049 !important;
+}
+
+/* Template Loader */
+.iarf-cal-form-template-loader {
+    padding: 15px 30px;
+    background: #f0f4f8;
+    border-bottom: 1px solid #d6e0ea;
+    flex-shrink: 0;
+}
+
+.iarf-cal-form-template-loader .iarf-cal-form-group {
+    margin-bottom: 0;
+}
+
+.iarf-cal-form-template-loader .iarf-cal-form-group + .iarf-cal-form-group {
+    margin-top: 12px;
+}
+
+/* The rules for buttons and small text set a display of their own, which would show a hidden one. */
+.iarf-cal-form-template-loader [hidden] {
+    display: none !important;
+}
+
+.iarf-cal-template-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.iarf-cal-template-controls select {
+    flex: 1;
+}
+
+.iarf-cal-template-controls .iarf-cal-action-btn {
+    padding: 10px 15px;
+    font-size: 14px;
+}
+
+#iarf-cal-sessions-container .iarf-cal-session-item {
+    padding: 20px;
+    border: 1px solid #c5d4e3;
+    background: #fff;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+#iarf-cal-sessions-container .iarf-cal-session-item .iarf-cal-form-row {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+#iarf-cal-sessions-container .iarf-cal-remove-session-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ef9a9a;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    font-size: 16px;
+    line-height: 28px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#iarf-cal-sessions-container .iarf-cal-remove-session-btn:hover {
+    background: #c62828;
+    color: #fff;
+}
+
+/* Group Reminders */
+.iarf-cal-group-reminder-form {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #d6e0ea;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.iarf-cal-group-reminder-form label {
+    font-weight: bold;
+    font-size: 13px;
+    color: #384D68;
+    margin: 0;
+}
+
+.iarf-cal-group-reminder-form select {
+    padding: 8px;
+    border: 1px solid #384D68;
+    background: white;
+    font-size: 13px;
+    flex: 1;
+    min-width: 150px;
+    border-radius: 0;
+    -webkit-appearance: none;
+}
+
+.iarf-cal-group-reminder-form .iarf-cal-action-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
+.iarf-cal-card .iarf-cal-group-reminder-form {
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-top: 1px solid #d6e0ea;
+    margin: 15px -20px -20px -20px;
+}
+
+/* Lightbox Specific Styles */
+.iarf-cal-lightbox {
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 150020;
+}
+
+.iarf-cal-lightbox-content {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    width: auto;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.iarf-cal-lightbox-content img {
+    max-width: 100%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    border: 2px solid #fff;
+    border-radius: 4px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.iarf-cal-lightbox .iarf-cal-modal-close {
+    top: -40px;
+    right: 0;
+    color: #fff;
+    opacity: 0.8;
+    font-size: 32px;
+}
+
+.iarf-cal-lightbox .iarf-cal-modal-close:hover {
+    opacity: 1;
+}
+
+/* Standalone worship forms need their own scrollable area inside the large
+   modal. Keep its header/close button fixed and the generic tab layout intact. */
+#iarf-cal-worship-series-panel,
+#iarf-cal-worship-occurrence-panel {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding: 20px 30px;
+
+    &[hidden] {
+        display: none;
+    }
+
+    fieldset {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .iarf-cal-form-footer {
+        flex-wrap: wrap;
+        padding: 15px 0;
+    }
+}
+
+#iarf-cal-worship-occurrence-panel ul.iarf-cal-managed-date-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    max-height: 16rem;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+
+    li {
+        margin: 0;
+    }
+}
+
+#iarf-cal-worship-series-entry:not([hidden]) {
+    flex-shrink: 0;
+    padding: 12px 30px;
+}
+
+@media (max-width: 768px) {
+    #iarf-cal-worship-series-panel,
+    #iarf-cal-worship-occurrence-panel {
+        padding: 16px;
+
+        .iarf-cal-form-row {
+            flex-wrap: wrap;
+        }
+
+        input,
+        select,
+        textarea,
+        button {
+            max-width: 100%;
+        }
+    }
+
+    #iarf-cal-worship-series-entry:not([hidden]) {
+        padding: 12px 16px;
+    }
+}
+
+#iarf-cal-worship-series-panel [hidden],
+#iarf-cal-worship-occurrence-panel [hidden] {
+    display: none;
+}
+
+/* Vertical Tabbed Form Layout */
+.iarf-cal-vertical-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0; /* Crucial for flex scrolling */
+}
+
+.iarf-cal-form-layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0; /* Crucial for flex scrolling */
+}
+
+.iarf-cal-form-nav {
+    width: 250px;
+    background: #f8f9fa;
+    border-right: 1px solid var(--color-border);
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.iarf-cal-form-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.iarf-cal-form-nav li {
+    padding: 0;
+    cursor: pointer;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    position: relative;
+}
+
+.iarf-cal-form-nav li:hover {
+    background: #e9ecef;
+}
+
+.iarf-cal-form-nav li.active {
+    background: var(--color-white);
+    font-weight: bold;
+    color: var(--color-primary);
+    border-right: 3px solid var(--color-primary);
+}
+
+.iarf-cal-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.iarf-cal-form-tab {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 15px 20px;
+    margin: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.iarf-cal-form-tab:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+}
+
+.iarf-cal-tab-icon {
+    width: 20px;
+    text-align: center;
+    color: var(--color-text-muted);
+}
+
+.iarf-cal-form-nav li.active .iarf-cal-tab-icon {
+    color: var(--color-primary);
+}
+
+.iarf-cal-tab-text {
+    flex: 1;
+}
+
+.iarf-cal-tab-error-indicator {
+    color: #dc3545;
+    display: none;
+}
+
+.iarf-cal-form-nav li.has-error .iarf-cal-tab-error-indicator {
+    display: block;
+}
+
+.iarf-cal-form-nav li.has-error {
+    color: #dc3545;
+}
+
+.iarf-cal-form-panels {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto; /* Scrollable panels area */
+    background: var(--color-white);
+}
+
+.iarf-cal-form-panel {
+    display: none;
+}
+
+.iarf-cal-form-panel.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.iarf-cal-form-panel h3 {
+    margin-top: 0;
+    margin-bottom: 5px;
+    color: var(--color-text);
+    font-size: 20px;
+}
+
+.iarf-cal-panel-desc {
+    color: var(--color-text-muted);
+    margin-bottom: 25px;
+    font-size: 14px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.iarf-cal-form-footer {
+    padding: 15px 30px;
+    background: #f8f9fa;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    flex-shrink: 0; /* Pin to bottom */
+}
+
+@media (max-width: 768px) {
+    .iarf-cal-form-layout {
+        flex-direction: column;
+    }
+
+    .iarf-cal-form-nav {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+        max-height: 150px;
+    }
+
+    /* Remove height and max-height overrides here to keep the flex layout intact */
+    .iarf-cal-form-panels {
+        padding: 20px;
+    }
+}

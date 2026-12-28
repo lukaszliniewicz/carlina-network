@@ -1,0 +1,244 @@
+/* The Share dialog. */
+.iarf-network .course-share-body {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.25rem;
+}
+.iarf-network .course-share-body p {
+    margin: 0;
+}
+.iarf-network .course-share-title {
+    font-weight: var(--font-weight-bold, 700);
+    line-height: 1.4;
+}
+.iarf-network .course-share-scope {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.iarf-network .course-share-scope label {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+.iarf-network .course-share-scope label > span {
+    display: grid;
+    min-width: 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+.iarf-network .course-share-address {
+    display: flex;
+    gap: 0.5rem;
+}
+.iarf-network .course-share-address > input {
+    flex: 1;
+}
+.iarf-network .course-share-dialog input[type='text'],
+.iarf-network .course-share-dialog select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 2.75rem;
+    margin: 0;
+    padding: 0 0.75rem;
+    border: 1px solid var(--iarf-appearance-control-border, var(--iarf-ui-border));
+    border-radius: 0.5rem;
+    background: var(--iarf-ui-surface);
+    color: var(--iarf-ui-text);
+    font-size: 0.875rem;
+}
+.iarf-network .course-share-dialog select {
+    appearance: auto;
+    padding-inline: 0.5rem;
+}
+.iarf-network .course-share-dialog .course-dialog-primary,
+.iarf-network .course-share-dialog .course-dialog-button {
+    padding: 0 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-bold, 700);
+    white-space: nowrap;
+}
+.iarf-network .course-share-dialog .course-dialog-button {
+    min-height: 2.5rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--iarf-ui-border);
+    background: transparent;
+}
+.iarf-network .course-share-dialog .course-dialog-button.is-ending {
+    border-color: currentColor;
+    color: var(--iarf-appearance-danger, #b42318);
+}
+.iarf-network .course-share-networks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.iarf-network .course-share-networks :is(a, button) {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0 0.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--iarf-ui-text);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-medium, 500);
+    text-decoration: none;
+    cursor: pointer;
+}
+.iarf-network .course-share-networks :is(a, button):hover {
+    background: var(--iarf-ui-surface-muted);
+}
+.iarf-network .course-share-networks svg {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+/* Links that open without signing in. */
+.iarf-network .course-share-open {
+    display: grid;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--iarf-ui-border);
+}
+.iarf-network .course-share-help {
+    color: var(--iarf-ui-muted);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
+.iarf-network .course-share-error {
+    color: var(--iarf-appearance-danger, #b42318);
+    font-size: 0.875rem;
+}
+.iarf-network .course-share-status {
+    color: var(--iarf-appearance-success, #067647);
+    font-size: 0.875rem;
+}
+.iarf-network .course-share-error button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font-weight: var(--font-weight-bold, 700);
+    text-decoration: underline;
+    cursor: pointer;
+}
+.iarf-network .course-share-form,
+.iarf-network .course-share-form-pair {
+    display: grid;
+    gap: 0.875rem;
+}
+.iarf-network .course-share-form > button {
+    justify-self: start;
+}
+.iarf-network .course-share-open > h4 {
+    margin-top: 0.75rem;
+}
+.iarf-network .course-share-form :is(div > label) {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.8125rem;
+    font-weight: var(--font-weight-bold, 700);
+}
+.iarf-network .course-share-live {
+    display: flex;
+    gap: 0.625rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+.iarf-network .course-share-live input {
+    appearance: auto;
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0.125rem 0 0;
+    accent-color: var(--iarf-appearance-action);
+}
+.iarf-network .course-share-live small {
+    display: block;
+    color: var(--iarf-ui-muted);
+    font-size: 0.8125rem;
+}
+.iarf-network .course-share-links {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.iarf-network .course-share-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--iarf-ui-border);
+}
+.iarf-network .course-share-link-facts {
+    display: grid;
+    flex: 1 1 14rem;
+    min-width: 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+}
+.iarf-network .course-share-link-facts strong {
+    font-size: 0.875rem;
+}
+.iarf-network .course-share-link-facts span {
+    color: var(--iarf-ui-muted);
+}
+.iarf-network .course-share-link-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+@media (min-width: 640px) {
+    .iarf-network .course-share-form-pair {
+        grid-template-columns: 9rem 1fr;
+    }
+}
+
+/* The line under the tabs for someone who came by a link. */
+.iarf-network .course-share-notice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    justify-content: space-between;
+    padding: 0.75rem
+        max(var(--course-gutter), calc((100% - var(--course-column)) / 2 + var(--course-gutter)));
+    border-bottom: 1px solid var(--course-border);
+    background: var(--iarf-appearance-info-surface);
+    color: var(--iarf-appearance-info);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+.iarf-network .course-share-notice.is-closed {
+    background: var(--iarf-appearance-warning-surface);
+    color: var(--iarf-appearance-warning);
+}
+.iarf-network .course-share-notice p {
+    margin: 0;
+}
+.iarf-network .course-share-notice :is(a, button) {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: var(--font-weight-bold, 700);
+    text-decoration: underline;
+    cursor: pointer;
+}

@@ -1,0 +1,416 @@
+{
+  "name": "p8-operation-preview-applied-run",
+  "recorded_from": "Pandrator 0.17.0 (local disposable instance, see tools/pandrator/README.md)",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/translation-projects/f65d9bbc-f457-4e16-a75b-e6213ee1fde5/operations/preview",
+    "headers": {
+      "Authorization": "<redacted>",
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "Idempotency-Key": "706648df-f7d8-4e04-a565-087ad55ba155"
+    },
+    "body": {
+      "selected_branch_ids": [
+        "b510d2cb-ef78-4367-946d-9ea32be91c8d"
+      ],
+      "expected_project_revision": 2,
+      "action": "export",
+      "export_kind": "subtitles"
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Cache-Control": "private, no-store",
+      "Connection": "close",
+      "Content-Length": "7303",
+      "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-qYBygtv9nqnPJ07c6RM+L0lk4dMUfq6Na1kIZ2QXvW8='",
+      "Content-Type": "application/json",
+      "Permissions-Policy": "camera=(), geolocation=(), microphone=(self)",
+      "Referrer-Policy": "no-referrer",
+      "Server": "waitress",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "SAMEORIGIN",
+      "X-Request-Id": "cd8d725f-3a23-46ce-b18b-8c5ac1c03508"
+    },
+    "body": {
+      "action": "export",
+      "cancel_requested": false,
+      "child_job_count": 1,
+      "children": [
+        {
+          "attempt": 1,
+          "branch_id": "b510d2cb-ef78-4367-946d-9ea32be91c8d",
+          "eligible": true,
+          "preview": {
+            "created_at": "2026-12-14T23:34:52.795743+00:00",
+            "creator": {
+              "kind": "api_token",
+              "subject": "api-token:4917070a-e1b6-4919-a3dc-aa5a5ce5083d"
+            },
+            "data_categories": [],
+            "estimated_cost": {
+              "amount": null,
+              "currency": "USD",
+              "status": "not_applicable_or_local"
+            },
+            "execution_mode": "direct",
+            "expires_at": "2026-12-15T00:04:52.795743+00:00",
+            "external_services": [],
+            "ordered_steps": [
+              {
+                "artifact_id": null,
+                "current_status": "ready",
+                "decision": "run",
+                "order": 1,
+                "stage": "export",
+                "title": "Export"
+              }
+            ],
+            "outcome_plan_revision": 1,
+            "plan_digest": "c4cbec810ffb6fbf13638b298e0808eee1c7e2dee43eea5f288439a700e58ce6",
+            "plan_id": "b094b2ce-7259-4cf2-8018-a408eaf8cd89",
+            "required_confirmations": [],
+            "resource_locks": [
+              "session:aba39778-56e6-4df6-a79c-9667315c18a5"
+            ],
+            "reuse_decisions": [],
+            "schema_version": "1",
+            "selected_providers": [],
+            "session": {
+              "id": "aba39778-56e6-4df6-a79c-9667315c18a5",
+              "revision": 1,
+              "workflow_kind": "subtitles"
+            },
+            "settings": {
+              "effective": {
+                "audio_mode": {
+                  "effective": "preserve",
+                  "origin": "session_context"
+                },
+                "export_mode": {
+                  "effective": "subtitles",
+                  "origin": "session_context"
+                },
+                "subtitle_mode": {
+                  "effective": "none",
+                  "origin": "session_context"
+                },
+                "subtitle_selection": {
+                  "effective": "source",
+                  "origin": "session_context"
+                },
+                "synchronization_speed": {
+                  "effective": 1.15,
+                  "origin": "builtin"
+                },
+                "video_tail_extension_policy": {
+                  "effective": "ask",
+                  "origin": "builtin"
+                }
+              },
+              "hash": "ade698cf78f038bd1adbf2b1ba5c558e665535d7240392b751002025c23a61a7",
+              "resolved_snapshot": {
+                "audio": {
+                  "audio_verification_mode": "off",
+                  "clause_silence_ms": 83,
+                  "fade_enabled": false,
+                  "fade_in_ms": 0,
+                  "fade_out_ms": 0,
+                  "in_segment_voice_change_silence_ms": 100,
+                  "paragraph_silence_ms": 700,
+                  "sentence_silence_ms": 250,
+                  "synchronization_delay_ms": 800,
+                  "synchronization_min_block_gap_ms": 100,
+                  "synchronization_sentence_gap_ms": 100,
+                  "synchronization_slowdown_enabled": true,
+                  "synchronization_speed": 1.15,
+                  "synchronization_trim_silence": true,
+                  "voice_change_silence_ms": 0
+                },
+                "output": {
+                  "album": "",
+                  "artist": "",
+                  "audio_match_source_duration": true,
+                  "audio_mode": "preserve",
+                  "bitrate": "192k",
+                  "book_alignment": "center",
+                  "book_alignment_engine": "auto",
+                  "book_background": "#202427",
+                  "book_cue_mode": "passages",
+                  "book_font_path": "",
+                  "book_font_size": 80,
+                  "book_foreground": "#f0eade",
+                  "book_heading_font_size": 44,
+                  "book_max_lines": 4,
+                  "book_max_seconds": 20,
+                  "book_resolution": "1080p",
+                  "book_show_heading": true,
+                  "book_style": "reading",
+                  "book_target_seconds": 12,
+                  "book_text_mode": "auto",
+                  "book_use_native_timings": true,
+                  "burn_audio_bitrate": "192k",
+                  "burn_audio_codec": "copy",
+                  "burn_video_encoder": "libx264",
+                  "burn_video_quality": 18,
+                  "burn_video_resolution": "source",
+                  "burn_video_speed": "balanced",
+                  "cover_artifact_id": "",
+                  "export_mode": "subtitles",
+                  "format": "wav",
+                  "genre": "Audiobook",
+                  "include_sounds": true,
+                  "language": "pl",
+                  "mix_attack_ms": 25,
+                  "mix_audio_bitrate": "192k",
+                  "mix_ducking": "strong",
+                  "mix_release_ms": 350,
+                  "mix_source_gain_db": 0.0,
+                  "mix_voice_gain_db": 0.0,
+                  "mix_voice_lufs": -16.0,
+                  "subtitle_format": "srt",
+                  "subtitle_mode": "none",
+                  "subtitle_selection": "source",
+                  "subtitle_text_source": "current",
+                  "title": "",
+                  "video_tail_extension_policy": "ask",
+                  "video_transcode": false
+                },
+                "subtitles": {
+                  "boundary_correction_enabled": false,
+                  "clamp_overlaps": false,
+                  "hard_gap_ms": 1500,
+                  "language_defaults": true,
+                  "max_chars_per_line": 60,
+                  "max_cps": 20.0,
+                  "max_duration_ms": 7000,
+                  "max_lines": 2,
+                  "min_duration_ms": 833,
+                  "min_gap_ms": 80,
+                  "phrase_gap_ms": 900,
+                  "sentence_boundary_threshold": 0.25
+                }
+              }
+            },
+            "source": {
+              "artifact_id": "ca60cf9e-2665-4b81-8b0e-86ff8608cddb",
+              "content_hash": "2bf881682e8c31bba22871f439573d9cca2d6458b4d00ef330b50b2ca2ab9eed"
+            },
+            "speech_timing": null,
+            "subtitle_review": {
+              "counts_status": "available_after_render",
+              "profile_scope": "source_target_alternatives",
+              "profiles": {
+                "source": {
+                  "language": "en",
+                  "language_defaults": {
+                    "causes": [],
+                    "effective": true,
+                    "origin": "session_override",
+                    "supplied": true
+                  },
+                  "language_origin": "session_source_language",
+                  "limits": {
+                    "hard_gap_ms": {
+                      "effective": 1500,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 1500
+                    },
+                    "max_chars_per_line": {
+                      "effective": 60,
+                      "effective_origin": "automatic_language_default",
+                      "origin": "builtin",
+                      "supplied": 60
+                    },
+                    "max_chars_per_second": {
+                      "effective": 20.0,
+                      "effective_origin": "automatic_language_default",
+                      "origin": "builtin",
+                      "supplied": 20.0
+                    },
+                    "max_duration_ms": {
+                      "effective": 7000,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 7000
+                    },
+                    "max_lines": {
+                      "effective": 2,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 2
+                    },
+                    "min_duration_ms": {
+                      "effective": 833,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 833
+                    },
+                    "min_gap_ms": {
+                      "effective": 80,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 80
+                    },
+                    "phrase_gap_ms": {
+                      "effective": 900,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 900
+                    },
+                    "sentence_boundary_threshold": {
+                      "effective": 0.25,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 0.25
+                    }
+                  },
+                  "warning": null
+                },
+                "target": {
+                  "language": "pl",
+                  "language_defaults": {
+                    "causes": [],
+                    "effective": true,
+                    "origin": "session_override",
+                    "supplied": true
+                  },
+                  "language_origin": "session_target_language",
+                  "limits": {
+                    "hard_gap_ms": {
+                      "effective": 1500,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 1500
+                    },
+                    "max_chars_per_line": {
+                      "effective": 60,
+                      "effective_origin": "automatic_language_default",
+                      "origin": "builtin",
+                      "supplied": 60
+                    },
+                    "max_chars_per_second": {
+                      "effective": 20.0,
+                      "effective_origin": "automatic_language_default",
+                      "origin": "builtin",
+                      "supplied": 20.0
+                    },
+                    "max_duration_ms": {
+                      "effective": 7000,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 7000
+                    },
+                    "max_lines": {
+                      "effective": 2,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 2
+                    },
+                    "min_duration_ms": {
+                      "effective": 833,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 833
+                    },
+                    "min_gap_ms": {
+                      "effective": 80,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 80
+                    },
+                    "phrase_gap_ms": {
+                      "effective": 900,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 900
+                    },
+                    "sentence_boundary_threshold": {
+                      "effective": 0.25,
+                      "effective_origin": "builtin",
+                      "origin": "builtin",
+                      "supplied": 0.25
+                    }
+                  },
+                  "warning": null
+                }
+              },
+              "provenance": {
+                "fields": {
+                  "hard_gap_ms": {
+                    "origin": "builtin",
+                    "supplied": 1500
+                  },
+                  "language_defaults": {
+                    "origin": "session_override",
+                    "supplied": true
+                  },
+                  "max_chars_per_line": {
+                    "origin": "builtin",
+                    "supplied": 60
+                  },
+                  "max_cps": {
+                    "origin": "builtin",
+                    "supplied": 20.0
+                  },
+                  "max_duration_ms": {
+                    "origin": "builtin",
+                    "supplied": 7000
+                  },
+                  "max_lines": {
+                    "origin": "builtin",
+                    "supplied": 2
+                  },
+                  "min_duration_ms": {
+                    "origin": "builtin",
+                    "supplied": 833
+                  },
+                  "min_gap_ms": {
+                    "origin": "builtin",
+                    "supplied": 80
+                  },
+                  "phrase_gap_ms": {
+                    "origin": "builtin",
+                    "supplied": 900
+                  },
+                  "sentence_boundary_threshold": {
+                    "origin": "builtin",
+                    "supplied": 0.25
+                  }
+                }
+              }
+            },
+            "target": {
+              "application_version": "0.17.0",
+              "canonical_origin": "http://127.0.0.1:18063",
+              "instance_id": "b40f527e-2959-4dcd-b8a2-0aeed19f9238"
+            },
+            "target_stage": "export",
+            "warnings": []
+          },
+          "session_id": "aba39778-56e6-4df6-a79c-9667315c18a5",
+          "state": "pending",
+          "target_language": "pl"
+        }
+      ],
+      "created_at": "2026-12-14T23:34:52.813020",
+      "eligible_count": 1,
+      "existing_count": 0,
+      "expected_project_revision": 2,
+      "expired": false,
+      "expires_at": "2026-12-15T00:04:52.806757",
+      "export_kind": "subtitles",
+      "id": "9aa06111-4bbd-44ac-9b20-de01b9804361",
+      "preview_digest": "148aad98b3086b06b68077bd58a11068326f7c1b6cb12e0af7d0761bf39b5537",
+      "previous_operation_id": null,
+      "project_id": "f65d9bbc-f457-4e16-a75b-e6213ee1fde5",
+      "retrying_count": 0,
+      "revision": 1,
+      "skipped_count": 0,
+      "status": "preview"
+    }
+  }
+}

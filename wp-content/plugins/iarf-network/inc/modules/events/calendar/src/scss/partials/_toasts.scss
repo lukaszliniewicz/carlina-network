@@ -1,0 +1,44 @@
+/* Toast Notifications */
+#iarf-cal-toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 150100;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.iarf-cal-toast {
+    background-color: var(--color-text, #343a40);
+    color: var(--color-white, #fff);
+    padding: 15px;
+    border-radius: 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: opacity 0.5s, transform 0.5s;
+    transform: translateX(100%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.iarf-cal-toast.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.iarf-cal-toast.success {
+    background-color: #4CAF50;
+}
+
+.iarf-cal-toast.error {
+    background-color: var(--color-danger, #f44336);
+}
+
+.iarf-cal-toast i {
+    font-size: 20px;
+    flex-shrink: 0;
+}

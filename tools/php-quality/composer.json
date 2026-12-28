@@ -1,0 +1,20 @@
+{
+  "name": "iarf-network/quality-tools",
+  "description": "Development-only PHP static and WordPress security checks",
+  "type": "project",
+  "license": "GPL-3.0-or-later",
+  "require-dev": {
+    "dealerdirect/phpcodesniffer-composer-installer": "1.2.1",
+    "php-stubs/wordpress-stubs": "7.1.0",
+    "phpstan/phpstan": "2.3.1",
+    "squizlabs/php_codesniffer": "3.13.6",
+    "szepeviktor/phpstan-wordpress": "2.0.4",
+    "wp-coding-standards/wpcs": "3.4.1"
+  },
+  "config": {
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    },
+    "sort-packages": true
+  }
+}

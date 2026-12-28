@@ -1,0 +1,5 @@
+# Keep PHP package bytes identical to their committed source on every checkout.
+*.php text eol=lf
+
+# The recorded iCalendar outputs are compared byte for byte, so their CRLF line ends are kept as they are.
+tests/fixtures/ics/recorded/*.ics -text

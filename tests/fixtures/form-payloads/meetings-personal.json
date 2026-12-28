@@ -1,0 +1,171 @@
+{
+  "form": "personal meeting create (members/me/personal-meetings)",
+  "method": "POST",
+  "route": "/iarf/v1/members/me/personal-meetings",
+  "cases": [
+    {
+      "name": "zoom generated, with agenda and participants",
+      "body": {
+        "title": "Przegląd planu na kwartał",
+        "start_at": "2027-01-14T17:00:00Z",
+        "timezone": "Europe/Warsaw",
+        "duration_minutes": 60,
+        "description": "Krótki przegląd",
+        "agenda": "1. Cele",
+        "generate_zoom": true,
+        "participant_user_ids": [
+          3,
+          5
+        ],
+        "idempotency_key": "5e8d2f10-7c3a-4b9e-8f61-2a7d9c4e0b13"
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "title": "Przegląd planu na kwartał",
+          "generate_zoom": true,
+          "participant_user_ids": [
+            3,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "join link instead of Zoom",
+      "body": {
+        "title": "Szybka rozmowa",
+        "start_at": "2027-01-15T09:30:00Z",
+        "timezone": "Europe/Warsaw",
+        "duration_minutes": 30,
+        "zoom_join_url": "https://zoom.example.test/j/123",
+        "generate_zoom": false,
+        "participant_user_ids": [],
+        "idempotency_key": "b41c7e90-2d5f-4a86-9e13-6f0a8c2d7b55"
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "zoom_join_url": "https://zoom.example.test/j/123",
+          "generate_zoom": false,
+          "duration_minutes": 30
+        }
+      }
+    },
+    {
+      "name": "title only",
+      "body": {
+        "title": "Krótkie spotkanie",
+        "start_at": "2027-01-16T12:00:00Z",
+        "timezone": "Europe/Warsaw",
+        "duration_minutes": 60,
+        "generate_zoom": false,
+        "participant_user_ids": [],
+        "idempotency_key": "b41c7e90-2d5f-4a86-9e13-6f0a8c2d7b55"
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "title": "Krótkie spotkanie"
+        }
+      }
+    },
+    {
+      "name": "title empty",
+      "body": {
+        "title": "",
+        "start_at": "2027-01-16T12:00:00Z",
+        "timezone": "Europe/Warsaw",
+        "duration_minutes": 60,
+        "generate_zoom": false,
+        "participant_user_ids": [],
+        "idempotency_key": "b41c7e90-2d5f-4a86-9e13-6f0a8c2d7b55"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "no start time",
+      "body": {
+        "title": "Bez terminu",
+        "timezone": "Europe/Warsaw",
+        "duration_minutes": 60,
+        "generate_zoom": false,
+        "participant_user_ids": [],
+        "idempotency_key": "b41c7e90-2d5f-4a86-9e13-6f0a8c2d7b55"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_missing_callback_param"
+      }
+    },
+    {
+      "name": "duration sent as text",
+      "body": {
+        "title": "Spotkanie",
+        "start_at": "2027-01-16T12:00:00Z",
+        "timezone": "Europe/Warsaw",
+        "duration_minutes": "sixty",
+        "generate_zoom": false,
+        "participant_user_ids": [],
+        "idempotency_key": "b41c7e90-2d5f-4a86-9e13-6f0a8c2d7b55"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "zoom flag sent as text",
+      "body": {
+        "title": "Spotkanie",
+        "start_at": "2027-01-16T12:00:00Z",
+        "timezone": "Europe/Warsaw",
+        "duration_minutes": 60,
+        "generate_zoom": "maybe",
+        "participant_user_ids": [],
+        "idempotency_key": "b41c7e90-2d5f-4a86-9e13-6f0a8c2d7b55"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "participant as a word",
+      "body": {
+        "title": "Spotkanie",
+        "start_at": "2027-01-16T12:00:00Z",
+        "timezone": "Europe/Warsaw",
+        "duration_minutes": 60,
+        "generate_zoom": false,
+        "participant_user_ids": [
+          "x"
+        ],
+        "idempotency_key": "b41c7e90-2d5f-4a86-9e13-6f0a8c2d7b55"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "idempotency key too short",
+      "body": {
+        "title": "Spotkanie",
+        "start_at": "2027-01-16T12:00:00Z",
+        "timezone": "Europe/Warsaw",
+        "duration_minutes": 60,
+        "generate_zoom": false,
+        "participant_user_ids": [],
+        "idempotency_key": "short"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    }
+  ]
+}

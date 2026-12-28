@@ -1,0 +1,209 @@
+{
+  "id": 55,
+  "title": "Reading circle: every kind of material",
+  "type": "cohort",
+  "status": "draft",
+  "access_mode": "members",
+  "timezone": "Europe/Berlin",
+  "source_language": "en",
+  "content_revision": 8,
+  "syllabus_revision": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "structure_revision": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "contributors": [],
+  "organisers": [],
+  "syllabus": [
+    {
+      "id": 10,
+      "parent_id": 0,
+      "title": "Session One",
+      "description": "Opening session",
+      "recording_plan": "planned",
+      "start_time": "2027-01-12T16:00:00Z",
+      "start_time_local": "2027-01-12T17:00:00+01:00",
+      "duration_minutes": 90,
+      "image_attachment_id": 0,
+      "image_url": "",
+      "image_position": { "x": 50, "y": 50 },
+      "image_fit": null,
+      "header_layout": null,
+      "library_sync_mode": "owned",
+      "zoom_meeting_id": "",
+      "zoom_join_url": "https://zoom.example.org/j/123456789",
+      "zoom_passcode": "reading",
+      "publish_to_calendar": "1",
+      "calendar_event_id": 0,
+      "notify_changes": 0,
+      "contributors": [
+        { "library_author_id": 141, "role": "leader", "display_name": "", "name": "Ada Example", "photo_url": "" }
+      ],
+      "attachments": [
+        {
+          "id": 301,
+          "library_item_id": 0,
+          "library_sync_mode": "owned",
+          "context": "reading",
+          "url": "https://net.example.org/wp-json/iarf-lms/v1/courses/55/attachments/301/download?_wpnonce=6f1e2d",
+          "download_url": "https://net.example.org/wp-json/iarf-lms/v1/courses/55/attachments/301/download",
+          "original_filename": "chapter-one.pdf",
+          "title": "Chapter one",
+          "description": "Read before the session",
+          "document_options": [],
+          "reading_starts": []
+        },
+        {
+          "id": 303,
+          "library_item_id": 0,
+          "library_sync_mode": "owned",
+          "context": "link",
+          "url": "https://example.org/glossary",
+          "original_filename": "",
+          "title": "Glossary",
+          "description": "Opens in a new tab",
+          "document_options": [],
+          "reading_starts": []
+        }
+      ],
+      "occurrences": [
+        {
+          "id": 21,
+          "parent_id": 10,
+          "title": "Week one",
+          "description": "",
+          "recording_plan": "inherit",
+          "start_time": "2027-01-19T16:00:00Z",
+          "duration_minutes": 60,
+          "zoom_meeting_id": "",
+          "zoom_join_url": "",
+          "zoom_passcode": "",
+          "publish_to_calendar": "0",
+          "notify_changes": 0,
+          "library_sync_mode": "owned",
+          "contributors": [],
+          "attachments": [
+            {
+              "id": 321,
+              "library_item_id": 0,
+              "library_sync_mode": "owned",
+              "context": "reading",
+              "url": "https://net.example.org/wp-json/iarf-lms/v1/courses/55/attachments/321/download?_wpnonce=6f1e2d",
+              "download_url": "https://net.example.org/wp-json/iarf-lms/v1/courses/55/attachments/321/download",
+              "original_filename": "week-one.pdf",
+              "title": "Week one reading",
+              "description": "",
+              "document_options": [],
+              "reading_starts": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "parent_id": 0,
+      "title": "Session Two",
+      "description": "Lecture with a recording",
+      "recording_plan": "inherit",
+      "start_time": "",
+      "duration_minutes": 60,
+      "image_attachment_id": 0,
+      "image_url": "",
+      "image_position": { "x": 50, "y": 50 },
+      "image_fit": null,
+      "header_layout": null,
+      "library_sync_mode": "owned",
+      "zoom_meeting_id": "",
+      "zoom_join_url": "",
+      "zoom_passcode": "",
+      "publish_to_calendar": "0",
+      "calendar_event_id": 0,
+      "notify_changes": 0,
+      "contributors": [],
+      "attachments": [
+        {
+          "id": 302,
+          "library_item_id": 0,
+          "library_sync_mode": "owned",
+          "context": "resource",
+          "url": "https://net.example.org/wp-json/iarf-lms/v1/courses/55/attachments/302/download?_wpnonce=6f1e2d",
+          "download_url": "https://net.example.org/wp-json/iarf-lms/v1/courses/55/attachments/302/download",
+          "original_filename": "lecture.mp4",
+          "title": "Lecture recording",
+          "description": "",
+          "document_options": [],
+          "reading_starts": []
+        }
+      ],
+      "occurrences": []
+    }
+  ],
+  "course_materials": [
+    {
+      "id": 401,
+      "library_item_id": 0,
+      "library_sync_mode": "owned",
+      "context": "reading",
+      "url": "https://net.example.org/wp-json/iarf-lms/v1/courses/55/attachments/401/download?_wpnonce=6f1e2d",
+      "download_url": "https://net.example.org/wp-json/iarf-lms/v1/courses/55/attachments/401/download",
+      "original_filename": "syllabus.pdf",
+      "title": "Course reading",
+      "description": "Course-wide reading",
+      "document_options": [],
+      "reading_starts": []
+    },
+    {
+      "id": 402,
+      "library_item_id": 0,
+      "library_sync_mode": "owned",
+      "context": "link",
+      "url": "https://example.org/course-page",
+      "original_filename": "",
+      "title": "Course page",
+      "description": "",
+      "document_options": [],
+      "reading_starts": []
+    },
+    {
+      "id": 404,
+      "library_item_id": 77,
+      "library_sync_mode": "linked",
+      "context": "resource",
+      "url": "",
+      "original_filename": "",
+      "title": "Library work",
+      "description": "From the Library",
+      "document_options": [
+        {
+          "library_item_id": 78,
+          "version_ids": [6],
+          "preferred_languages": ["de"],
+          "label": "German edition",
+          "suitability": "complete",
+          "scope_note": "For German-speaking groups"
+        }
+      ],
+      "reading_starts": [
+        {
+          "version_id": 5,
+          "toc_entry_id": "toc_0123456789abcdef01234567",
+          "toc_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "source_fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "label": "Chapter one",
+          "target": { "type": "pdf", "page": 3, "page_label": "3" },
+          "source_kind": "pdf_outline"
+        }
+      ]
+    },
+    {
+      "id": 405,
+      "library_item_id": 78,
+      "library_sync_mode": "owned",
+      "context": "resource",
+      "url": "",
+      "original_filename": "",
+      "title": "Owned Library copy",
+      "description": "",
+      "document_options": [],
+      "reading_starts": []
+    }
+  ]
+}

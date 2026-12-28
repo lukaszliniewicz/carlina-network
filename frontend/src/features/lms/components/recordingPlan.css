@@ -1,0 +1,13 @@
+.iarf-network .recording-plan-control {
+    background: var(--iarf-ui-surface-muted, #f8fafc);
+    border-color: var(--iarf-ui-border, #dbe3ec);
+    color: var(--iarf-ui-text, #334155);
+}
+.iarf-network .recording-plan-control select {
+    background: var(--iarf-ui-surface, #fff);
+    border-color: var(--iarf-ui-border, #dbe3ec);
+    color: var(--iarf-ui-text, #334155);
+}
+.iarf-network .recording-plan-help {
+    color: var(--iarf-ui-muted, #64748b);
+}

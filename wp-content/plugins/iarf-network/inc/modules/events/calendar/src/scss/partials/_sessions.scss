@@ -1,0 +1,44 @@
+/* Shared compact session summaries used by cards, carousels, and lists. */
+.iarf-cal-sessions-display {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: -15px;
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 1px solid #d6e0ea;
+    background: #f0f4f8;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.iarf-cal-session-entry {
+    margin: 0;
+    padding: 10px;
+    border: 1px solid #d6e0ea;
+    background: var(--color-white);
+}
+
+.iarf-cal-session-title {
+    margin-bottom: 5px;
+    color: #384D68;
+    font-size: 1em;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.iarf-cal-session-entry-more {
+    margin-top: 0;
+    padding: 10px;
+    border: 1px solid #d6e0ea;
+    background: var(--color-white);
+    color: var(--color-text-muted);
+    font-size: 0.9em;
+    font-style: italic;
+    text-align: center;
+}
+
+.iarf-cal-sessions-display .iarf-cal-meta-item {
+    color: #515357;
+    font-size: 1em;
+}

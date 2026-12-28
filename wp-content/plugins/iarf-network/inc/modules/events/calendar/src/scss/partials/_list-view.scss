@@ -1,0 +1,247 @@
+/* src/scss/partials/_list-view.scss */
+
+/* Compact List View */
+.iarf-cal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-white);
+    overflow: hidden;
+}
+
+.iarf-cal-list-item {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start; /* Changed from center to top align */
+    gap: 15px; /* Slightly tighter gap to accommodate thumbnail */
+    padding: 15px 20px;
+    background: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    transition: background-color 0.2s ease;
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    /* Zebra Striping */
+    &:nth-child(even) {
+        background-color: #fcfcfc;
+    }
+
+    &:hover {
+        background-color: var(--color-bg-alt); /* #f8f9fa usually */
+    }
+
+    &.highlighted {
+        border-left: 4px solid var(--color-primary);
+        background: var(--color-primary-subtle);
+    }
+
+    &.archived {
+        opacity: 0.6;
+    }
+}
+
+/* Left Column: Date Block */
+.iarf-cal-list-date-block {
+    flex: 0 0 60px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 2px; /* Optical alignment with text */
+
+    .month {
+        font-size: 13px;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--color-primary);
+        letter-spacing: 0.5px;
+        line-height: 1.2;
+    }
+
+    .day {
+        font-size: 24px;
+        font-weight: 300;
+        color: var(--color-text);
+        line-height: 1.1;
+    }
+}
+
+/* New Element: Thumbnail */
+.iarf-cal-list-thumb {
+    flex: 0 0 50px;
+    width: 50px;
+    height: 50px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--color-primary-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+    margin-top: 2px; /* Optical alignment */
+    cursor: pointer;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &.no-image i {
+        color: var(--color-primary);
+        opacity: 0.3;
+        font-size: 20px;
+    }
+}
+
+/* Middle Column: Details */
+.iarf-cal-list-details {
+    flex: 1;
+    min-width: 0; // Prevent flex blowout from long text
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 4px;
+}
+
+.iarf-cal-list-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px; /* Slightly smaller for compactness */
+    color: var(--color-text-muted);
+    line-height: 1.2;
+
+    span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    i {
+        font-size: 11px;
+    }
+
+    .clickable {
+        cursor: pointer;
+        &:hover {
+            color: var(--color-primary);
+        }
+    }
+}
+
+.iarf-cal-list-title {
+    font-size: 1.1rem;
+    margin: 0;
+    font-weight: 500; /* Decreased weight from 600 */
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+
+    a {
+        color: var(--color-text);
+        text-decoration: none;
+        &:hover {
+            color: var(--color-link-hover);
+            text-decoration: underline;
+        }
+    }
+}
+
+/* Right Column: Actions */
+.iarf-cal-list-actions {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    align-self: flex-start;
+    margin-top: 2px;
+}
+
+/* Action Icons Container (Share, Notify, Edit, Delete, Join, Details) */
+.iarf-cal-list-icon-actions {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+
+    button, a {
+        background: transparent;
+        border: 1px solid transparent;
+        color: var(--color-text-muted);
+        width: 32px;
+        height: 32px;
+        border-radius: 4px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        padding: 0;
+        margin: 0;
+        text-decoration: none;
+        font-size: 14px;
+
+        &:hover {
+            background: var(--color-bg-alt);
+            color: var(--color-primary);
+            border-color: var(--color-border);
+        }
+
+        &.iarf-cal-delete-btn:hover {
+            color: var(--color-danger);
+            border-color: var(--color-danger);
+        }
+
+        /* Pop out main actions (Join/Course) */
+        &.iarf-cal-zoom-btn {
+            color: var(--color-primary);
+            background: var(--color-primary-subtle);
+            border-color: transparent;
+
+            &:hover {
+                background: var(--color-primary);
+                color: var(--color-white);
+            }
+        }
+    }
+}
+
+/* Compact Sessions Display in List View */
+.iarf-cal-list-details .iarf-cal-sessions-display {
+    margin-top: 2px;
+    font-size: 12px;
+    background: transparent;
+    padding: 0;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.iarf-cal-list-details .iarf-cal-session-entry {
+    color: var(--color-text-muted);
+    background: transparent;
+    padding: 0;
+    border: none;
+    margin: 0;
+
+    .iarf-cal-session-title {
+        font-weight: 500;
+        color: var(--color-text);
+    }
+}
+
+.iarf-cal-list-details .iarf-cal-session-entry-more {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-top: 2px;
+    text-align: left;
+    font-style: italic;
+}

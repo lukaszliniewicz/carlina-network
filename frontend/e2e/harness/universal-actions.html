@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-iarf-mode="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Universal actions harness</title>
+    <style>
+      :root {
+        --iarf-color-primary: #246fbd;
+        --iarf-color-primary-dark: #1a5494;
+        --iarf-color-primary-light: #4a8ad6;
+        --iarf-color-primary-subtle: #e8f2ff;
+      }
+    </style>
+    <script>
+      // Appearance follows the apps: ?mode=dark sets the mode the v1 tokens
+      // scope to, before any stylesheet or module runs.
+      const mode = new URLSearchParams(location.search).get('mode');
+      if (mode === 'dark') document.documentElement.setAttribute('data-iarf-mode', mode);
+    </script>
+    <script>
+      // English-only fixture for WordPress' runtime-owned translation bridge,
+      // the same stub the other harness pages carry.
+      window.wp = {
+        i18n: {
+          __: (text) => text,
+          _x: (text) => text,
+          _n: (single, plural, count) => (count === 1 ? single : plural),
+          _nx: (single, plural, count) => (count === 1 ? single : plural),
+          sprintf: (format, ...args) => {
+            let next = 0;
+            return format.replace(/%(?:(\d+)\$)?([%sdf])/g, (_match, position, type) => {
+              if (type === '%') return '%';
+              const value = args[position ? Number(position) - 1 : next++];
+              if (type === 'd') return String(Math.trunc(Number(value)) || 0);
+              if (type === 'f') return String(Number(value) || 0);
+              return String(value ?? '');
+            });
+          },
+        },
+      };
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/universal-actions.tsx"></script>
+  </body>
+</html>

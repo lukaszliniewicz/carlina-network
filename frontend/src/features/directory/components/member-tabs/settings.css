@@ -1,0 +1,381 @@
+/* Settings. Every colour comes from the appearance tokens, so the four tabs
+   follow light and dark mode without their own mode rules. */
+.iarf-network .iarf-notify {
+    --notify-surface: var(--iarf-appearance-surface, #ffffff);
+    --notify-sunken: var(--iarf-appearance-sunken, #eef1f5);
+    --notify-border: var(--iarf-appearance-border, #d4dae1);
+    --notify-control-border: var(--iarf-appearance-control-border, #788391);
+    --notify-text: var(--iarf-appearance-text, #343a40);
+    --notify-muted: var(--iarf-appearance-muted, #5f6872);
+    --notify-action: var(--iarf-appearance-action, #246fbd);
+    --notify-on-action: var(--iarf-appearance-on-action, #ffffff);
+    --notify-focus: var(--iarf-appearance-focus, #1a5494);
+    --notify-link: var(--iarf-appearance-link, #1a5494);
+    --notify-warning: var(--iarf-appearance-warning, #6b4900);
+    --notify-warning-surface: var(--iarf-appearance-warning-surface, #fff7db);
+    --notify-danger: var(--iarf-appearance-danger, #a61b1b);
+    --notify-success: var(--iarf-appearance-success, #1d6b3a);
+    --notify-columns: minmax(0, 1fr) minmax(10rem, 13rem) 7rem 7rem;
+    max-width: 50rem;
+    margin-inline: auto;
+    color: var(--notify-text);
+}
+
+/* Header */
+.iarf-network .iarf-notify-intro {
+    margin: 0.375rem 0 0;
+    max-width: 36rem;
+    color: var(--notify-muted);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+.iarf-network .iarf-notify-status {
+    min-height: 1.25rem;
+    margin: 0;
+    color: var(--notify-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+.iarf-network .iarf-notify-status[data-status='saved'] {
+    color: var(--notify-success);
+}
+.iarf-network .iarf-notify-status[data-status='error'] {
+    color: var(--notify-danger);
+}
+
+/* Sections and cards */
+.iarf-network .iarf-notify-body {
+    display: grid;
+    gap: 2.5rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.iarf-network .iarf-notify-section-head {
+    margin-bottom: 0.875rem;
+}
+.iarf-network .iarf-notify-section-head h2,
+.iarf-network .iarf-notify-section-head h3 {
+    margin: 0;
+    color: var(--notify-text);
+}
+.iarf-network .iarf-notify-section-head p {
+    margin: 0.25rem 0 0;
+    color: var(--notify-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+.iarf-network .iarf-notify-card {
+    overflow: hidden;
+    border: 1px solid var(--notify-border);
+    border-radius: 0.75rem;
+    background: var(--notify-surface);
+}
+
+/* Notes */
+.iarf-network .iarf-notify-note {
+    margin: 0;
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid var(--notify-border);
+    background: var(--notify-sunken);
+    color: var(--notify-text);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
+.iarf-network .iarf-notify-note--warning {
+    background: var(--notify-warning-surface);
+    color: var(--notify-warning);
+}
+.iarf-network .iarf-notify-hint {
+    display: block;
+    margin-top: 0.375rem;
+    color: var(--notify-muted);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+}
+.iarf-network .iarf-notify-hint--warning {
+    color: var(--notify-warning);
+    font-weight: 600;
+}
+.iarf-network .iarf-notify-link {
+    display: inline-block;
+    margin-top: 0.375rem;
+    color: var(--notify-link);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+.iarf-network .iarf-notify-link:hover {
+    text-decoration: none;
+}
+
+.iarf-network .iarf-notify-topic__title {
+    display: block;
+    color: var(--notify-text);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+.iarf-network .iarf-notify-topic__desc {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--notify-muted);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
+/* Rows of the email card and the display card. */
+.iarf-network .iarf-notify-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.125rem 1.25rem;
+    border-bottom: 1px solid var(--notify-border);
+}
+.iarf-network .iarf-notify-row:last-child {
+    border-bottom: 0;
+}
+.iarf-network .iarf-notify-row--lead {
+    background: color-mix(in srgb, var(--notify-sunken) 55%, var(--notify-surface));
+}
+.iarf-network .iarf-notify-row__text {
+    min-width: 0;
+    flex: 1 1 12rem;
+}
+.iarf-network .iarf-notify-row__control {
+    flex-shrink: 0;
+    padding-top: 0.125rem;
+}
+.iarf-network .iarf-notify-row__inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-top: 0.75rem;
+    color: var(--notify-text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+.iarf-network .iarf-notify-always {
+    margin: 0;
+    padding: 0.875rem 1.25rem;
+    background: var(--notify-sunken);
+    color: var(--notify-muted);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
+
+/* Segmented choice */
+.iarf-network .iarf-notify-segment {
+    display: inline-flex;
+    padding: 0.1875rem;
+    border: 1px solid var(--notify-border);
+    border-radius: 0.625rem;
+    background: var(--notify-sunken);
+}
+.iarf-network .iarf-notify-segment button {
+    padding: 0.375rem 0.875rem;
+    border: 0;
+    border-radius: 0.4375rem;
+    background: transparent;
+    color: var(--notify-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.iarf-network .iarf-notify-segment button[aria-pressed='true'] {
+    background: var(--notify-surface);
+    color: var(--notify-text);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+}
+
+.iarf-network .iarf-notify-segment button:focus-visible {
+    outline: 2px solid var(--notify-focus);
+    outline-offset: 2px;
+}
+.iarf-network .iarf-notify-segment button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Settings: the four tabs share this page's width, tokens and heading scale. */
+.iarf-network .iarf-settings-header {
+    margin-bottom: 1rem;
+}
+.iarf-network .iarf-settings-header h1,
+.iarf-network .iarf-settings-header h2 {
+    margin: 0;
+    color: var(--notify-text);
+}
+.iarf-network .iarf-settings-tabs {
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--notify-border);
+}
+.iarf-network .iarf-settings-intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+}
+.iarf-network .iarf-settings-intro .iarf-notify-intro {
+    margin: 0;
+}
+.iarf-network .iarf-settings-section {
+    min-width: 0;
+    scroll-margin-top: calc(var(--header-height-desktop, 92px) + 1rem);
+}
+.iarf-network .iarf-settings-section:focus {
+    outline: none;
+}
+.iarf-network .iarf-settings-section-head--action {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+}
+.iarf-network .iarf-settings-section-head--action > div {
+    flex: 1 1 18rem;
+}
+.iarf-network .iarf-settings-card {
+    padding: 1.25rem;
+}
+.iarf-network .iarf-settings-fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.iarf-network .iarf-settings-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.iarf-network .iarf-settings-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+.iarf-network .iarf-settings-button {
+    min-height: 2.25rem;
+    padding: 0.4375rem 0.875rem;
+    border: 1px solid var(--notify-control-border);
+    border-radius: 0.5rem;
+    background: var(--notify-surface);
+    color: var(--notify-text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+}
+.iarf-network .iarf-settings-button:hover:not(:disabled) {
+    border-color: var(--notify-action);
+}
+.iarf-network .iarf-settings-button--primary {
+    border-color: var(--notify-action);
+    background: var(--notify-action);
+    color: var(--notify-on-action);
+}
+.iarf-network .iarf-settings-button--danger {
+    border-color: color-mix(in srgb, var(--notify-danger) 45%, var(--notify-border));
+    color: var(--notify-danger);
+}
+.iarf-network .iarf-settings-button--danger-solid {
+    border-color: var(--notify-danger);
+    background: var(--notify-danger);
+    color: var(--notify-on-action);
+}
+.iarf-network .iarf-settings-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+.iarf-network .iarf-settings-button:focus-visible,
+.iarf-network button.iarf-notify-link:focus-visible {
+    outline: 2px solid var(--notify-focus);
+    outline-offset: 2px;
+}
+.iarf-network button.iarf-notify-link {
+    margin-top: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+.iarf-network .iarf-settings-confirm {
+    margin-top: 1rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--notify-danger) 35%, var(--notify-border));
+    border-radius: 0.625rem;
+    background: color-mix(in srgb, var(--notify-danger) 7%, var(--notify-surface));
+    color: var(--notify-text);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+.iarf-network .iarf-settings-confirm p {
+    margin: 0 0 0.75rem;
+}
+.iarf-network .iarf-settings-alert {
+    margin: 0 0 1rem;
+    color: var(--notify-danger);
+    font-size: 0.875rem;
+}
+.iarf-network .iarf-settings-requests {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--notify-border);
+}
+.iarf-network .iarf-settings-requests h4 {
+    margin: 0;
+    color: var(--notify-text);
+}
+.iarf-network .iarf-settings-requests ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+}
+.iarf-network .iarf-settings-requests li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+.iarf-network .iarf-settings-pill {
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    background: var(--notify-sunken);
+    color: var(--notify-muted);
+    font-size: 0.75rem;
+}
+.iarf-network .iarf-settings-footnote {
+    border-top: 1px solid var(--notify-border);
+    font-size: 0.75rem;
+}
+.iarf-network .iarf-settings-timezone {
+    max-width: 22rem;
+    margin-top: 0.875rem;
+}
+
+/* Phones */
+@media (max-width: 639px) {
+    .iarf-network .iarf-notify-row {
+        flex-wrap: wrap;
+        padding-inline: 1rem;
+    }
+    .iarf-network .iarf-notify-always,
+    .iarf-network .iarf-notify-note {
+        padding-inline: 1rem;
+    }
+    .iarf-network .iarf-settings-card {
+        padding: 1rem;
+    }
+    .iarf-network .iarf-settings-tabs {
+        margin-bottom: 1.25rem;
+    }
+}

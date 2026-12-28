@@ -1,0 +1,71 @@
+/* Next Event Ribbon */
+.iarf-cal-ribbon-wrapper {
+    margin-bottom: 20px;
+}
+
+.iarf-cal-ribbon-before-text {
+    margin: 0 0 10px 0;
+    font-size: 1em;
+    color: var(--color-text);
+    line-height: 1.4;
+}
+
+.iarf-cal-ribbon-link {
+    text-decoration: none;
+    display: block;
+    transition: color 0.3s ease;
+}
+
+.iarf-cal-ribbon-link:hover .iarf-cal-ribbon {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+    border-color: var(--color-primary-dark);
+}
+
+.iarf-cal-ribbon {
+    display: flex;
+    align-items: center;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: 10px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.iarf-cal-ribbon-date {
+    background: var(--color-primary);
+    color: var(--color-white);
+    padding: 8px 12px;
+    text-align: center;
+    min-width: 60px;
+    margin-right: 15px;
+}
+
+.iarf-cal-ribbon-date .day {
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.iarf-cal-ribbon-date .month {
+    display: block;
+    font-size: 14px;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.iarf-cal-ribbon-date.wide .day {
+    font-size: 18px;
+}
+
+.iarf-cal-ribbon-title {
+    flex: 1;
+    font-size: 1.1em;
+    font-weight: 300;
+}
+
+.iarf-cal-ribbon-arrow {
+    font-size: 20px;
+    padding: 0 15px;
+}

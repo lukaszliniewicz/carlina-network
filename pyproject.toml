@@ -1,0 +1,45 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+include = [
+    "ops/iarf_search_console.py",
+    "ops/network-email-replies.py",
+    "ops/release-closeout.py",
+    "scripts/local-quality.py",
+    "tests/fresh-site/container/driver.py",
+    "tests/fresh-site/run.py",
+    "tests/fresh-site/tables.py",
+    "tests/email_deployment_crontab_rollback_test.py",
+    "tests/mailbox_worker_test.py",
+    "tests/phase2_email_reply_address_worker_test.py",
+    "tests/local_quality_test.py",
+    "tests/release_closeout_test.py",
+    "tests/search_console_cli_test.py",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "S", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"ops/network-email-replies.py" = ["UP017"] # Production worker venv is Python 3.9.
+"tests/search_console_cli_test.py" = ["S101"]
+# Runs the workflow's own commands; executing them is the point.
+"scripts/local-quality.py" = ["S603", "S607"]
+# Runs git on the workspace's own repositories.
+"ops/release-closeout.py" = ["S603", "S607"]
+"tests/release_closeout_test.py" = ["S603", "S607"]
+# Runs git and the gate itself on a throwaway repository.
+"tests/local_quality_test.py" = ["S603", "S607"]
+# Runs docker and WP-CLI for the fresh-site check; executing them is the point.
+"tests/fresh-site/run.py" = ["S603", "S607"]
+"tests/fresh-site/container/driver.py" = ["S603", "S607"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+files = ["ops/iarf_search_console.py", "tests/search_console_cli_test.py"]
+
+[[tool.mypy.overrides]]
+module = ["google.*"]
+ignore_missing_imports = true

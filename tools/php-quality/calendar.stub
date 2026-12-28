@@ -1,0 +1,9 @@
+<?php
+
+/*
+ * The calendar's folder and address, which iarf-cal.php defines at run time. The values are placeholders: the names
+ * check treats both constants as dynamic (see phpstan-names.neon).
+ */
+
+const IARF_CAL_PLUGIN_DIR = '/native-calendar/';
+const IARF_CAL_PLUGIN_URL = 'https://example.test/native-calendar/';

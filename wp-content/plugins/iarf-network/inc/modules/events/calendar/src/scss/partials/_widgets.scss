@@ -1,0 +1,168 @@
+/* Timezone Widget */
+.iarf-cal-timezone-widget-area {
+    margin-bottom: 20px;
+    border-top: none; /* Assuming controls/header might have a top border */
+}
+
+.iarf-cal-timezone-widget {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.iarf-cal-individual-event .iarf-cal-timezone-widget {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.iarf-cal-timezone-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.iarf-cal-timezone-label {
+    font-weight: bold;
+    color: var(--color-text);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.iarf-cal-timezone-selector {
+    position: relative;
+}
+
+.iarf-cal-timezone-btn {
+    background: var(--color-bg-alt);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 0;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.iarf-cal-timezone-btn:hover,
+.iarf-cal-timezone-btn.active {
+    background: var(--color-primary);
+    color: var(--color-white);
+    border-color: var(--color-primary);
+}
+
+.iarf-cal-timezone-btn i {
+    font-size: 12px;
+}
+
+#iarf-cal-tz-current-name {
+    max-width: 200px; /* Prevent overly long timezone names from breaking layout */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+
+.iarf-cal-timezone-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border: 1px solid #384D68;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    z-index: 1050; /* Ensure it's above other elements */
+    min-width: 250px;
+    max-height: 300px;
+}
+
+#iarf-cal-timezone-search {
+    width: calc(100% - 20px);
+    padding: 8px 10px;
+    border: none;
+    border-bottom: 1px solid #ddd;
+    font-size: 13px;
+    margin:0;
+}
+
+.iarf-cal-timezone-options {
+    max-height: 250px; /* Max height for the scrollable options */
+    overflow-y: auto;
+}
+
+.iarf-cal-timezone-option {
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.iarf-cal-timezone-option:hover {
+    background: #f0f0f0;
+}
+
+/* Timezone Info Frame */
+.iarf-cal-timezone-info {
+    margin-top: 0;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #f0f4f8; /* Light blue-grey, consistent with other notices */
+    border: 1px solid #d6e0ea;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+    position: relative;
+    border-radius: 0;
+}
+
+.iarf-cal-timezone-info i {
+    font-size: 20px;
+    color: var(--color-primary);
+    margin-top: 2px;
+}
+
+.iarf-cal-timezone-info p {
+    margin: 0;
+    flex: 1;
+}
+
+.iarf-cal-timezone-info-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #666;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+}
+
+.iarf-cal-timezone-info-close:hover {
+    opacity: 1;
+    color: #000;
+}
+/* Visitors who are not signed in get this link in the place of a reminder button, and it looks like that button. */
+.iarf-cal-signin-reminders {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+
+    &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+}

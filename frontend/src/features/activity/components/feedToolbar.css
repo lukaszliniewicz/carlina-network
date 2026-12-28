@@ -1,0 +1,7 @@
+.iarf-network .feed-phone-bar__button {
+    --iarf-ui-button-height: 2.75rem;
+    --iarf-ui-button-gap: 0.5rem;
+    --iarf-ui-button-radius: 0.625rem;
+    border-color: var(--iarf-appearance-border, #d4dae1) !important;
+    background-color: var(--iarf-appearance-surface, #fff) !important;
+}

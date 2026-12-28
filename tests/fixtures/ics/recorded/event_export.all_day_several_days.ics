@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//IARF//IARF Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:102@www.example.org
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270317
+SUMMARY:Retreat\, three days
+DESCRIPTION:For more details\, visit: https://www.example.org/event/retreat
+ /\n\nSilent\; mornings only.
+LOCATION:Ośrodek\, Poland
+URL:https://www.example.org/event/retreat/
+END:VEVENT
+END:VCALENDAR

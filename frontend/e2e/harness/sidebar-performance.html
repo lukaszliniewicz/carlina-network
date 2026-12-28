@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Sidebar loading harness</title>
+        <script>
+            // English-only fixture for WordPress' runtime-owned translation bridge.
+            window.wp = {
+                i18n: {
+                    __: (text) => text,
+                    _x: (text) => text,
+                    _n: (single, plural, count) => (count === 1 ? single : plural),
+                    _nx: (single, plural, count) => (count === 1 ? single : plural),
+                    sprintf: (format, ...args) => {
+                        let next = 0;
+                        return format.replace(/%(?:(\d+)\$)?([%sdf])/g, (_match, position, type) => {
+                            if (type === '%') return '%';
+                            const value = args[position ? Number(position) - 1 : next++];
+                            if (type === 'd') return String(Math.trunc(Number(value)) || 0);
+                            if (type === 'f') return String(Number(value) || 0);
+                            return String(value ?? '');
+                        });
+                    },
+                },
+            };
+            window.IARF_Settings = {
+                root: '/wp-json/',
+                nonce: 'test-session',
+                app_root: '/network',
+                user_id: 7,
+                user_slug: 'luke',
+                user_name: 'Test Member',
+                approval_status: 'approved',
+                is_site_admin: new URLSearchParams(window.location.search).has('admin'),
+                initial_groups: Array.from({ length: 80 }, (_, index) => ({
+                    id: index + 1,
+                    name: `Group ${index + 1}`,
+                    link: `/network/groups/group-${index + 1}`,
+                    avatar: `/avatars/group-${index + 1}.svg`,
+                })),
+            };
+        </script>
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="module" src="/sidebar-performance.tsx"></script>
+    </body>
+</html>

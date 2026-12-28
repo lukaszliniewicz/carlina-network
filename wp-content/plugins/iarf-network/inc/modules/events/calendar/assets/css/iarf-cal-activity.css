@@ -1,0 +1,356 @@
+/* --- Card Container --- */
+.iarf-cal-bp-card {
+    display: flex;
+    flex-direction: row;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    margin: 12px 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    position: relative;
+    text-align: left;
+    width: 100%;
+    box-sizing: border-box;
+    line-height: 1.5;
+}
+
+.iarf-cal-bp-card * {
+    box-sizing: border-box !important;
+}
+
+.iarf-cal-bp-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -5px rgba(0,0,0,0.1);
+    border-color: #cbd5e1;
+}
+
+/* Kill Ghost Paragraphs */
+.iarf-cal-bp-card > p { display: none !important; }
+
+/* --- Image Column (Wrapper) --- */
+.iarf-cal-bp-card-thumb {
+    flex: 0 0 150px !important;
+    width: 150px !important;
+    max-width: 150px !important;
+    align-self: stretch !important;
+    min-height: 160px !important;
+    position: relative !important;
+    background-color: #f1f5f9;
+    overflow: hidden !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- THE FIX: Background Image Div --- */
+.iarf-cal-bp-card-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 0.5s ease;
+}
+
+/* Hover Zoom Effect on the background div */
+.iarf-cal-bp-card:hover .iarf-cal-bp-card-bg {
+    transform: scale(1.05);
+}
+
+/* Placeholder Icon */
+.iarf-cal-bp-card-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+}
+.iarf-cal-bp-card-placeholder i {
+    font-size: 2.5rem;
+    opacity: 0.5;
+}
+
+/* --- Content Column --- */
+.iarf-cal-bp-card-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* --- Badge --- */
+.iarf-cal-bp-card-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-bottom: 10px !important;
+    line-height: 1;
+    align-self: flex-start;
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #dbeafe;
+}
+
+/* --- Title --- */
+.iarf-cal-bp-card-title {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    margin: 0 0 6px 0 !important;
+    padding: 0 !important;
+}
+
+.iarf-cal-bp-card-title a {
+    text-decoration: none !important;
+    color: #1e293b !important;
+    display: block;
+    border: none !important;
+    transition: color 0.2s;
+}
+.iarf-cal-bp-card-title a:hover {
+    color: #2563eb !important;
+}
+
+/* --- Meta Data --- */
+.iarf-cal-bp-card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px !important;
+    color: #64748b !important;
+    margin-bottom: 12px !important;
+    font-weight: 500;
+}
+
+.iarf-cal-bp-card-meta > div {
+    display: flex;
+    align-items: center;
+    line-height: 1.4;
+}
+
+.iarf-cal-bp-card-meta i {
+    width: 16px;
+    text-align: center;
+    margin-right: 6px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* --- Description --- */
+.iarf-cal-bp-card-desc {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    color: #475569 !important;
+    margin: 0 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.iarf-cal-bp-card-desc p {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    color: inherit !important;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 550px) {
+    .iarf-cal-bp-card {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .iarf-cal-bp-card-thumb {
+        width: 100% !important;
+        flex: 0 0 200px !important;
+        max-width: 100% !important;
+        height: 200px !important;
+        min-height: 200px !important;
+    }
+
+    .iarf-cal-bp-card-content {
+        padding: 16px;
+    }
+
+    .iarf-cal-bp-card-title {
+        margin-bottom: 16px !important;
+    }
+}
+
+/* --- Dark mode: heading/excerpt pair inside owned v1 boundaries --- */
+/* The card HTML is server-rendered ([iarf-cal-activity-card], rendered by
+ * iarf_cal_get_activity_card_html) and arrives in the React feed canvas as
+ * well as legacy activity pages. Base literals above stay for light mode.
+ * Dark rules fire only inside owned v1 roots where the semantic tokens
+ * resolve: bound `data-iarf-mode='dark'` (self or html), plus one OS-dark
+ * fallback mirror for unbound roots. An explicit Light choice never
+ * matches. Cover photos keep their content treatment (never filtered). */
+html[data-iarf-mode='dark']
+    :is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    .iarf-cal-bp-card,
+:is(
+        .iarf-network[data-iarf-appearance='v1'],
+        .iarf-network [data-iarf-appearance='v1']
+    )[data-iarf-mode='dark']
+    .iarf-cal-bp-card {
+    background-color: var(--iarf-appearance-surface) !important;
+    border-color: var(--iarf-appearance-border) !important;
+    color: var(--iarf-appearance-text) !important;
+}
+html[data-iarf-mode='dark']
+    :is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    .iarf-cal-bp-card:hover,
+:is(
+        .iarf-network[data-iarf-appearance='v1'],
+        .iarf-network [data-iarf-appearance='v1']
+    )[data-iarf-mode='dark']
+    .iarf-cal-bp-card:hover {
+    border-color: var(--iarf-appearance-control-border) !important;
+}
+html[data-iarf-mode='dark']
+    :is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    .iarf-cal-bp-card-thumb,
+:is(
+        .iarf-network[data-iarf-appearance='v1'],
+        .iarf-network [data-iarf-appearance='v1']
+    )[data-iarf-mode='dark']
+    .iarf-cal-bp-card-thumb {
+    background-color: var(--iarf-appearance-sunken) !important;
+}
+html[data-iarf-mode='dark']
+    :is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    .iarf-cal-bp-card-placeholder,
+:is(
+        .iarf-network[data-iarf-appearance='v1'],
+        .iarf-network [data-iarf-appearance='v1']
+    )[data-iarf-mode='dark']
+    .iarf-cal-bp-card-placeholder {
+    color: var(--iarf-appearance-muted) !important;
+}
+html[data-iarf-mode='dark']
+    :is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    .iarf-cal-bp-card-badge,
+:is(
+        .iarf-network[data-iarf-appearance='v1'],
+        .iarf-network [data-iarf-appearance='v1']
+    )[data-iarf-mode='dark']
+    .iarf-cal-bp-card-badge {
+    background-color: var(--iarf-appearance-info-surface) !important;
+    border-color: var(--iarf-appearance-border) !important;
+    color: var(--iarf-appearance-link) !important;
+}
+html[data-iarf-mode='dark']
+    :is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    .iarf-cal-bp-card-title a,
+:is(
+        .iarf-network[data-iarf-appearance='v1'],
+        .iarf-network [data-iarf-appearance='v1']
+    )[data-iarf-mode='dark']
+    .iarf-cal-bp-card-title a {
+    color: var(--iarf-appearance-text) !important;
+}
+html[data-iarf-mode='dark']
+    :is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    .iarf-cal-bp-card-title a:hover,
+:is(
+        .iarf-network[data-iarf-appearance='v1'],
+        .iarf-network [data-iarf-appearance='v1']
+    )[data-iarf-mode='dark']
+    .iarf-cal-bp-card-title a:hover {
+    color: var(--iarf-appearance-link) !important;
+}
+html[data-iarf-mode='dark']
+    :is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    .iarf-cal-bp-card-meta,
+:is(
+        .iarf-network[data-iarf-appearance='v1'],
+        .iarf-network [data-iarf-appearance='v1']
+    )[data-iarf-mode='dark']
+    .iarf-cal-bp-card-meta {
+    color: var(--iarf-appearance-muted) !important;
+}
+html[data-iarf-mode='dark']
+    :is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    .iarf-cal-bp-card-desc,
+:is(
+        .iarf-network[data-iarf-appearance='v1'],
+        .iarf-network [data-iarf-appearance='v1']
+    )[data-iarf-mode='dark']
+    .iarf-cal-bp-card-desc {
+    color: var(--iarf-appearance-muted) !important;
+}
+:is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    .iarf-cal-bp-card :focus-visible {
+    outline: 2px solid var(--iarf-appearance-focus);
+    outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-iarf-mode])
+        :is(
+            .iarf-network[data-iarf-appearance='v1']:not([data-iarf-mode]),
+            .iarf-network [data-iarf-appearance='v1']:not([data-iarf-mode])
+        )
+        .iarf-cal-bp-card {
+        background-color: var(--iarf-appearance-surface) !important;
+        border-color: var(--iarf-appearance-border) !important;
+        color: var(--iarf-appearance-text) !important;
+    }
+    html:not([data-iarf-mode])
+        :is(
+            .iarf-network[data-iarf-appearance='v1']:not([data-iarf-mode]),
+            .iarf-network [data-iarf-appearance='v1']:not([data-iarf-mode])
+        )
+        :is(.iarf-cal-bp-card-thumb, .iarf-cal-bp-card-placeholder) {
+        background-color: var(--iarf-appearance-sunken) !important;
+        color: var(--iarf-appearance-muted) !important;
+    }
+    html:not([data-iarf-mode])
+        :is(
+            .iarf-network[data-iarf-appearance='v1']:not([data-iarf-mode]),
+            .iarf-network [data-iarf-appearance='v1']:not([data-iarf-mode])
+        )
+        .iarf-cal-bp-card-badge {
+        background-color: var(--iarf-appearance-info-surface) !important;
+        border-color: var(--iarf-appearance-border) !important;
+        color: var(--iarf-appearance-link) !important;
+    }
+    html:not([data-iarf-mode])
+        :is(
+            .iarf-network[data-iarf-appearance='v1']:not([data-iarf-mode]),
+            .iarf-network [data-iarf-appearance='v1']:not([data-iarf-mode])
+        )
+        .iarf-cal-bp-card-title a {
+        color: var(--iarf-appearance-text) !important;
+    }
+    html:not([data-iarf-mode])
+        :is(
+            .iarf-network[data-iarf-appearance='v1']:not([data-iarf-mode]),
+            .iarf-network [data-iarf-appearance='v1']:not([data-iarf-mode])
+        )
+        :is(.iarf-cal-bp-card-meta, .iarf-cal-bp-card-desc) {
+        color: var(--iarf-appearance-muted) !important;
+    }
+}

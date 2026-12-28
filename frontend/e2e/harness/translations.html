@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-GB">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Translations harness</title>
+        <script>
+            // English-only fixture for WordPress' runtime-owned translation bridge.
+            window.wp = {
+                i18n: {
+                    __: (text) => text,
+                    _x: (text) => text,
+                    _n: (single, plural, count) => (count === 1 ? single : plural),
+                    _nx: (single, plural, count) => (count === 1 ? single : plural),
+                    sprintf: (format, ...args) => {
+                        let next = 0;
+                        return format.replace(
+                            /%(?:(\d+)\$)?([%sdf])/g,
+                            (_match, position, type) => {
+                                if (type === '%') return '%';
+                                const value = args[position ? Number(position) - 1 : next++];
+                                if (type === 'd') return String(Math.trunc(Number(value)) || 0);
+                                if (type === 'f') return String(Number(value) || 0);
+                                return String(value ?? '');
+                            },
+                        );
+                    },
+                },
+            };
+            // The settings are read when the modules load, so the page's address sets them:
+            // ?user=0 signed out, ?reviewer=0 no role, ?workbench=<url>, ?mode=dark.
+            (() => {
+                const params = new URLSearchParams(window.location.search);
+                const user = Number(params.get('user') ?? 7);
+                if (params.get('mode') === 'dark')
+                    document.documentElement.dataset.iarfMode = 'dark';
+                else document.documentElement.dataset.iarfMode = 'light';
+                window.IARF_Settings = {
+                    root: '/wp-json/',
+                    nonce: 'test-session',
+                    app_root: '/network',
+                    login_url: '/wp-login.php',
+                    user_id: user,
+                    user_slug: user ? 'ana' : '',
+                    user_name: user ? 'Ana Example' : '',
+                    approval_status: user ? 'approved' : '',
+                    is_site_admin: false,
+                    interface_language: 'en-GB',
+                    locale: 'en_GB',
+                    support_contact: { email: 'help@example.test', label: 'Network support' },
+                    initial_groups: [],
+                    translations: {
+                        workbench_url: params.get('workbench') || '',
+                        reviewer: params.get('reviewer') !== '0' && user > 0,
+                    },
+                };
+            })();
+        </script>
+    </head>
+    <body
+        class="has-app-sidebar"
+        data-iarf-appearance="v1"
+        data-iarf-product="network"
+        style="
+            margin: 0;
+            background: var(--iarf-appearance-canvas);
+            color: var(--iarf-appearance-text);
+        "
+    >
+        <div id="root"></div>
+        <script type="module" src="/translations.tsx"></script>
+    </body>
+</html>

@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkiarf_calendar||=[]).push([[328],{67(e,t,a){a.r(t),a.d(t,{default:()=>n});var n={code:"hu",week:{dow:1,doy:4},prevText:"Vissza",nextText:"Előre",todayText:"Ma",yearText:"Év",monthText:"Hónap",weekTextLong:"Hét",dayText:"Nap",listText:"Lista",allDayText:"Egész\nnap",moreLinkText:"további",noEventsText:"Nincs megjeleníthető esemény"}}}]);

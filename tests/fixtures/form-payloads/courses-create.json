@@ -1,0 +1,273 @@
+{
+  "form": "course create (iarf-lms/v1/courses), body from the wizard defaults as prepareDraftCoursePayload passes them",
+  "method": "POST",
+  "route": "/iarf-lms/v1/courses",
+  "cases": [
+    {
+      "name": "new course with the wizard defaults",
+      "body": {
+        "title": "Kurs próbny",
+        "description": "",
+        "type": "live",
+        "status": "draft",
+        "image_url": "",
+        "cover_mode": "fixed",
+        "header_layout": "immersive",
+        "header_image_fit": "contain",
+        "image_attachment_id": 0,
+        "image_thumbnail_path": "",
+        "image_position": {
+          "x": 50,
+          "y": 50
+        },
+        "catalogue_image_url": "",
+        "catalogue_image_attachment_id": 0,
+        "catalogue_image_thumbnail_path": "",
+        "catalogue_image_position": {
+          "x": 50,
+          "y": 50
+        },
+        "access_mode": "members",
+        "show_in_library": false,
+        "public_preview": false,
+        "units_open": "all",
+        "hour_before_reminder": false,
+        "is_completed": false,
+        "max_enrollment": 0,
+        "notify_participants": true,
+        "recording_plan": "unspecified",
+        "timezone": "Europe/Warsaw",
+        "source_language": "en",
+        "manager_user_id": 5,
+        "contributors": [],
+        "organisers": [
+          {
+            "library_author_id": 61,
+            "role": "organiser",
+            "name": "Free Religion Institute",
+            "display_name": "",
+            "sort_order": 0,
+            "grant_access": false,
+            "receive_notifications": false
+          }
+        ]
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "series in members access",
+      "body": {
+        "title": "Seria o kwestiach wiary",
+        "description": "",
+        "type": "series",
+        "status": "draft",
+        "image_url": "",
+        "cover_mode": "fixed",
+        "header_layout": "immersive",
+        "header_image_fit": "contain",
+        "image_attachment_id": 0,
+        "image_thumbnail_path": "",
+        "image_position": {
+          "x": 50,
+          "y": 50
+        },
+        "catalogue_image_url": "",
+        "catalogue_image_attachment_id": 0,
+        "catalogue_image_thumbnail_path": "",
+        "catalogue_image_position": {
+          "x": 50,
+          "y": 50
+        },
+        "access_mode": "members",
+        "show_in_library": false,
+        "public_preview": false,
+        "units_open": "all",
+        "hour_before_reminder": false,
+        "is_completed": false,
+        "max_enrollment": 0,
+        "notify_participants": true,
+        "recording_plan": "unspecified",
+        "timezone": "Europe/Warsaw",
+        "source_language": "en",
+        "manager_user_id": 5,
+        "contributors": [],
+        "organisers": [
+          {
+            "library_author_id": 61,
+            "role": "organiser",
+            "name": "Free Religion Institute",
+            "display_name": "",
+            "sort_order": 0,
+            "grant_access": false,
+            "receive_notifications": false
+          }
+        ]
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "capped course listed in the library",
+      "body": {
+        "title": "Warsztat z ograniczonym miejscem",
+        "description": "",
+        "type": "live",
+        "status": "draft",
+        "image_url": "",
+        "cover_mode": "fixed",
+        "header_layout": "immersive",
+        "header_image_fit": "contain",
+        "image_attachment_id": 0,
+        "image_thumbnail_path": "",
+        "image_position": {
+          "x": 50,
+          "y": 50
+        },
+        "catalogue_image_url": "",
+        "catalogue_image_attachment_id": 0,
+        "catalogue_image_thumbnail_path": "",
+        "catalogue_image_position": {
+          "x": 50,
+          "y": 50
+        },
+        "access_mode": "members",
+        "show_in_library": true,
+        "public_preview": false,
+        "units_open": "all",
+        "hour_before_reminder": false,
+        "is_completed": false,
+        "max_enrollment": 20,
+        "notify_participants": true,
+        "recording_plan": "unspecified",
+        "timezone": "Europe/Warsaw",
+        "source_language": "en",
+        "manager_user_id": 5,
+        "contributors": [],
+        "organisers": [
+          {
+            "library_author_id": 61,
+            "role": "organiser",
+            "name": "Free Religion Institute",
+            "display_name": "",
+            "sort_order": 0,
+            "grant_access": false,
+            "receive_notifications": false
+          }
+        ]
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "name": "course type outside the list",
+      "body": {
+        "title": "Kurs próbny",
+        "description": "",
+        "type": "workshop",
+        "status": "draft",
+        "image_url": "",
+        "cover_mode": "fixed",
+        "header_layout": "immersive",
+        "header_image_fit": "contain",
+        "image_attachment_id": 0,
+        "image_thumbnail_path": "",
+        "image_position": {
+          "x": 50,
+          "y": 50
+        },
+        "catalogue_image_url": "",
+        "catalogue_image_attachment_id": 0,
+        "catalogue_image_thumbnail_path": "",
+        "catalogue_image_position": {
+          "x": 50,
+          "y": 50
+        },
+        "access_mode": "members",
+        "show_in_library": false,
+        "public_preview": false,
+        "units_open": "all",
+        "hour_before_reminder": false,
+        "is_completed": false,
+        "max_enrollment": 0,
+        "notify_participants": true,
+        "recording_plan": "unspecified",
+        "timezone": "Europe/Warsaw",
+        "source_language": "en",
+        "manager_user_id": 5,
+        "contributors": [],
+        "organisers": [
+          {
+            "library_author_id": 61,
+            "role": "organiser",
+            "name": "Free Religion Institute",
+            "display_name": "",
+            "sort_order": 0,
+            "grant_access": false,
+            "receive_notifications": false
+          }
+        ]
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      }
+    },
+    {
+      "name": "title missing",
+      "body": {
+        "description": "",
+        "type": "live",
+        "status": "draft",
+        "image_url": "",
+        "cover_mode": "fixed",
+        "header_layout": "immersive",
+        "header_image_fit": "contain",
+        "image_attachment_id": 0,
+        "image_thumbnail_path": "",
+        "image_position": {
+          "x": 50,
+          "y": 50
+        },
+        "catalogue_image_url": "",
+        "catalogue_image_attachment_id": 0,
+        "catalogue_image_thumbnail_path": "",
+        "catalogue_image_position": {
+          "x": 50,
+          "y": 50
+        },
+        "access_mode": "members",
+        "show_in_library": false,
+        "public_preview": false,
+        "units_open": "all",
+        "hour_before_reminder": false,
+        "is_completed": false,
+        "max_enrollment": 0,
+        "notify_participants": true,
+        "recording_plan": "unspecified",
+        "timezone": "Europe/Warsaw",
+        "source_language": "en",
+        "manager_user_id": 5,
+        "contributors": [],
+        "organisers": [
+          {
+            "library_author_id": 61,
+            "role": "organiser",
+            "name": "Free Religion Institute",
+            "display_name": "",
+            "sort_order": 0,
+            "grant_access": false,
+            "receive_notifications": false
+          }
+        ]
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_missing_callback_param"
+      }
+    }
+  ]
+}

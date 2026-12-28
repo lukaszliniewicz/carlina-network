@@ -1,0 +1,189 @@
+/* Base Styles */
+.iarf-cal-container {
+    position: relative;
+    font-family: inherit;
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+.iarf-cal-container *,
+.iarf-cal-modal * {
+    box-sizing: border-box;
+}
+
+/* Loading */
+.iarf-cal-loading {
+    text-align: center;
+    padding: 40px;
+    color: var(--color-text);
+    display: none;
+}
+
+.iarf-cal-loading.active {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    pointer-events: none;
+}
+
+// Reserve the full cards embed before its independent initial sections arrive.
+// Removed after loading, including empty/error results and compact widgets.
+.iarf-cal-content.is-initial-loading {
+    min-height: min(680px, 80vh);
+}
+
+/* Lists styling */
+.iarf-cal-container ul,
+.iarf-cal-container ol {
+    margin: 15px 0;
+    padding-left: 30px;
+    list-style-position: outside;
+}
+
+.iarf-cal-container ul {
+    list-style-type: square;
+}
+
+.iarf-cal-container ol {
+    list-style-type: decimal;
+}
+
+.iarf-cal-container li {
+    margin-bottom: 8px;
+    line-height: 1.6;
+    color: var(--color-text);
+}
+
+.iarf-cal-container ul ul,
+.iarf-cal-container ol ol,
+.iarf-cal-container ul ol,
+.iarf-cal-container ol ul {
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+/* Error messages */
+.iarf-cal-error {
+    color: #d32f2f;
+    padding: 12px;
+    background: #ffebee;
+    border: 1px solid #d32f2f;
+    margin: 10px 0;
+    border-radius: 0;
+}
+
+/* Success messages */
+.iarf-cal-success {
+    color: #388e3c;
+    padding: 12px;
+    background: #e8f5e9;
+    border: 1px solid #388e3c;
+    margin: 10px 0;
+    border-radius: 0;
+}
+
+/* Loading overlay for forms */
+.iarf-cal-form-loading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.iarf-cal-form-loading i {
+    font-size: 36px;
+    color: var(--color-primary);
+}
+
+/* Fix for select dropdowns in modals */
+.iarf-cal-modal select {
+    max-width: 100%;
+}
+
+/* Print styles */
+@media print {
+    .iarf-cal-controls,
+    .iarf-cal-event-actions,
+    .iarf-cal-load-past,
+    .iarf-cal-modal {
+        display: none !important;
+    }
+
+    .iarf-cal-list-item,
+    .iarf-cal-card {
+        page-break-inside: avoid;
+    }
+
+    .iarf-cal-container * {
+        color: #000 !important;
+        background: white !important;
+        border-color: #000 !important;
+    }
+}
+
+/* Focus indicators for accessibility */
+.iarf-cal-container a:focus,
+.iarf-cal-container button:focus,
+.iarf-cal-container input:focus,
+.iarf-cal-container select:focus,
+.iarf-cal-container textarea:focus,
+.iarf-cal-collapsible-header:focus {
+    outline: 0;
+    box-shadow: 0 0 0 2px var(--color-primary-subtle);
+}
+
+.iarf-cal-container input:focus,
+.iarf-cal-container select:focus,
+.iarf-cal-container textarea:focus {
+    border-color: var(--color-primary);
+}
+
+/* High contrast support */
+@media (prefers-contrast: high) {
+    .iarf-cal-container {
+        --primary-color: #000;
+        --primary-bg: #fff;
+        --border-color: #000;
+    }
+
+    .iarf-cal-container *,
+    .iarf-cal-action-btn,
+    .iarf-cal-view-btn,
+    .iarf-cal-filter-btn,
+    .iarf-cal-submit-btn,
+    .iarf-cal-cancel-btn {
+        color: var(--primary-color);
+        background: var(--primary-bg);
+        border-color: var(--border-color);
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .iarf-cal-container *,
+    .iarf-cal-action-btn,
+    .iarf-cal-view-btn,
+    .iarf-cal-filter-btn,
+    .iarf-cal-submit-btn,
+    .iarf-cal-cancel-btn {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* Design Options */
+.iarf-cal-no-borders .iarf-cal-list-item,
+.iarf-cal-no-borders .iarf-cal-card,
+.iarf-cal-no-borders .iarf-cal-controls,
+.iarf-cal-no-borders .iarf-cal-calendar,
+.iarf-cal-no-borders .iarf-cal-list-item.highlighted,
+.iarf-cal-no-borders .iarf-cal-card.highlighted {
+    border: none !important;
+}

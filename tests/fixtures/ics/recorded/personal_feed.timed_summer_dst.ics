@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Generic Community//Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Fixture calendar
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:member11@example.org
+DTSTAMP:19700101T000000Z
+SEQUENCE:0
+DTSTART:20270701T160000Z
+DTEND:20270701T173000Z
+SUMMARY:Council call\; budget\, reports
+DESCRIPTION:Agenda: budget\, reports\;\nvotes at 17:00\n\nhttps://www.examp
+ le.org/event/council-call/
+LOCATION:Online\;\nZoom
+URL:https://www.example.org/event/council-call/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Member profile visual harness</title>
+    <style>
+      :root {
+        --iarf-color-primary: #246fbd;
+        --iarf-color-primary-dark: #1a5494;
+        --iarf-color-primary-light: #4a8ad6;
+        --iarf-color-primary-subtle: #e8f2ff;
+      }
+    </style>
+    <script>
+      window.wp = {
+          i18n: {
+              __: (text) => text,
+              _x: (text) => text,
+              _n: (single, plural, count) => (count === 1 ? single : plural),
+              _nx: (single, plural, count) => (count === 1 ? single : plural),
+              sprintf: (format, ...args) => {
+                  let next = 0;
+                  return format.replace(
+                      /%(?:(\d+)\$)?([%sdf])/g,
+                      (_match, position, type) => {
+                          if (type === '%') return '%';
+                          const value = args[position ? Number(position) - 1 : next++];
+                          if (type === 'd') return String(Math.trunc(Number(value)) || 0);
+                          if (type === 'f') return String(Number(value) || 0);
+                          return String(value ?? '');
+                      },
+                  );
+              },
+          },
+      };
+      window.IARF_Settings = {
+        root: '/wp-json/',
+        nonce: 'visual-harness',
+        app_root: '/network',
+        base_path: '/',
+        user_id: 7,
+        user_slug: 'luke',
+        user_name: 'Alex (Al) Example',
+        timezone: 'Europe/Warsaw',
+        approval_status: 'approved',
+        is_site_admin: false
+      };
+    </script>
+  </head>
+  <body class="bg-gray-50">
+    <div id="root"></div>
+    <script type="module" src="/member-profile.tsx"></script>
+  </body>
+</html>

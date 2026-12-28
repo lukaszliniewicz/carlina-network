@@ -1,0 +1,30 @@
+{
+  "name": "error-503-starting",
+  "recorded_from": "Produced in-process by Pandrator 0.17.0's own StartupGate (pandrator/web/startup_gate.py), the gate that answers while the app is being prepared; see tools/pandrator/README.md",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/translation-projects/339e82d8-95fe-4f75-ba5d-6d7baae5335e",
+    "headers": {
+      "Authorization": "<redacted>",
+      "Accept": "application/json"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 503,
+    "headers": {
+      "Retry-After": "5",
+      "Cache-Control": "no-store",
+      "Content-Type": "application/json",
+      "Content-Length": "163"
+    },
+    "body": {
+      "error": {
+        "code": "starting",
+        "message": "Pandrator is getting ready (its library is being prepared). Try again in a moment.",
+        "details": null,
+        "request_id": ""
+      }
+    }
+  }
+}

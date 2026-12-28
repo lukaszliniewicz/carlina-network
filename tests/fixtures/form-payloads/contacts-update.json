@@ -1,0 +1,63 @@
+{
+  "form": "group contact edit (groups/{id}/contacts/{contact_id}), bodies from buildContactPatch",
+  "method": "PATCH",
+  "route": "/iarf/v1/groups/{id}/contacts/{contact_id}",
+  "cases": [
+    {
+      "name": "change the location only",
+      "body": {
+        "location": "Kraków"
+      },
+      "expect": {
+        "status": 200
+      },
+      "url": {
+        "id": "7",
+        "contact_id": "12"
+      }
+    },
+    {
+      "name": "clear the next step due date",
+      "body": {
+        "next_step_due": null
+      },
+      "expect": {
+        "status": 200
+      },
+      "url": {
+        "id": "7",
+        "contact_id": "12"
+      }
+    },
+    {
+      "name": "stage outside the list",
+      "body": {
+        "location": "Kraków",
+        "stage": "vip"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "7",
+        "contact_id": "12"
+      }
+    },
+    {
+      "name": "expected revision sent as text",
+      "body": {
+        "location": "Kraków",
+        "expected_revision": "seven"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "7",
+        "contact_id": "12"
+      }
+    }
+  ]
+}

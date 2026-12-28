@@ -1,0 +1,118 @@
+@import '../../../../wp-content/plugins/iarf-network/inc/appearance-v1/tokens.css';
+@import './controls.css';
+@import './content.scss';
+@import './content-washes.scss';
+@import './network-polish.scss';
+@import './lms-calendar-polish.scss';
+@import './meetings.scss';
+@import './messages.css';
+@import '../components/ui/controls.scss';
+
+/* Rebind existing shell variables only at the shell and its explicit light islands. */
+.iarf-network .sidebar[data-iarf-appearance='v1'],
+.iarf-network .sidebar [data-iarf-appearance='legacy-light'] {
+    --wp--preset--color--background-alt: var(--iarf-appearance-sunken);
+    --wp--preset--color--white: var(--iarf-appearance-surface);
+    --wp--preset--color--foreground: var(--iarf-appearance-text);
+    --wp--preset--color--text-muted: var(--iarf-appearance-muted);
+    --wp--preset--color--border: var(--iarf-appearance-border);
+    --wp--preset--color--primary: var(--iarf-appearance-link);
+    --wp--preset--color--primary-subtle: var(--iarf-appearance-selection);
+    --color-gray-50: var(--iarf-appearance-sunken);
+    --color-gray-100: var(--iarf-appearance-sunken);
+    --color-gray-200: var(--iarf-appearance-border);
+    --color-gray-300: var(--iarf-appearance-control-border);
+    --color-gray-400: var(--iarf-appearance-muted);
+    --color-gray-500: var(--iarf-appearance-muted);
+    --color-gray-600: var(--iarf-appearance-muted);
+    --color-gray-700: var(--iarf-appearance-text);
+    --color-gray-800: var(--iarf-appearance-text);
+    --color-gray-900: var(--iarf-appearance-text);
+    --color-blue-50: var(--iarf-appearance-selection);
+    --color-blue-100: var(--iarf-appearance-selection);
+    --color-blue-600: var(--iarf-appearance-link);
+    --color-blue-700: var(--iarf-appearance-link);
+    color: var(--iarf-appearance-text);
+    background: var(--iarf-appearance-sunken);
+}
+.iarf-network .sidebar[data-iarf-appearance='v1'] .counter {
+    background: var(--iarf-appearance-action);
+    color: var(--iarf-appearance-on-action);
+}
+.iarf-network .sidebar[data-iarf-appearance='v1'] .bg-white {
+    background: var(--iarf-appearance-surface);
+}
+.iarf-network .sidebar[data-iarf-appearance='v1'] :focus-visible {
+    outline: 2px solid var(--iarf-appearance-focus);
+    outline-offset: 2px;
+}
+.iarf-network .sidebar .iarf-appearance-control {
+    margin: 0.5rem;
+    color: var(--iarf-appearance-text);
+}
+.iarf-network .sidebar .iarf-appearance-panel {
+    position: static;
+    width: 100%;
+    padding: 0.625rem;
+    box-shadow: none;
+}
+@media (min-width: 1024px) {
+    .iarf-network
+        .sidebar:not(:hover):not(:has(:focus-visible)):not(.flyout-active):not(.mobile-active):not(
+            :has(.iarf-appearance-control[open])
+        )
+        .iarf-appearance-control
+        > summary
+        > span:last-child {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+}
+.network-anonymous-appearance {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0.5rem 1rem;
+    position: relative;
+    z-index: 40;
+}
+/* A site whose own header carries the appearance control leaves this strip empty. */
+.network-anonymous-appearance:empty {
+    display: none;
+}
+.network-navigation-toggle {
+    display: none;
+}
+/* The dot for news on the app's own menu button. A theme with a button of its own styles it there. */
+.network-navigation-toggle .iarf-header-update-indicator {
+    position: absolute;
+    inset-block-start: -4px;
+    inset-inline-end: -4px;
+    display: block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #d63638;
+    pointer-events: none;
+}
+@media (max-width: 1023px) {
+    .network-navigation-toggle {
+        display: block;
+        min-height: 44px;
+        margin: 0.5rem;
+        padding: 0.5rem 1rem;
+        border: 1px solid #9daab6;
+        border-radius: 0.375rem;
+        color: #17324d;
+        background: #fff;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .iarf-network .sidebar[data-iarf-appearance='v1'],
+    .iarf-network .sidebar[data-iarf-appearance='v1'] * {
+        transition-duration: 0s;
+    }
+}

@@ -1,0 +1,192 @@
+/*
+ * The Translations screens and the reader's form in the Network (TR-32b). The shared
+ * stylesheet (inc/review-v1/ui/review.css) lays them out and reads the appearance tokens;
+ * this file only fits it to the app, as anatomy section 5 lets a host.
+ *
+ * Headings are the app's Heading primitive, whose type wins with !important, and which
+ * also clears every margin. The shared spacing under each title comes back here.
+ */
+
+.iarf-network
+    .iarf-review
+    :is(
+        .iarf-review__title,
+        .iarf-review-item__title,
+        .iarf-review-section__title,
+        .iarf-review-dialog__title,
+        .iarf-review-passage__label
+    ).iarf-ui-heading {
+    margin-block: 0 0.5rem !important;
+}
+
+.iarf-network .iarf-review-dialog__title.iarf-ui-heading {
+    margin-block: 0 1rem !important;
+}
+
+/* A view's heading takes focus when the view changes; the ring shows for the keyboard only. */
+.iarf-network .iarf-review [data-review-view-title]:focus {
+    outline: none;
+}
+
+.iarf-network .iarf-review [data-review-view-title]:focus-visible {
+    outline: 2px solid var(--iarf-appearance-focus, currentColor);
+    outline-offset: 4px;
+}
+
+/*
+ * The app rings whatever has focus (an outline and a white halo), which would ring each gap
+ * of a formatted passage. The passage rings as a whole while a gap has focus (anatomy 4.3),
+ * so a gap shows none; an empty one keeps its line to write on.
+ */
+.iarf-network .iarf-review .iarf-review-gap:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+.iarf-network
+    .iarf-review
+    iarf-passage-editor:focus-within
+    .iarf-review-gap[data-empty]:focus-visible {
+    box-shadow: inset 0 -1px 0 var(--_control);
+}
+
+/* The back link above a queue or the earlier versions, as the item has it. */
+.iarf-translations-back {
+    margin-block: 0 0.75rem;
+}
+
+.iarf-translations-intro {
+    max-inline-size: 40rem;
+    margin-block: 0 1rem;
+    line-height: 1.6;
+}
+
+/* Below the passages: deleting a draft and withdrawing, kept apart from the action bar. */
+.iarf-translations-withdraw {
+    justify-content: flex-end;
+    margin-block-start: 1.5rem;
+}
+
+/* A handed-in passage shown against the live text: read as text, with an Edit button beside it. */
+.iarf-translations-compare {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+}
+
+.iarf-translations-compare__edit,
+.iarf-translations-compare__back {
+    margin-block-start: 0.5rem;
+}
+
+/* The reader's form holds two passage editors: a little wider than a plain dialog. */
+.iarf-review-dialog.iarf-translations-suggest {
+    max-inline-size: 40rem;
+    max-block-size: calc(100dvh - 2rem);
+    overflow-y: auto;
+}
+
+/* The form's title shares its line with the close button, in the corner. */
+.iarf-translations-suggest__head {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.iarf-translations-suggest__close {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    margin-block-start: -0.75rem;
+    margin-inline-end: -0.75rem;
+    color: var(--_muted);
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: var(--_radius);
+}
+
+.iarf-translations-suggest__close:hover {
+    color: var(--_text);
+    background: var(--_sunken);
+}
+
+/* "Choose another part" sits in the part's line, as a link: it changes the part, not the form. */
+.iarf-translations-switch {
+    padding: 0;
+    font: inherit;
+    color: var(--_link);
+    text-decoration: underline;
+    cursor: pointer;
+    background: none;
+    border: 0;
+}
+
+/*
+ * The empty gaps outside a paragraph (where the English has nothing) are the editor's
+ * structure, not places to write: in the reader's form they take no width and no line.
+ */
+.iarf-review.iarf-translations-suggest
+    [data-quiet-start]
+    .iarf-review-rich
+    > .iarf-review-gap[data-empty]:first-child,
+.iarf-review.iarf-translations-suggest
+    [data-quiet-end]
+    .iarf-review-rich
+    > .iarf-review-gap[data-empty]:last-child {
+    padding-inline: 0;
+    box-shadow: none;
+}
+
+/* Below the app's small breakpoint: Send across the form's foot, where the thumb is. */
+@media (max-width: 639.98px) {
+    .iarf-translations-suggest .iarf-review-dialog__buttons > .iarf-review-button {
+        flex: 1 1 100%;
+    }
+
+    /* Filters that wrap keep the lines' rhythm. */
+    .iarf-review .iarf-review-filters {
+        row-gap: 0;
+    }
+
+    .iarf-review .iarf-review-filter {
+        min-block-size: 2rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .iarf-network .iarf-review :is(.iarf-review-actions, .iarf-review-bulk) {
+        padding-inline-end: calc(4rem + env(safe-area-inset-right, 0px));
+    }
+}
+
+/* Matched words in the form's list of parts. */
+.iarf-translations-suggest mark {
+    color: inherit;
+    background: var(--iarf-appearance-selection, color-mix(in srgb, LinkText 14%, Canvas));
+}
+
+/*
+ * The host's dark mode gives every textarea a field's fill and edge, with !important
+ * (shared/appearance/content.scss). The review's plain fields keep their own look, as its
+ * formatted ones do: text at rest, a fill on hover, an edge with focus, and an edge in the
+ * reader's form.
+ */
+.iarf-network .iarf-review.iarf-review textarea.iarf-review-field {
+    background-color: var(--_canvas) !important;
+    border-color: transparent !important;
+}
+
+.iarf-network .iarf-review.iarf-review textarea.iarf-review-field:hover {
+    background-color: var(--_sunken) !important;
+}
+
+.iarf-network .iarf-review.iarf-review .iarf-review-suggest textarea.iarf-review-field,
+.iarf-network .iarf-review.iarf-review textarea.iarf-review-field:focus {
+    background-color: var(--_canvas) !important;
+    border-color: var(--_control) !important;
+}

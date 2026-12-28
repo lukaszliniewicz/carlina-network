@@ -1,0 +1,7 @@
+# The public Free Library commit that the Library agreement job checks out
+# (scripts/fetch-free-library.mjs, the free-library job in quality.yml).
+# Move it to a newer commit on lukaszliniewicz/carlina-library's main when a
+# Library change that these checks depend on has landed, and in the same change
+# as the Network change that depends on it. The commit must be on that public
+# repository: an unpublished commit cannot be fetched and fails the job.
+6c38d5825e17e4851c204ecde590c4bff7687d73

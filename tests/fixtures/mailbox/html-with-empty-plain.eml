@@ -1,0 +1,19 @@
+From: Member Example <member@example.test>
+To: IARF <member33@example.org>
+Subject: Re: Agenda
+Message-ID: <empty-plain@example.test>
+Date: Tue, 28 Jul 2026 16:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="iarf-boundary"
+
+--iarf-boundary
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+
+--iarf-boundary
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+<html><body><p>Please review the <a href="https://example.test/agenda">agenda</a>.</p><ul><li>Finance</li><li>Governance</li></ul><div class="gmail_quote">On Tue, IARF wrote:<br>Quoted notification</div></body></html>
+--iarf-boundary--

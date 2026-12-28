@@ -1,0 +1,97 @@
+[
+    {
+        "id": 41,
+        "type": "private",
+        "subject": "",
+        "updated_at": "2026-12-26 10:04:00",
+        "last_message_preview": "Ann left the conversation",
+        "unread_count": 0,
+        "excerpt": "Ann left the conversation",
+        "date": "2026-12-26T10:04:00+00:00",
+        "recipients": [
+            {
+                "user_id": 5,
+                "name": "Ann",
+                "avatar": {
+                    "thumb": "https://example.test/avatar/5"
+                }
+            }
+        ]
+    },
+    {
+        "id": 40,
+        "type": "group",
+        "subject": "Team & more",
+        "updated_at": "2026-12-26 10:03:00",
+        "last_message_preview": "Bo named the conversation \"Team &amp; more\"",
+        "unread_count": 0,
+        "excerpt": "Bo named the conversation \"Team &amp; more\"",
+        "date": "2026-12-26T10:03:00+00:00",
+        "recipients": [
+            {
+                "user_id": 3,
+                "name": "Bo",
+                "avatar": {
+                    "thumb": "https://example.test/avatar/3"
+                }
+            }
+        ]
+    },
+    {
+        "id": 39,
+        "type": "private",
+        "subject": "",
+        "updated_at": "2026-12-26 10:02:00",
+        "last_message_preview": "Sent an attachment",
+        "unread_count": 0,
+        "excerpt": "Sent an attachment",
+        "date": "2026-12-26T10:02:00+00:00",
+        "recipients": [
+            {
+                "user_id": 3,
+                "name": "Bo",
+                "avatar": {
+                    "thumb": "https://example.test/avatar/3"
+                }
+            }
+        ]
+    },
+    {
+        "id": 38,
+        "type": "private",
+        "subject": "",
+        "updated_at": "2026-12-26 10:01:00",
+        "last_message_preview": "Lunch &amp; tea?",
+        "unread_count": 0,
+        "excerpt": "Lunch &amp; tea?",
+        "date": "2026-12-26T10:01:00+00:00",
+        "recipients": [
+            {
+                "user_id": 5,
+                "name": "Ann",
+                "avatar": {
+                    "thumb": "https://example.test/avatar/5"
+                }
+            }
+        ]
+    },
+    {
+        "id": 37,
+        "type": "private",
+        "subject": "",
+        "updated_at": "2026-12-26 10:00:00",
+        "last_message_preview": "Ann left the conversation",
+        "unread_count": 0,
+        "excerpt": "Ann left the conversation",
+        "date": "2026-12-26T10:00:00+00:00",
+        "recipients": [
+            {
+                "user_id": 3,
+                "name": "Bo",
+                "avatar": {
+                    "thumb": "https://example.test/avatar/3"
+                }
+            }
+        ]
+    }
+]

@@ -1,0 +1,43 @@
+# The whole plugin at level 5. phpstan-baseline.neon holds the notes that were there when the whole plugin came
+# under this check on 26 December 2026; a new note fails the run. Do not raise a count in it to absorb a change.
+includes:
+    - phpstan-baseline.neon
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+parameters:
+    phpVersion: 80300
+    level: 5
+    tmpDir: ../../.cache/phpstan
+    # A value from WordPress or a plugin may differ from what its documentation says, so guards on it are welcome.
+    treatPhpDocTypesAsCertain: false
+    # A query changes $wpdb->last_error, so a value read before a call says nothing about the one after it.
+    rememberPossiblyImpureFunctionValues: false
+    parallel:
+        maximumNumberOfProcesses: 3
+    dynamicConstantNames:
+        - ABSPATH
+        - WP_CONTENT_DIR
+        - WP_PLUGIN_DIR
+        - WPMU_PLUGIN_DIR
+        - WP_LANG_DIR
+        - IARF_CAL_PLUGIN_DIR
+        - IARF_CAL_PLUGIN_URL
+    bootstrapFiles:
+        - ../../wp-content/plugins/iarf-network/vendor/autoload.php
+    scanFiles:
+        - ../../wp-content/plugins/iarf-network/vendor/woocommerce/action-scheduler/functions.php
+        - buddypress.stub
+        - buddypress-names.stub
+        - wp-cli.stub
+        - free-library.stub
+        - free-library-names.stub
+        - other-plugins-names.stub
+        - wp-mcp-connect.stub
+        - calendar.stub
+    paths:
+        - ../../wp-content/plugins/iarf-network/inc
+        - ../../wp-content/plugins/iarf-network/iarf-network.php
+        - ../../wp-content/plugins/iarf-network/uninstall.php
+    excludePaths:
+        - ../../wp-content/plugins/iarf-network/inc/modules/events/calendar/node_modules (?)
+        - ../../wp-content/plugins/iarf-network/inc/modules/events/calendar/build
+        - ../../wp-content/plugins/iarf-network/inc/modules/events/calendar/tests (?)

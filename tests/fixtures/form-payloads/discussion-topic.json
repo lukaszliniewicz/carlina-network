@@ -1,0 +1,53 @@
+{
+  "form": "discussion-topic",
+  "method": "POST",
+  "route": "/iarf/v1/activity",
+  "cases": [
+    {
+      "name": "new topic in a group with a title, a theme, tags and an audience",
+      "body": {
+        "content": "<p>Zażółć gęślą jaźń: it's a \\ test 😀</p>",
+        "component": "groups",
+        "item_id": 12,
+        "type": "activity_update",
+        "iarf_topic_title": "Zażółć gęślą jaźń: it's a \\ test 😀",
+        "theme": "governance",
+        "tags": ["Zażółć", "governance"],
+        "attachments": [],
+        "notification_subject": "Nowy temat: it's \\ 😀",
+        "notification_audience": { "mode": "only", "user_ids": [3] }
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "type": "activity_update",
+          "item_id": 12,
+          "title": "Zażółć gęślą jaźń: it's a \\ test 😀",
+          "theme": "governance",
+          "tags": "Zażółć,governance",
+          "notification_subject": "Nowy temat: it's \\ 😀"
+        }
+      }
+    },
+    {
+      "name": "new topic in a group with only a title and text",
+      "body": {
+        "content": "<p>Pierwszy temat.</p>",
+        "component": "groups",
+        "item_id": 12,
+        "type": "activity_update",
+        "iarf_topic_title": "Pierwszy temat",
+        "tags": []
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "type": "activity_update",
+          "item_id": 12,
+          "title": "Pierwszy temat",
+          "tags": ""
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "form": "group meeting draft create (groups/{id}/meeting-drafts), body from meetingDraftPayload",
+  "method": "POST",
+  "route": "/iarf/v1/groups/{id}/meeting-drafts",
+  "cases": [
+    {
+      "name": "draft with the form defaults",
+      "body": {
+        "title": "",
+        "description": "",
+        "announcement": "",
+        "type_id": 0,
+        "schedule_mode": "undecided",
+        "start_at": null,
+        "timezone": "Europe/Warsaw",
+        "duration_minutes": 60,
+        "storage_provider": "gdrive",
+        "gdrive_parent_id": "",
+        "create_agenda": false,
+        "generate_zoom": false,
+        "zoom_join_url": "",
+        "zoom_passcode": "",
+        "export_to_calendar": false,
+        "calendar_category_id": 0,
+        "calendar_audience": "network_members",
+        "share_zoom_with_calendar": true,
+        "publish_activity": true,
+        "send_notifications": true,
+        "send_email_notifications": true,
+        "notification_subject": "",
+        "notify_all": false,
+        "notification_audience": "group",
+        "reminders": {
+          "enabled": false,
+          "days_before": [
+            3,
+            1
+          ],
+          "audience": "group",
+          "channels": [
+            "email",
+            "in_app",
+            "push"
+          ]
+        },
+        "participant_user_ids": [],
+        "artifacts": [],
+        "poll": {
+          "poll_options": [],
+          "settings": {
+            "require_login": false,
+            "allow_vote_editing": true,
+            "timezone": "Europe/Warsaw",
+            "duration_minutes": 60
+          }
+        },
+        "idempotency_key": "5e8d2f10-7c3a-4b9e-8f61-2a7d9c4e0b13"
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "schedule_mode": "undecided",
+          "storage_provider": "gdrive"
+        }
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "draft scheduled for a date",
+      "body": {
+        "title": "Plan kwartału",
+        "description": "Krótki przegląd",
+        "announcement": "",
+        "type_id": 0,
+        "schedule_mode": "date",
+        "start_at": "2027-01-14T17:00:00.000Z",
+        "timezone": "Europe/Warsaw",
+        "duration_minutes": 60,
+        "storage_provider": "local",
+        "gdrive_parent_id": "",
+        "create_agenda": false,
+        "generate_zoom": false,
+        "zoom_join_url": "",
+        "zoom_passcode": "",
+        "export_to_calendar": false,
+        "calendar_category_id": 0,
+        "calendar_audience": "public",
+        "share_zoom_with_calendar": true,
+        "publish_activity": true,
+        "send_notifications": true,
+        "send_email_notifications": true,
+        "notification_subject": "Spotkanie: plan kwartału",
+        "notify_all": false,
+        "notification_audience": "selected",
+        "reminders": {
+          "enabled": false,
+          "days_before": [
+            3,
+            1
+          ],
+          "audience": "group",
+          "channels": [
+            "email",
+            "in_app",
+            "push"
+          ]
+        },
+        "participant_user_ids": [],
+        "artifacts": [],
+        "poll": {
+          "poll_options": [],
+          "settings": {
+            "require_login": false,
+            "allow_vote_editing": true,
+            "timezone": "Europe/Warsaw",
+            "duration_minutes": 60
+          }
+        },
+        "idempotency_key": "5e8d2f10-7c3a-4b9e-8f61-2a7d9c4e0b13"
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "schedule_mode": "date",
+          "calendar_audience": "public",
+          "notification_audience": "selected"
+        }
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "draft for a poll",
+      "body": {
+        "title": "Termin spotkania",
+        "description": "",
+        "announcement": "",
+        "type_id": 0,
+        "schedule_mode": "poll",
+        "start_at": null,
+        "timezone": "Europe/Warsaw",
+        "duration_minutes": 60,
+        "storage_provider": "gdrive",
+        "gdrive_parent_id": "",
+        "create_agenda": false,
+        "generate_zoom": false,
+        "zoom_join_url": "",
+        "zoom_passcode": "",
+        "export_to_calendar": false,
+        "calendar_category_id": 0,
+        "calendar_audience": "network_members",
+        "share_zoom_with_calendar": true,
+        "publish_activity": true,
+        "send_notifications": true,
+        "send_email_notifications": true,
+        "notification_subject": "",
+        "notify_all": false,
+        "notification_audience": "group",
+        "reminders": {
+          "enabled": false,
+          "days_before": [
+            3,
+            1
+          ],
+          "audience": "group",
+          "channels": [
+            "email",
+            "in_app",
+            "push"
+          ]
+        },
+        "participant_user_ids": [],
+        "artifacts": [],
+        "poll": {
+          "poll_options": [
+            "Wtorek",
+            "Środa"
+          ],
+          "settings": {
+            "require_login": false,
+            "allow_vote_editing": true,
+            "timezone": "Europe/Warsaw",
+            "duration_minutes": 60
+          }
+        },
+        "idempotency_key": "5e8d2f10-7c3a-4b9e-8f61-2a7d9c4e0b13"
+      },
+      "expect": {
+        "status": 200,
+        "saved": {
+          "schedule_mode": "poll"
+        }
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "poll settings with an unknown key",
+      "body": {
+        "title": "Termin",
+        "schedule_mode": "poll",
+        "poll": {
+          "poll_options": [
+            "Tak"
+          ],
+          "settings": {
+            "is_multiple": false
+          }
+        },
+        "idempotency_key": "5e8d2f10-7c3a-4b9e-8f61-2a7d9c4e0b13"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "schedule mode not offered",
+      "body": {
+        "title": "Plan",
+        "schedule_mode": "maybe",
+        "idempotency_key": "5e8d2f10-7c3a-4b9e-8f61-2a7d9c4e0b13"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "storage not offered",
+      "body": {
+        "title": "Plan",
+        "storage_provider": "dropbox",
+        "idempotency_key": "5e8d2f10-7c3a-4b9e-8f61-2a7d9c4e0b13"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "calendar audience not offered",
+      "body": {
+        "title": "Plan",
+        "calendar_audience": "group",
+        "idempotency_key": "5e8d2f10-7c3a-4b9e-8f61-2a7d9c4e0b13"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "type id sent as text",
+      "body": {
+        "title": "Plan",
+        "type_id": "soon",
+        "idempotency_key": "5e8d2f10-7c3a-4b9e-8f61-2a7d9c4e0b13"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "7"
+      }
+    },
+    {
+      "name": "announcement too long",
+      "body": {
+        "title": "Plan",
+        "announcement": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "idempotency_key": "5e8d2f10-7c3a-4b9e-8f61-2a7d9c4e0b13"
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "7"
+      }
+    }
+  ]
+}

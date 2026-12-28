@@ -1,0 +1,54 @@
+<?php
+
+/**
+ * Analysis-only WP-CLI declarations for the artifact maintenance commands.
+ * Never load this file in the plugin or test runtime.
+ * References:
+ * https://make.wordpress.org/cli/handbook/references/internal-api/wp-cli-add-command/
+ * https://make.wordpress.org/cli/handbook/references/internal-api/wp-cli-line/
+ * https://make.wordpress.org/cli/handbook/references/internal-api/wp-cli-error/
+ * https://make.wordpress.org/cli/handbook/references/internal-api/wp-cli-success/
+ */
+class WP_CLI {
+    /**
+     * @param string $name Command name.
+     * @param callable|object|string|string[] $callable Command implementation.
+     * @param array $args Registration arguments.
+     * @return bool
+     */
+    public static function add_command( $name, $callable, $args = [] ) {}
+
+    /**
+     * @param string $message Output without a prefix.
+     * @return void
+     */
+    public static function log( $message ) {}
+
+    /**
+     * @param string $message Informational output.
+     * @return void
+     */
+    public static function line( $message = '' ) {}
+
+    /** @param string $message Warning output. */
+    public static function warning( $message ) {}
+
+    /**
+     * @param string $message Success output.
+     * @return void
+     */
+    public static function success( $message ) {}
+
+    /**
+     * @param string|WP_Error|Throwable $message Error output.
+     * @param bool|int $exit Whether to exit, or the requested exit code.
+     * @return void
+     */
+    public static function error( $message, $exit = true ) {}
+
+    /**
+     * @param int $return_code Process exit code.
+     * @return never
+     */
+    public static function halt( $return_code ): never { exit; }
+}

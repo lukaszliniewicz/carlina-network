@@ -1,0 +1,314 @@
+<?php
+
+/**
+ * Minimal external API declarations for analyzed Network owners.
+ *
+ * BuddyPress is supplied by WordPress, outside this repository. Keep this file
+ * in PHPStan's scanFiles only; it must never be loaded by the plugin or tests.
+ * Reference: https://github.com/buddypress/buddypress/blob/master/src/bp-groups/bp-groups-functions.php
+ */
+class BP_Groups_Group {
+    // A group that does not exist is an object with an id of 0 and no other value.
+    /** @var int|null */
+    public $id;
+    /** @var int|null */
+    public $creator_id;
+    /** @var string|null */
+    public $name;
+    /** @var string|null */
+    public $slug;
+    /** @var string|null */
+    public $description;
+    /** @var string|null */
+    public $status;
+    /** @var int|null */
+    public $parent_id;
+    /** @var int|string|null */
+    public $enable_forum;
+    /** @var string|null */
+    public $date_created;
+    /** @var int|null */
+    public $total_member_count;
+    /** @var bool|null */
+    public $is_visible;
+    /** @return bool */
+    public function save() {}
+    public static function get_id_from_slug( $slug ) {}
+}
+
+/**
+ * @param int|array|string $group_id Modern ID or supported legacy arguments.
+ * @return BP_Groups_Group
+ */
+function groups_get_group( $group_id ) {}
+
+/**
+ * @param int $user_id User ID to check.
+ * @param bool $no_anchor Whether to return only the full name.
+ * @param bool $just_link Whether to return only the URL.
+ * @return string|false Filterable link text, or false when no matching user exists.
+ * Reference: BuddyPress 14.5.0 src/bp-members/bp-members-functions.php::bp_core_get_userlink.
+ */
+function bp_core_get_userlink( $user_id, $no_anchor = false, $just_link = false ) {}
+
+/** @return string|false Reference: BuddyPress 14.5.0 src/bp-members/bp-members-functions.php::bp_core_get_user_displayname. */
+function bp_core_get_user_displayname( $user_id = 0 ) {}
+
+/** @return string Reference: BuddyPress 14.5.0 src/bp-members/bp-members-template.php::bp_members_get_user_url. */
+function bp_members_get_user_url( $user_id = 0 ) {}
+
+/** @return string Reference: BuddyPress 14.5.0 src/bp-core/bp-core-functions.php::bp_loggedin_user_domain. */
+function bp_loggedin_user_domain() {}
+
+/**
+ * @param int|BP_Groups_Group $group Group ID or BuddyPress group object.
+ * @param array $path_chunks Optional group URL path chunks.
+ * @return string The filterable group URL.
+ * Reference: BuddyPress 14.5.0 src/bp-groups/bp-groups-template.php::bp_get_group_url.
+ */
+function bp_get_group_url( $group = 0, $path_chunks = array() ) {}
+
+
+/**
+ * @param int $group_id Group identity.
+ * @param string $meta_key Optional metadata key.
+ * @param bool $single Whether to return only the first value.
+ * @return mixed
+ */
+function groups_get_groupmeta( $group_id, $meta_key = '', $single = true ) {}
+
+/**
+ * @param array|string $args Activity IDs or supported deletion filters.
+ * @return bool
+ * Reference: https://github.com/buddypress/buddypress/blob/master/src/bp-activity/bp-activity-functions.php
+ */
+function bp_activity_delete( $args = '' ) {}
+
+/**
+ * Activity storage declarations used by the checked thread fence.
+ * Reference: BuddyPress 14.5.0 src/bp-loader.php and activity component globals.
+ * @return mixed Host singleton and optional component globals are validated by callers.
+ */
+function buddypress() {}
+
+/**
+ * @param int    $field_id
+ * @param int    $user_id
+ * @param string $visibility_level
+ * @return bool|int
+ */
+function xprofile_set_field_visibility_level( $field_id = 0, $user_id = 0, $visibility_level = '' ) {}
+
+/** External BuddyPress 14.5 Activity storage object; database identities may be strings. */
+class BP_Activity_Activity {
+    /** @var int|string */ public $id;
+    /** @var int|string */ public $item_id;
+    /** @var int|string */ public $secondary_item_id;
+    /** @var int|string */ public $user_id;
+    /** @var string */ public $component;
+    /** @var string */ public $type;
+    /** @var string */ public $content;
+    /** @var string */ public $action;
+    /** @var string */ public $primary_link;
+    /** @var string */ public $date_recorded;
+    /** @var int|string */ public $hide_sitewide;
+    /** @var int|string */ public $is_spam;
+    public function __construct( $id = false ) {}
+    /** @return bool|WP_Error */ public function save() {}
+}
+/** External BP 14.5 activity template permission, coerced to boolean by the host. */
+function bp_activity_user_can_delete( BP_Activity_Activity $activity ) : bool {}
+/** @return mixed */
+function bp_activity_get_meta( $activity_id = 0, $meta_key = '', $single = true ) {}
+/**
+ * @param array|string $args Activity query arguments.
+ * @return mixed Native API returns an array, but the result is filterable and checked by callers.
+ * Reference: BuddyPress 14.5.0 src/bp-activity/bp-activity-functions.php::bp_activity_get.
+ */
+function bp_activity_get( $args = '' ) {}
+/** @return bool|int */
+function bp_activity_update_meta( $activity_id, $meta_key, $meta_value, $prev_value = '' ) {}
+/** @return bool */
+function bp_activity_delete_meta( $activity_id, $meta_key = '', $meta_value = '', $delete_all = false ) {}
+
+/**
+ * @param array|string $args Activity fields and error convention.
+ * @return int|false|WP_Error Persisted ID, failure, or requested WP_Error.
+ * Reference: BuddyPress 14.5 bp-activity-functions.php::bp_activity_add.
+ */
+function bp_activity_add( $args = '' ) {}
+
+/** BuddyPress 14.5 user query. Reference: src/bp-core/classes/class-bp-user-query.php. */
+class BP_User_Query {
+    /** @var array<string, mixed> */
+    public $query_vars = [];
+    /** @var mixed[] */
+    public $results = [];
+    /** @var int */
+    public $total_users = 0;
+    /** @var int[] */
+    public $user_ids = [];
+    /** @var array<string, string> */
+    public $uid_clauses = [];
+    /** @var string */
+    public $uid_table = '';
+    /** @var string */
+    public $uid_name = '';
+    /** @param array<string, mixed>|string|null $query */
+    public function __construct( $query = null ) {}
+}
+
+/** @return mixed SQL predicate over wp_users; callers validate the native return. Reference: src/bp-core/bp-core-wpabstraction.php::bp_core_get_status_sql. */
+function bp_core_get_status_sql( $prefix = false ) {}
+
+/** @return string|false Reference: src/bp-core/bp-core-avatars.php::bp_core_fetch_avatar. */
+function bp_core_fetch_avatar( $args = '' ) {}
+
+/** @return bool Reference: src/bp-core/bp-core-avatars.php::bp_get_user_has_avatar. */
+function bp_get_user_has_avatar( $user_id = 0 ) {}
+
+/** @return mixed Reference: src/bp-members/bp-members-functions.php::bp_get_member_types. */
+function bp_get_member_types( $args = array(), $output = 'names', $operator = 'and' ) {}
+
+/** @return string Reference: src/bp-members/bp-members-functions.php::bp_member_type_tax_name. */
+function bp_get_member_type_tax_name() {}
+
+/** @return array|WP_Error Reference: src/bp-core/bp-core-taxonomy.php::bp_get_object_terms. */
+function bp_get_object_terms( $object_ids, $taxonomies, $args = array() ) {}
+
+/** @return mixed Reference: src/bp-core/bp-core-functions.php::bp_get_user_meta. */
+function bp_get_user_meta( $user_id, $key, $single = false ) {}
+
+/** External BuddyPress 14.5.0 definition-only XProfile enumeration. @return BP_XProfile_Group[] */
+function bp_xprofile_get_groups( $args = array() ) {}
+/** @return mixed Expected array<string,class-string<BP_XProfile_Field_Type>>; native return is filterable and untyped. */
+function bp_xprofile_get_field_types() {}
+/** Native factory may return a placeholder for an unregistered raw type. @return BP_XProfile_Field_Type */
+function bp_xprofile_create_field_type( $type ) {}
+/** @return BP_XProfile_Field|false Native object identity is checked by callers. */
+function xprofile_get_field( $field, $user_id = null, $get_data = true ) {}
+/** @return bool */
+function bp_xprofile_update_meta_cache( $object_ids = array() ) {}
+/** @return mixed */
+function bp_xprofile_get_meta( $object_id, $object_type, $meta_key = '', $single = true ) {}
+/** @return bool|WP_Error Native custom-save filter can short-circuit with WP_Error. */
+function xprofile_set_field_data( $field, $user_id, $value, $is_required = false ) {}
+/** @return mixed Expected list<int|string>; native visibility return is filterable and uses current actor globals. */
+function bp_xprofile_get_hidden_fields_for_user( $displayed_user_id = 0, $current_user_id = 0 ) {}
+/** @return mixed Expected string|array|false; native result is filterable and untyped. */
+function bp_get_member_type( $user_id, $single = true, $use_db = true ) {}
+
+/** Definition properties supplied by BuddyPress, never loaded from this analysis-only file. */
+class BP_XProfile_Group {
+    /** @var int|string|null */ public $id;
+    /** @var string */ public $name;
+    /** @var int|string */ public $group_order;
+    /** @var BP_XProfile_Field[] */ public $fields;
+}
+class BP_XProfile_Field {
+    /** @var int|string|null */ public $id;
+    /** @var int|string */ public $group_id;
+    /** @var int|string */ public $parent_id;
+    /** @var string */ public $name;
+    /** @var string */ public $description;
+    /** @var string */ public $type;
+    /** @var int|string|bool */ public $is_required;
+    /** @var int|string|bool */ public $can_delete;
+    /** @var int|string */ public $field_order;
+    /** @var int|string */ public $option_order;
+    /** @var int|string|bool */ public $is_default_option;
+    /** @var BP_XProfile_Field_Type|null */ public $type_obj;
+    /** @var mixed */ public $data;
+    public function __construct( $id = null, $user_id = null, $get_data = true ) {}
+    /** @return BP_XProfile_Field|false */
+    public static function get_instance( $field_id, $user_id = null, $get_data = true ) {}
+    /** @return BP_XProfile_Field[] */
+    public function get_children( $for_editing = false ) {}
+    /** @return bool */
+    public function field_type_supports( $support = '' ) {}
+    /** @return array<string, bool> */
+    public function get_field_type_supports() {}
+    /** @return string */
+    public function get_default_visibility() {}
+    /** @return string */
+    public function get_allow_custom_visibility() {}
+}
+abstract class BP_XProfile_Field_Type {
+    /** @var bool */ public $supports_options;
+    /** @var bool */ public $accepts_null_value;
+    /** @var BP_XProfile_Field|null */ public $field_obj;
+    /** @return BP_XProfile_Field_Type */
+    public function set_allowed_values( $values ) {}
+    /** @return bool */
+    public function is_valid( $values ) {}
+}
+class BP_XProfile_ProfileData {
+    /** @return mixed Raw native canonical storage or the native WordPress-backed value. */
+    public static function get_value_byid( $field_id, $user_ids = null ) {}
+    /**
+     * @param int[] $field_ids
+     * @param array<int, object|null> $field_type_objects Needed for the fields WordPress itself stores.
+     * @return array<int, object{field_id: int|string, user_id: int|string, value: mixed}>
+     */
+    public static function get_data_for_user( $user_id, $field_ids, $field_type_objects = array() ) {}
+}
+abstract class BP_XProfile_Field_Type_WordPress extends BP_XProfile_Field_Type {
+    /** @var string */ public $wp_user_key;
+    /** @return array{value:mixed,id:int|string,table_name:string} */
+    public function get_field_value( $user_id, $field_id = 0 ) {}
+}
+class BP_XProfile_Field_Type_WordPress_Biography extends BP_XProfile_Field_Type_WordPress {}
+/** @return mixed Expected list<string>; native supported WordPress backing-key list is filterable. */
+function bp_xprofile_get_wp_user_keys() {}
+
+/** External BuddyPress 14.5 signup API; this declaration is analysis-only. */
+class BP_Signup {
+    /** @var int|string */ public $id;
+    /** @var string */ public $user_login;
+    /** @var string */ public $user_email;
+    /** @var string */ public $activation_key;
+    /** @var bool */ public $active;
+    /** @var mixed Native metadata is decoded by BuddyPress and checked by callers. */ public $meta;
+    public function __construct( $signup_id = 0 ) {}
+    /** @return mixed Native insertion and return filters can fail. */
+    public static function add( $args = array() ) {}
+}
+/** @return int|WP_Error Native single-site activation outcome. */
+function bp_core_activate_signup( $key ) {}
+
+/** BuddyPress 14.5 email delivery contract; analysis-only declarations. */
+interface BP_Email_Delivery {
+    /** @return bool|WP_Error */
+    public function bp_email( BP_Email $email );
+}
+class BP_Email {
+    /** @return mixed */
+    public function get( $property_name, $transform = 'raw' ) {}
+    /** @return string|null */
+    public function get_subject( $transform = 'raw' ) {}
+    /** @return string */
+    public function get_content_plaintext( $transform = 'raw' ) {}
+    /** @return string */
+    public function get_content_type( $transform = 'raw' ) {}
+    /** @return BP_Email_Sender|null */
+    public function get_reply_to( $transform = 'raw' ) {}
+    /** @return BP_Email_Recipient[]|null */
+    public function get_to( $transform = 'raw' ) {}
+    /** @return BP_Email_Recipient[] */
+    public function get_cc( $transform = 'raw' ) {}
+    /** @return BP_Email_Recipient[] */
+    public function get_bcc( $transform = 'raw' ) {}
+    /** @return string[] */
+    public function get_headers( $transform = 'raw' ) {}
+}
+abstract class BP_Email_Participant {
+    /** @return string */
+    public function get_address() {}
+    /** @return string */
+    public function get_name() {}
+}
+class BP_Email_Sender extends BP_Email_Participant {}
+class BP_Email_Recipient extends BP_Email_Participant {
+    /** @return WP_User|null */
+    public function get_user( $transform = 'raw' ) {}
+}

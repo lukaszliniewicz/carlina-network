@@ -1,0 +1,23 @@
+// Product-owned scope. Sass expands each rule with its original specificity.
+// Keep the selector contract here; components supply declarations only.
+@mixin dark($fallback: false) {
+    html[data-iarf-mode='dark']
+        :is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1']),
+    :is(
+        .iarf-network[data-iarf-appearance='v1'],
+        .iarf-network [data-iarf-appearance='v1']
+    )[data-iarf-mode='dark'] {
+        @content;
+    }
+    @if $fallback {
+        @media (prefers-color-scheme: dark) {
+            html:not([data-iarf-mode])
+                :is(
+                    .iarf-network[data-iarf-appearance='v1']:not([data-iarf-mode]),
+                    .iarf-network [data-iarf-appearance='v1']:not([data-iarf-mode])
+                ) {
+                @content;
+            }
+        }
+    }
+}

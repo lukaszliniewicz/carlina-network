@@ -1,0 +1,42 @@
+/* A cover keeps the site's light brand colours in both themes: one drawn in the pale action
+   colour of the dark theme would glare. They are read at the root, since a theme may turn its
+   palette dark further in. */
+:root {
+    --profile-cover-main: var(
+        --iarf-brand-light-action,
+        var(--wp--preset--color--primary, #246fbd)
+    );
+    --profile-cover-deep: var(
+        --iarf-brand-light-action-hover,
+        var(--wp--preset--color--primary-dark, #1a5494)
+    );
+    --profile-cover-mid: var(--wp--preset--color--primary-light, #4a8ad6);
+}
+
+.profile-cover {
+    --cover-main: var(--profile-cover-main);
+    --cover-deep: var(--profile-cover-deep);
+    --cover-mid: var(--profile-cover-mid);
+    --cover-night: color-mix(in oklab, var(--cover-deep) 80%, #000);
+    --cover-slate: color-mix(in oklab, var(--cover-deep) 45%, #46505c);
+    --cover-soft: color-mix(in oklab, var(--cover-mid) 55%, #fff);
+    --cover-pale: color-mix(in oklab, var(--cover-mid) 30%, #fff);
+    --cover-mist: color-mix(in oklab, var(--cover-mid) 11%, #fff);
+    position: relative;
+    overflow: hidden;
+    background: var(--cover-deep);
+}
+
+.profile-cover > svg,
+.profile-cover > img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+[data-iarf-mode='dark'] .profile-cover > :is(svg, img) {
+    filter: brightness(0.88);
+}

@@ -1,0 +1,71 @@
+/*
+ * Google sign-in button, built to Google's branding guidelines
+ * (https://developers.google.com/identity/branding-guidelines): the unmodified "G" mark, an approved
+ * label, the pill shape, 12px before the mark, 10px between mark and text, 12px after the text, and
+ * the light or dark scheme's fill, stroke and text colours. Shared by the app bundle and the login page.
+ */
+a.iarf-google-button,
+a.iarf-google-button:visited {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    min-height: 40px;
+    max-width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #747775;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #1f1f1f;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: 0.25px;
+    text-decoration: none;
+    transition:
+        background-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+a.iarf-google-button img {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+}
+a.iarf-google-button:hover {
+    background: #f1f1f1;
+    color: #1f1f1f;
+    box-shadow:
+        0 1px 2px 0 rgb(60 64 67 / 30%),
+        0 1px 3px 1px rgb(60 64 67 / 15%);
+}
+a.iarf-google-button:focus-visible {
+    outline: 2px solid var(--iarf-appearance-link, #1a5494);
+    outline-offset: 2px;
+}
+a.iarf-google-button.iarf-google-button--block {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+/* Dark scheme: from the theme (html) or a Network boundary that sets its own mode. */
+[data-iarf-mode='dark'] a.iarf-google-button {
+    border-color: #8e918f;
+    background: #131314;
+    color: #e3e3e3;
+}
+[data-iarf-mode='dark'] a.iarf-google-button:hover {
+    background: #252526;
+    color: #e3e3e3;
+}
+@media (prefers-color-scheme: dark) {
+    html:not([data-iarf-mode]) a.iarf-google-button:not([data-iarf-mode='light'] *) {
+        border-color: #8e918f;
+        background: #131314;
+        color: #e3e3e3;
+    }
+    html:not([data-iarf-mode]) a.iarf-google-button:not([data-iarf-mode='light'] *):hover {
+        background: #252526;
+        color: #e3e3e3;
+    }
+}

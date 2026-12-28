@@ -1,0 +1,38 @@
+/*
+   Contacts: keep `space-y-*` spacing on the site.
+
+   Tailwind's space-y compiles to a zero-specificity :where() rule in this
+   build, so any element rule outranks it: Network's own heading and fieldset
+   resets and the theme's paragraph and list-item margins. A stack of headings,
+   fieldsets or list items then loses its gaps on the site while looking right
+   in the local harness, which has no theme. Inside the contacts screens
+   (`.iarf-contacts`) the stack spacing wins again. Only the sizes the contacts
+   screens use are listed.
+*/
+.iarf-contacts .space-y-0\.5 > :not(:last-child) {
+    margin-block-end: calc(var(--spacing) * 0.5);
+}
+.iarf-contacts .space-y-1 > :not(:last-child) {
+    margin-block-end: calc(var(--spacing) * 1);
+}
+.iarf-contacts .space-y-1\.5 > :not(:last-child) {
+    margin-block-end: calc(var(--spacing) * 1.5);
+}
+.iarf-contacts .space-y-2 > :not(:last-child) {
+    margin-block-end: calc(var(--spacing) * 2);
+}
+.iarf-contacts .space-y-2\.5 > :not(:last-child) {
+    margin-block-end: calc(var(--spacing) * 2.5);
+}
+.iarf-contacts .space-y-3 > :not(:last-child) {
+    margin-block-end: calc(var(--spacing) * 3);
+}
+.iarf-contacts .space-y-4 > :not(:last-child) {
+    margin-block-end: calc(var(--spacing) * 4);
+}
+.iarf-contacts .space-y-5 > :not(:last-child) {
+    margin-block-end: calc(var(--spacing) * 5);
+}
+.iarf-contacts .space-y-6 > :not(:last-child) {
+    margin-block-end: calc(var(--spacing) * 6);
+}

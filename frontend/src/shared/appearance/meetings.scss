@@ -1,0 +1,22 @@
+@use './scope';
+
+// Keep colour ownership on the dialog, including descendants rendered inside it.
+@include scope.dark($fallback: true) {
+    &.network-meeting,
+    .network-meeting {
+        --meeting-info-surface: var(--iarf-appearance-info-surface);
+        --meeting-warning-surface: var(--iarf-appearance-warning-surface);
+        --meeting-surface: var(--iarf-appearance-surface);
+        --meeting-inset: var(--iarf-appearance-sunken);
+        --meeting-raised: var(--iarf-appearance-elevated);
+        --meeting-line-soft: var(--iarf-appearance-border);
+        --meeting-line: var(--iarf-appearance-border);
+        --meeting-outline: var(--iarf-appearance-border);
+        --meeting-heading: var(--iarf-appearance-text);
+        --meeting-strong: var(--iarf-appearance-text);
+        --meeting-body: var(--iarf-appearance-text);
+        --meeting-secondary: var(--iarf-appearance-muted);
+        --meeting-muted: var(--iarf-appearance-muted);
+        --meeting-faint: var(--iarf-appearance-muted);
+    }
+}

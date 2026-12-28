@@ -1,0 +1,10 @@
+<?php
+
+/*
+ * Names of optional plugins the Network calls behind its own check, read by the names check only.
+ */
+
+/** The Newsletter plugin. */
+class Newsletter {
+    public static function instance() {}
+}

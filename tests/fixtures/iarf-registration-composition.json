@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "form_key": "main",
+  "title": "Join the IARF Community",
+  "description": "Create an account to take part in the IARF Community. New accounts are reviewed before approval.",
+  "sections": [
+    {
+      "id": "account",
+      "title": "Your account",
+      "description": "Use an email address you can access.",
+      "items": [
+        {
+          "id": "account-username",
+          "kind": "account",
+          "account_key": "username"
+        },
+        {
+          "id": "account-email",
+          "kind": "account",
+          "account_key": "email"
+        },
+        {
+          "id": "account-password",
+          "kind": "account",
+          "account_key": "password"
+        },
+        {
+          "id": "account-confirm-password",
+          "kind": "account",
+          "account_key": "confirm_password"
+        }
+      ]
+    },
+    {
+      "id": "profile",
+      "title": "Your profile",
+      "description": "",
+      "items": [
+        {
+          "id": "name",
+          "kind": "profile",
+          "field_key": "iarf.name",
+          "label": "Your name",
+          "required": true
+        },
+        {
+          "id": "country",
+          "kind": "profile",
+          "field_key": "iarf.country",
+          "required": true,
+          "widget": "country_picker",
+          "choice_source": "iarf.countries"
+        },
+        {
+          "id": "pronouns",
+          "kind": "profile",
+          "field_key": "iarf.pronouns",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "membership",
+      "title": "Your connection with IARF",
+      "description": "",
+      "items": [
+        {
+          "id": "membership",
+          "kind": "control",
+          "control_key": "iarf.membership",
+          "required": true
+        },
+        {
+          "id": "organisation",
+          "kind": "control",
+          "control_key": "iarf.organisation",
+          "required": true,
+          "when": {
+            "item_id": "membership",
+            "op": "contains",
+            "value": "org"
+          }
+        },
+        {
+          "id": "chapter",
+          "kind": "control",
+          "control_key": "iarf.chapter",
+          "required": true,
+          "when": {
+            "item_id": "membership",
+            "op": "contains",
+            "value": "chapter"
+          }
+        },
+        {
+          "id": "function",
+          "kind": "profile",
+          "field_key": "iarf.function",
+          "required": false
+        },
+        {
+          "id": "bio",
+          "kind": "profile",
+          "field_key": "iarf.bio",
+          "label": "About you",
+          "help": "Tell us a little about yourself and your interest in IARF.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Contact and newsletters",
+      "description": "",
+      "items": [
+        {
+          "id": "profile-email",
+          "kind": "profile",
+          "field_key": "iarf.profile_email",
+          "label": "Public contact email",
+          "help": "Optional. Its visibility follows your profile settings; your account email is kept separately.",
+          "required": false
+        },
+        {
+          "id": "phone",
+          "kind": "profile",
+          "field_key": "iarf.phone",
+          "required": false
+        },
+        {
+          "id": "apps",
+          "kind": "profile",
+          "field_key": "iarf.apps",
+          "required": false
+        },
+        {
+          "id": "newsletter",
+          "kind": "consent",
+          "consent_key": "newsletter"
+        }
+      ]
+    }
+  ]
+}

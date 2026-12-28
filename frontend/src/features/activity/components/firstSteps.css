@@ -1,0 +1,93 @@
+.iarf-network .first-steps {
+    margin-bottom: 1rem;
+    padding: 0.875rem 1rem 0.5rem;
+    border: 1px solid var(--iarf-appearance-border, #e5e7eb);
+    border-radius: 0.75rem;
+    background: var(--iarf-appearance-surface, #fff);
+}
+
+.iarf-network .first-steps__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.iarf-network .first-steps__list {
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.iarf-network .first-steps__list > li + li {
+    border-top: 1px solid var(--iarf-appearance-border, #e5e7eb);
+}
+
+.iarf-network .first-steps__step {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding: 0.625rem 0;
+    color: var(--iarf-appearance-text, #1f2937);
+    text-decoration: none;
+}
+
+.iarf-network .first-steps__mark {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid var(--iarf-appearance-control-border, #788391);
+    border-radius: 50%;
+    font-size: 0.75rem;
+}
+
+.iarf-network .first-steps__step--done .first-steps__mark {
+    border-color: var(--iarf-appearance-success, #166534);
+    color: var(--iarf-appearance-success, #166534);
+}
+
+.iarf-network .first-steps__text {
+    flex: 1;
+    min-width: 0;
+}
+
+.iarf-network .first-steps__title,
+.iarf-network .first-steps__why {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.iarf-network .first-steps__title {
+    font-weight: 600;
+}
+
+.iarf-network .first-steps__step:hover .first-steps__title {
+    text-decoration: underline;
+}
+
+.iarf-network .first-steps__step--done .first-steps__title {
+    color: var(--iarf-appearance-muted, #5b6673);
+    font-weight: 400;
+}
+
+.iarf-network .first-steps__why {
+    margin-top: 0.125rem;
+    color: var(--iarf-appearance-muted, #5b6673);
+    font-size: 0.875rem;
+    line-height: 1.35;
+}
+
+.iarf-network .first-steps__go {
+    flex: none;
+    color: var(--iarf-appearance-muted, #5b6673);
+    font-size: 0.75rem;
+}
+
+[dir='rtl'] .iarf-network .first-steps__go,
+.iarf-network[dir='rtl'] .first-steps__go {
+    transform: scaleX(-1);
+}

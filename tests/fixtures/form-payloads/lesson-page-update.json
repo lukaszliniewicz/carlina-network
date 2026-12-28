@@ -1,0 +1,59 @@
+{
+  "form": "lesson text save (iarf-lms/v1/courses/{id}/pages/{page_id}), as the page saver sends it",
+  "method": "PUT",
+  "route": "/iarf-lms/v1/courses/{id}/pages/{page_id}",
+  "cases": [
+    {
+      "name": "text saved with its body hash",
+      "body": {
+        "title": "Wprowadzenie",
+        "body": "<p>Witamy w kursie.</p>",
+        "syllabus_id": 4,
+        "expected_body_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "expected_revision": 2
+      },
+      "expect": {
+        "status": 200
+      },
+      "url": {
+        "id": "12",
+        "page_id": "45"
+      }
+    },
+    {
+      "name": "text with no body yet",
+      "body": {
+        "title": "Wprowadzenie",
+        "body": "",
+        "syllabus_id": 4,
+        "expected_body_hash": null,
+        "expected_revision": 2
+      },
+      "expect": {
+        "status": 200
+      },
+      "url": {
+        "id": "12",
+        "page_id": "45"
+      }
+    },
+    {
+      "name": "revision sent as null",
+      "body": {
+        "title": "Wprowadzenie",
+        "body": "<p>Witamy w kursie.</p>",
+        "syllabus_id": 4,
+        "expected_body_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "expected_revision": null
+      },
+      "expect": {
+        "status": 400,
+        "code": "rest_invalid_param"
+      },
+      "url": {
+        "id": "12",
+        "page_id": "45"
+      }
+    }
+  ]
+}

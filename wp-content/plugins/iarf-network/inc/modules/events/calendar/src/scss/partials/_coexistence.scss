@@ -1,0 +1,144 @@
+/* Scoped coexistence contract for non-shadow Calendar surfaces. */
+.iarf-cal-root,
+.iarf-cal-container,
+.iarf-cal-ribbon-wrapper,
+.iarf-cal-modal,
+.iarf-cal-bp-card,
+body.iarf-cal-individual-event-page,
+body.iarf-cal-default-page {
+	--iarf-cal-ui-font-family: var(--iarf-font-body, var(--wp--preset--font-family--primary, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif));
+	--iarf-cal-ui-control-height-sm: 32px;
+	--iarf-cal-ui-control-height-md: 40px;
+	--iarf-cal-ui-radius-sm: var(--iarf-radius-sm, 4px);
+	--iarf-cal-ui-focus-ring: 0 0 0 2px var(--color-primary-subtle);
+
+	font-family: var(--iarf-cal-ui-font-family);
+	color: var(--color-text);
+	line-height: 1.5;
+}
+
+.iarf-cal-root,
+.iarf-cal-root *,
+.iarf-cal-root *::before,
+.iarf-cal-root *::after,
+.iarf-cal-container,
+.iarf-cal-container *,
+.iarf-cal-container *::before,
+.iarf-cal-container *::after,
+.iarf-cal-modal,
+.iarf-cal-modal *,
+.iarf-cal-modal *::before,
+.iarf-cal-modal *::after,
+.iarf-cal-bp-card,
+.iarf-cal-bp-card *,
+.iarf-cal-bp-card *::before,
+.iarf-cal-bp-card *::after {
+	box-sizing: border-box;
+}
+
+.iarf-cal-root :where(button, input, select, textarea),
+.iarf-cal-container :where(button, input, select, textarea),
+.iarf-cal-modal :where(button, input, select, textarea),
+.iarf-cal-bp-card :where(button, input, select, textarea) {
+	font: inherit;
+	letter-spacing: 0;
+}
+
+.iarf-cal-root :where(button, [type="button"], [type="submit"], [role="button"]),
+.iarf-cal-container :where(button, [type="button"], [type="submit"], [role="button"]),
+.iarf-cal-modal :where(button, [type="button"], [type="submit"], [role="button"]),
+.iarf-cal-bp-card :where(button, [type="button"], [type="submit"], [role="button"]) {
+	appearance: none;
+	-webkit-appearance: none;
+	text-transform: none;
+	text-shadow: none;
+}
+
+.iarf-cal-root :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea),
+.iarf-cal-container :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea),
+.iarf-cal-modal :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea),
+.iarf-cal-bp-card :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+	max-width: 100%;
+	min-height: var(--iarf-cal-ui-control-height-md);
+	color: var(--color-text);
+}
+
+.iarf-cal-root :where(h1, h2, h3, h4, h5, h6),
+.iarf-cal-container :where(h1, h2, h3, h4, h5, h6),
+.iarf-cal-modal :where(h1, h2, h3, h4, h5, h6),
+.iarf-cal-bp-card :where(h1, h2, h3, h4, h5, h6) {
+	font-family: var(--iarf-cal-ui-font-family);
+	color: var(--color-text);
+	line-height: 1.2;
+	letter-spacing: 0;
+}
+
+.iarf-cal-action-btn,
+.iarf-cal-share-btn,
+.iarf-cal-notification-btn,
+.iarf-cal-view-btn,
+.iarf-cal-filter-btn,
+.iarf-cal-clear-filters-btn,
+.iarf-cal-submit-btn,
+.iarf-cal-cancel-btn,
+.iarf-cal-read-more,
+.iarf-cal-load-past button,
+.iarf-cal-calendar-nav,
+.iarf-cal-cover-reposition-btn,
+.iarf-cal-taxonomy-edit,
+.iarf-cal-taxonomy-delete,
+.iarf-btn-volunteer {
+	appearance: none;
+	-webkit-appearance: none;
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.45rem;
+	font-family: var(--iarf-cal-ui-font-family);
+	line-height: 1;
+	letter-spacing: 0;
+	text-align: center;
+	text-decoration: none;
+	text-transform: none;
+	white-space: nowrap;
+}
+
+.iarf-cal-action-btn:focus-visible,
+.iarf-cal-share-btn:focus-visible,
+.iarf-cal-notification-btn:focus-visible,
+.iarf-cal-view-btn:focus-visible,
+.iarf-cal-filter-btn:focus-visible,
+.iarf-cal-clear-filters-btn:focus-visible,
+.iarf-cal-submit-btn:focus-visible,
+.iarf-cal-cancel-btn:focus-visible,
+.iarf-cal-read-more:focus-visible,
+.iarf-cal-load-past button:focus-visible,
+.iarf-cal-calendar-nav:focus-visible,
+.iarf-cal-cover-reposition-btn:focus-visible,
+.iarf-cal-taxonomy-edit:focus-visible,
+.iarf-cal-taxonomy-delete:focus-visible,
+.iarf-btn-volunteer:focus-visible {
+	outline: 0;
+	box-shadow: var(--iarf-cal-ui-focus-ring);
+}
+
+.iarf-cal-root :where(.iarf-cal-icon),
+.iarf-cal-container :where(.iarf-cal-icon),
+.iarf-cal-modal :where(.iarf-cal-icon),
+.iarf-cal-bp-card :where(.iarf-cal-icon) {
+	width: 1em;
+	height: 1em;
+	min-width: 1em;
+	line-height: 1;
+	flex: 0 0 auto;
+	vertical-align: -0.12em;
+}
+
+.iarf-cal-root :where(button, a, [role="button"]) .iarf-cal-icon,
+.iarf-cal-container :where(button, a, [role="button"]) .iarf-cal-icon,
+.iarf-cal-modal :where(button, a, [role="button"]) .iarf-cal-icon,
+.iarf-cal-bp-card :where(button, a, [role="button"]) .iarf-cal-icon {
+	font-size: 1em;
+	margin: 0;
+}

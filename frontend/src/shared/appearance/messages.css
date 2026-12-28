@@ -1,0 +1,59 @@
+/* Message prose shares its bubble's palette in full-page and floating chats. */
+.iarf-network .iarf-message-bubble {
+    --message-text: var(--iarf-appearance-text);
+    --message-muted: var(--iarf-appearance-muted);
+    --message-link: var(--iarf-appearance-link);
+}
+.iarf-network .iarf-sent-message-bubble {
+    --message-text: var(--iarf-appearance-on-action);
+    --message-muted: var(--iarf-appearance-on-action);
+    --message-link: var(--iarf-appearance-on-action);
+}
+.iarf-network .iarf-sent-message-bubble.iarf-message-bubble .iarf-message-content.prose,
+.iarf-network
+    .iarf-sent-message-bubble.iarf-message-bubble
+    .iarf-message-content.prose
+    :is(ul, ol, li, strong, b, h1, h2, h3, h4, a) {
+    color: var(--message-text) !important;
+}
+.iarf-network .iarf-message-bubble .iarf-message-content {
+    --tw-prose-body: var(--message-text);
+    --tw-prose-headings: var(--message-text);
+    --tw-prose-lead: var(--message-text);
+    --tw-prose-links: var(--message-link);
+    --tw-prose-bold: var(--message-text);
+    --tw-prose-counters: var(--message-muted);
+    --tw-prose-bullets: var(--message-muted);
+    --tw-prose-quotes: var(--message-text);
+    --tw-prose-code: var(--message-text);
+    color: var(--message-text) !important;
+}
+.iarf-network
+    .iarf-message-bubble
+    .iarf-message-content
+    :is(ul, ol, li, strong, b, h1, h2, h3, h4) {
+    color: var(--message-text) !important;
+}
+.iarf-network .iarf-message-bubble .iarf-message-content li::marker {
+    color: var(--message-muted) !important;
+}
+.iarf-network .iarf-message-bubble .iarf-message-content a,
+.iarf-network .iarf-message-bubble .iarf-message-content a:hover {
+    color: var(--message-link) !important;
+    text-decoration: underline !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+}
+.iarf-network .iarf-message-bubble .iarf-message-content a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+.iarf-network .chat-empty-state {
+    background: var(--iarf-appearance-sunken);
+    color: var(--iarf-appearance-muted);
+}
+.iarf-network .chat-empty-state-icon {
+    color: var(--iarf-appearance-muted);
+    opacity: 0.7;
+}

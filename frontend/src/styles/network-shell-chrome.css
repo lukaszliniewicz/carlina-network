@@ -1,0 +1,1467 @@
+/* Network-owned shell chrome.
+   This intentionally duplicates the IARF theme sidebar contract inside the
+   Network app boundary so the logged-in shell can run under other themes. */
+html.iarf-network-app-page-root {
+    /* Hidden theme dropdowns can be wider than the viewport. Keep them usable
+     when opened without letting their intrinsic width scroll the app root. */
+    overflow-x: hidden;
+    overflow-x: clip;
+}
+
+.iarf-network .sidebar {
+    background: var(--wp--preset--color--background-alt, #f8f9fa);
+    border-right: 1px solid var(--wp--preset--color--border, #dee2e6);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    left: 0;
+    overflow: visible;
+    position: fixed;
+    top: 0;
+    transition:
+        width 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+    width: var(--sidebar-width, 84px);
+    z-index: var(--z-index-sidebar, 10000) !important;
+}
+
+.iarf-network
+    .sidebar:is(
+        :hover:not(.nav-settling),
+        :has(:focus-visible),
+        :has(.iarf-appearance-control[open]),
+        .flyout-active,
+        .mobile-active
+    ) {
+    box-shadow: 4px 0 20px rgb(0 0 0 / 0.1);
+    width: 260px;
+}
+
+body.admin-bar .iarf-network .sidebar {
+    height: calc(100vh - var(--wp-admin--admin-bar--height, 32px));
+    top: var(--wp-admin--admin-bar--height, 32px);
+}
+
+.iarf-network .sidebar-panels {
+    display: flex;
+    flex-grow: 1;
+    min-height: 0;
+    position: relative;
+    width: 100%;
+}
+
+.iarf-network .sidebar-panel-primary {
+    background: var(--wp--preset--color--background-alt, #f8f9fa);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-bottom: 80px;
+    width: 100%;
+    z-index: 1;
+}
+
+.iarf-network .sidebar-user {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    padding: 1rem 0;
+    transition:
+        padding 0.3s ease,
+        justify-content 0.3s ease;
+}
+
+.iarf-network
+    .sidebar:is(
+        :hover:not(.nav-settling),
+        :has(:focus-visible),
+        :has(.iarf-appearance-control[open]),
+        .flyout-active,
+        .mobile-active
+    )
+    .sidebar-user {
+    justify-content: flex-start;
+    padding: 1rem;
+}
+
+.iarf-network .sidebar-user-link {
+    align-items: center;
+    display: inline-flex;
+    gap: 0;
+    min-width: 0;
+    text-decoration: none;
+    transition: gap 0.3s ease;
+}
+
+.iarf-network
+    .sidebar:is(
+        :hover:not(.nav-settling),
+        :has(:focus-visible),
+        :has(.iarf-appearance-control[open]),
+        .flyout-active,
+        .mobile-active
+    )
+    .sidebar-user-link {
+    gap: 0.75rem;
+}
+
+.iarf-network .sidebar-avatar {
+    border-radius: 9999px;
+    display: block;
+    flex-shrink: 0;
+    height: 40px;
+    object-fit: cover;
+    width: 40px;
+}
+
+.iarf-network .sidebar-avatar--empty {
+    align-items: center;
+    background: var(--iarf-appearance-sunken, #eef1f5);
+    color: var(--iarf-appearance-muted, #5f6872);
+    display: flex;
+    justify-content: center;
+}
+
+.iarf-network .sidebar-update-dot {
+    background: #dc2626;
+    border: 2px solid var(--wp--preset--color--background-alt, #f8f9fa);
+    border-radius: 9999px;
+    bottom: 1px;
+    display: block;
+    height: 10px;
+    position: absolute;
+    right: 1px;
+    width: 10px;
+}
+
+.iarf-network .sidebar-user-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    white-space: nowrap;
+    width: 0;
+}
+
+.iarf-network
+    .sidebar:is(
+        :hover:not(.nav-settling),
+        :has(:focus-visible),
+        :has(.iarf-appearance-control[open]),
+        .flyout-active,
+        .mobile-active
+    )
+    .sidebar-user-info {
+    min-width: 0;
+    opacity: 1;
+    pointer-events: auto;
+    transition-delay: 0.1s;
+    width: calc(100% - 52px);
+}
+
+.iarf-network .sidebar-user-name {
+    color: var(--wp--preset--color--foreground, #343a40);
+    font-size: var(--wp--preset--font-size--base, 1rem);
+    font-weight: var(--font-weight-bold, 700);
+}
+
+.iarf-network .sidebar-user-role {
+    color: var(--wp--preset--color--text-muted, #6c757d);
+    font-size: 0.8rem;
+}
+
+.iarf-network .sidebar-nav {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.iarf-network .sidebar-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.iarf-network .sidebar-nav li {
+    position: relative;
+}
+
+.iarf-network .sidebar-nav li button {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    margin: 0;
+    text-align: start;
+    width: 100%;
+}
+
+.iarf-network .sidebar-nav li :is(a, button) {
+    align-items: center;
+    color: var(--wp--preset--color--text-muted, #6c757d);
+    cursor: pointer;
+    display: flex;
+    font-weight: var(--font-weight-medium, 500);
+    gap: 0;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0.5rem 0 !important;
+    text-decoration: none;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        padding 0.3s ease,
+        justify-content 0.3s ease,
+        gap 0.3s ease;
+    white-space: nowrap;
+}
+
+.iarf-network
+    .sidebar:is(
+        :hover:not(.nav-settling),
+        :has(:focus-visible),
+        :has(.iarf-appearance-control[open]),
+        .flyout-active,
+        .mobile-active
+    )
+    .sidebar-nav
+    li
+    :is(a, button),
+.iarf-network
+    .sidebar:is(
+        :hover:not(.nav-settling),
+        :has(:focus-visible),
+        :has(.iarf-appearance-control[open]),
+        .flyout-active,
+        .mobile-active
+    )
+    .sidebar-user-link {
+    gap: 0.75rem;
+    justify-content: flex-start;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+}
+
+.iarf-network .sidebar-nav li :is(a, button):hover,
+.iarf-network .sidebar-nav li.current-menu-item > :is(a, button),
+.iarf-network .sidebar-nav li.current-menu-ancestor > :is(a, button),
+.iarf-network .sidebar-nav a.flyout-trigger.active {
+    background-color: var(--wp--preset--color--primary-subtle, #e8f2ff);
+    color: var(--wp--preset--color--primary, #246fbd);
+}
+
+.iarf-network .sidebar-nav li :is(a, button) > .iarf-icon,
+.iarf-network .sidebar-user-link .iarf-icon {
+    flex: 0 0 auto;
+    height: 1.25rem;
+    width: 1.25rem;
+}
+
+.iarf-network .sidebar .sidebar-text {
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition: opacity 0.1s ease-out;
+    white-space: nowrap;
+    width: 0;
+}
+
+.iarf-network
+    .sidebar:is(
+        :hover:not(.nav-settling),
+        :has(:focus-visible),
+        :has(.iarf-appearance-control[open]),
+        .flyout-active,
+        .mobile-active
+    )
+    .sidebar-text {
+    flex-grow: 1;
+    opacity: 1 !important;
+    pointer-events: auto;
+    transition: opacity 0.3s ease-in 0.15s;
+    visibility: visible !important;
+    width: auto;
+}
+
+.iarf-network .counter {
+    align-items: center;
+    background: var(--wp--preset--color--primary, #246fbd);
+    border-radius: 9999px;
+    color: var(--wp--preset--color--white, #fff);
+    display: inline-flex;
+    font-size: 0.6rem;
+    font-weight: 700;
+    height: 22px;
+    justify-content: center;
+    margin-left: 0.45rem;
+    transition:
+        opacity 0.2s ease,
+        margin-left 0.3s ease;
+    width: 22px;
+}
+
+.iarf-network
+    .sidebar:is(
+        :hover:not(.nav-settling),
+        :has(:focus-visible),
+        :has(.iarf-appearance-control[open]),
+        .flyout-active,
+        .mobile-active
+    )
+    .counter {
+    margin-left: auto;
+}
+
+.iarf-network .nav-divider {
+    background-color: var(--wp--preset--color--border, #dee2e6);
+    height: 1px;
+    list-style: none;
+    margin: 1rem;
+    transition: margin 0.3s ease;
+}
+
+.iarf-network
+    .sidebar:is(
+        :hover:not(.nav-settling),
+        :has(:focus-visible),
+        :has(.iarf-appearance-control[open]),
+        .flyout-active,
+        .mobile-active
+    )
+    .nav-divider {
+    margin: 1rem;
+}
+
+.iarf-network .submenu-indicator {
+    font-size: 0.8em;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition:
+        transform 0.3s ease,
+        opacity 0.2s ease,
+        margin-left 0.3s ease,
+        width 0.3s ease;
+    width: 0;
+}
+
+.iarf-network
+    .sidebar:is(
+        :hover:not(.nav-settling),
+        :has(:focus-visible),
+        :has(.iarf-appearance-control[open]),
+        .flyout-active,
+        .mobile-active
+    )
+    .submenu-indicator {
+    margin-left: auto;
+    opacity: 1;
+    pointer-events: auto;
+    transition-delay: 0.1s;
+    width: auto;
+}
+
+.iarf-network .sidebar-nav li.open > :is(a, button) .submenu-indicator {
+    transform: rotate(90deg);
+}
+
+.iarf-network .sidebar-nav .submenu {
+    background: rgb(0 0 0 / 0.02);
+    display: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.iarf-network .sidebar-nav .submenu li {
+    padding-left: 2.5rem;
+}
+
+.iarf-network .sidebar-nav .submenu li :is(a, button) {
+    font-size: 0.85rem;
+    font-weight: var(--font-weight-base, 400);
+    min-height: 32px;
+    padding-bottom: 0.35rem !important;
+    padding-top: 0.35rem !important;
+}
+
+.iarf-network .sidebar-nav li.open > .submenu {
+    /* Override host-theme height caps; the primary sidebar owns scrolling. */
+    display: block;
+    max-height: none;
+    overflow: visible;
+    padding-bottom: 0.5rem;
+}
+
+.iarf-network .sidebar-panel-flyout {
+    background: var(--wp--preset--color--white, #fff);
+    border-right: 1px solid var(--wp--preset--color--border, #dee2e6);
+    box-shadow: 2px 0 10px rgb(0 0 0 / 0.05);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    left: 100%;
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    transform: translateX(-15px);
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        transform 0.3s ease;
+    visibility: hidden;
+    width: 320px;
+    z-index: 0;
+}
+
+.iarf-network .sidebar-panel-flyout.active,
+.iarf-network .sidebar.flyout-active .sidebar-panel-flyout {
+    opacity: 1;
+    transform: translateX(0);
+    transition-delay: 0.2s;
+    visibility: visible;
+}
+
+.iarf-network .flyout-header {
+    align-items: center;
+    border-bottom: 1px solid var(--wp--preset--color--border, #dee2e6);
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.5rem;
+    justify-content: space-between;
+    min-height: 3.5rem;
+    padding: 1rem 0.75rem 1rem 1.5rem;
+}
+
+.iarf-network .flyout-title {
+    align-items: center;
+    display: flex;
+    flex-grow: 1;
+    font-size: 1rem;
+    font-weight: var(--font-weight-heading, 500);
+    justify-content: center;
+    line-height: 1.15;
+    margin: 0;
+    min-height: 2rem;
+    min-width: 0;
+    padding: 0 0.5rem;
+    text-align: center;
+}
+
+/* Focus comes here to announce the panel; the title itself does nothing. */
+.iarf-network .flyout-title:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+.iarf-network .flyout-header :where(button, a) {
+    align-items: center;
+    display: inline-flex;
+    justify-content: center;
+}
+
+.iarf-network .flyout-content-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 0.5rem 0;
+}
+
+.iarf-network .flyout-content {
+    display: none;
+}
+
+.iarf-network .flyout-content.active {
+    display: block;
+}
+
+.iarf-network .flyout-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.iarf-network .flyout-list li a {
+    align-items: center;
+    color: var(--wp--preset--color--text-muted, #6c757d);
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.6rem 1.5rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.iarf-network .flyout-list li a:hover {
+    background-color: var(--wp--preset--color--primary-subtle, #e8f2ff);
+    color: var(--wp--preset--color--primary, #246fbd);
+}
+
+.iarf-network .flyout-list img,
+.iarf-network .flyout-list .avatar {
+    border-radius: 9999px;
+    flex-shrink: 0;
+    height: 30px;
+    width: 30px;
+}
+
+.iarf-network .flyout-list-text {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.iarf-network .flyout-list .avatar {
+    align-items: center;
+    background: var(--iarf-ui-surface-muted, #f8f9fa);
+    color: var(--iarf-ui-muted, #6c757d);
+    display: inline-flex;
+    justify-content: center;
+}
+
+.iarf-network .flyout-list .avatar .iarf-icon {
+    height: 1rem;
+    width: 1rem;
+}
+
+/* What the panels beside the menu are made of. */
+.iarf-network .sidebar-preview-panel {
+    background: var(--iarf-appearance-surface, #fff);
+    min-height: 100%;
+}
+
+.iarf-network .sidebar-preview-panel--muted {
+    background: var(--iarf-appearance-canvas, #f8f9fa);
+}
+
+.iarf-network .sidebar-preview-toolbar {
+    background: var(--iarf-appearance-surface, #fff);
+    border-bottom: 1px solid var(--iarf-appearance-border, #d4dae1);
+    display: grid;
+    gap: 0.5rem;
+    padding: 1rem;
+}
+
+.iarf-network .sidebar-preview-body,
+.iarf-network .sidebar-preview-footer {
+    padding: 0.75rem;
+}
+
+.iarf-network .sidebar-preview-action {
+    align-items: center;
+    appearance: none;
+    background: var(--iarf-appearance-surface, #fff);
+    border: 1px solid var(--iarf-appearance-border, #d4dae1);
+    border-radius: 8px;
+    box-shadow: none;
+    color: var(--iarf-appearance-text, #343a40);
+    cursor: pointer;
+    display: flex;
+    font-family: var(--iarf-ui-font-body, inherit);
+    font-size: 0.875rem;
+    font-weight: 600;
+    gap: 0.5rem;
+    justify-content: space-between;
+    line-height: 1.3;
+    margin: 0;
+    min-height: 2.5rem;
+    padding: 0.55rem 0.75rem;
+    text-align: start;
+    text-decoration: none;
+    width: 100%;
+}
+
+.iarf-network .sidebar-preview-action:is(:hover, :focus-visible, .is-active):not(:disabled) {
+    background: var(--iarf-appearance-selection, #dcecff);
+    border-color: var(--iarf-appearance-link, #1a5494);
+    color: var(--iarf-appearance-link, #1a5494);
+}
+
+.iarf-network .sidebar-preview-action:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.iarf-network .sidebar-preview-action--primary {
+    background: var(--iarf-appearance-info-surface, #edf6ff);
+    color: var(--iarf-appearance-link, #1a5494);
+}
+
+.iarf-network .sidebar-preview-action--danger {
+    background: var(--iarf-appearance-danger-surface, #fff1f2);
+    color: var(--iarf-appearance-danger, #9b1c1c);
+}
+
+.iarf-network .sidebar-preview-action--danger:is(:hover, :focus-visible):not(:disabled) {
+    background: var(--iarf-appearance-danger-surface, #fff1f2);
+    border-color: var(--iarf-appearance-danger, #9b1c1c);
+    color: var(--iarf-appearance-danger, #9b1c1c);
+}
+
+.iarf-network .sidebar-preview-action--center {
+    justify-content: center;
+}
+
+.iarf-network .sidebar-preview-action-label {
+    align-items: center;
+    display: flex;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.iarf-network .sidebar-preview-action-label span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.iarf-network :is(.sidebar-preview-action-icon, .sidebar-preview-spinner) {
+    flex: 0 0 auto;
+    height: 1rem;
+    width: 1rem;
+}
+
+.iarf-network :is(.sidebar-preview-empty, .sidebar-preview-error, .sidebar-preview-loading) {
+    background: var(--iarf-appearance-surface, #fff);
+    border: 1px dashed var(--iarf-appearance-border, #d4dae1);
+    border-radius: 8px;
+    color: var(--iarf-appearance-muted, #5f6872);
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.iarf-network .sidebar-preview-error {
+    background: var(--iarf-appearance-danger-surface, #fff1f2);
+    border-style: solid;
+    color: var(--iarf-appearance-danger, #9b1c1c);
+}
+
+.iarf-network .sidebar-preview-loading {
+    align-items: center;
+    display: flex;
+    font-size: 0.875rem;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.iarf-network .sidebar-preview-empty-icon {
+    color: var(--iarf-appearance-muted, #5f6872);
+    height: 2rem;
+    margin: 0 auto 0.75rem;
+    width: 2rem;
+}
+
+.iarf-network .sidebar-preview-empty-title {
+    color: var(--iarf-appearance-text, #343a40);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0;
+}
+
+.iarf-network .sidebar-preview-empty-text {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    margin: 0.35rem 0 0;
+}
+
+.iarf-network .sidebar-preview-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.iarf-network .sidebar-preview-card {
+    appearance: none;
+    background: var(--iarf-appearance-surface, #fff);
+    border: 1px solid var(--iarf-appearance-border, #d4dae1);
+    border-radius: 8px;
+    box-shadow: none;
+    color: var(--iarf-appearance-text, #343a40);
+    display: block;
+    font-family: inherit;
+    margin: 0;
+    padding: 0.75rem;
+    text-align: start;
+    text-decoration: none;
+    width: 100%;
+}
+
+.iarf-network :is(a, button).sidebar-preview-card:hover {
+    border-color: var(--iarf-appearance-link, #1a5494);
+}
+
+.iarf-network .sidebar-preview-card-row {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.iarf-network .sidebar-preview-card-icon {
+    align-items: center;
+    background: var(--iarf-appearance-sunken, #eef1f5);
+    border-radius: 9999px;
+    color: var(--iarf-appearance-muted, #5f6872);
+    display: inline-flex;
+    flex: 0 0 2rem;
+    height: 2rem;
+    justify-content: center;
+}
+
+.iarf-network .sidebar-preview-card.is-unread .sidebar-preview-card-icon {
+    background: var(--iarf-appearance-selection, #dcecff);
+    color: var(--iarf-appearance-link, #1a5494);
+}
+
+.iarf-network .sidebar-preview-card-body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.iarf-network .sidebar-preview-card-title {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.iarf-network .sidebar-preview-card.is-unread .sidebar-preview-card-title {
+    font-weight: 700;
+}
+
+.iarf-network .sidebar-preview-card-meta {
+    align-items: center;
+    color: var(--iarf-appearance-muted, #5f6872);
+    display: flex;
+    font-size: 0.75rem;
+    gap: 0.45rem;
+    line-height: 1.2;
+    margin-top: 0.4rem;
+}
+
+.iarf-network .sidebar-preview-unread-dot {
+    background: var(--iarf-appearance-link, #1a5494);
+    border-radius: 9999px;
+    flex: 0 0 0.375rem;
+    height: 0.375rem;
+}
+
+/* The groups while their order is being changed. */
+.iarf-network .flyout-order-row {
+    align-items: center;
+    color: var(--iarf-appearance-text, #343a40);
+    cursor: move;
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.35rem 0.75rem;
+}
+
+.iarf-network .flyout-order-row.is-dragged {
+    opacity: 0.5;
+}
+
+.iarf-network .flyout-order-row .flyout-list-text {
+    flex: 1 1 auto;
+}
+
+.iarf-network .flyout-order-grip {
+    color: var(--iarf-appearance-muted, #5f6872);
+}
+
+.iarf-network .flyout-order-button {
+    appearance: none;
+    background: var(--iarf-appearance-surface, #fff);
+    border: 1px solid var(--iarf-appearance-control-border, #788391);
+    border-radius: 8px;
+    box-shadow: none;
+    color: var(--iarf-appearance-text, #343a40);
+    flex: 0 0 2.25rem;
+    height: 2.25rem;
+    margin: 0;
+    padding: 0;
+}
+
+.iarf-network .flyout-order-button:hover:not(:disabled) {
+    background: var(--iarf-appearance-selection, #dcecff);
+    color: var(--iarf-appearance-link, #1a5494);
+}
+
+.iarf-network .flyout-order-button:disabled {
+    cursor: default;
+    opacity: 0.4;
+}
+
+.iarf-network .btn-icon {
+    align-items: center;
+    cursor: pointer;
+    display: inline-flex;
+    justify-content: center;
+}
+
+/* One way out of a panel: back to the menu where the panel covers it, closed where it stands beside it. */
+.iarf-network .btn-icon.flyout-close {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .iarf-network .btn-icon.flyout-back {
+        display: none;
+    }
+
+    .iarf-network .btn-icon.flyout-close {
+        display: inline-flex;
+    }
+}
+
+.iarf-network .flyout-back,
+.iarf-network .flyout-close {
+    align-items: center;
+    appearance: none;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 8px;
+    box-shadow: none !important;
+    color: var(--iarf-ui-muted, #6c757d) !important;
+    display: inline-flex;
+    height: 2rem;
+    justify-content: center;
+    outline: none !important;
+    padding: 0 !important;
+    width: 2rem;
+}
+
+.iarf-network .flyout-back:hover,
+.iarf-network .flyout-close:hover {
+    background: var(--iarf-ui-primary-subtle, #e8f2ff) !important;
+    color: var(--iarf-ui-primary, #246fbd) !important;
+}
+
+.iarf-network .quick-message-launcher {
+    align-items: center;
+    border: 0;
+    border-radius: 9999px;
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    display: flex;
+    height: 3.5rem;
+    justify-content: center;
+    outline: none;
+    position: relative;
+    transition: all 0.3s ease;
+    width: 3.5rem;
+}
+
+.iarf-network .quick-message-launcher--closed {
+    background-color: var(--wp--preset--color--primary, #246fbd);
+    opacity: 1;
+}
+
+.iarf-network .quick-message-launcher--closed:hover {
+    transform: scale(1.1);
+}
+
+.iarf-network .quick-message-launcher--closed:active {
+    transform: scale(0.95);
+}
+
+.iarf-network .quick-message-launcher--open {
+    background-color: #1f2937;
+    opacity: 0;
+    pointer-events: none;
+    transform: rotate(90deg) scale(0.9);
+}
+
+.iarf-network .quick-message-launcher-icon {
+    color: #fff;
+    height: 1.5rem;
+    width: 1.5rem;
+}
+
+.iarf-network .quick-message-unread-badge {
+    background-color: #ef4444;
+    border: 2px solid #fff;
+    border-radius: 9999px;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 0.125rem 0.375rem;
+    position: absolute;
+    right: -0.25rem;
+    top: -0.25rem;
+}
+
+/* Launcher reserve (N-05): the floating launcher publishes the space it
+   occupies as these custom properties on <html> (in px) while it is visible,
+   and the defaults here keep them at 0px wherever it is not rendered. Content
+   that must scroll clear of the launcher pads with
+   var(--iarf-launcher-reserve-block-end, 0px). */
+:root {
+    --iarf-launcher-reserve-block-end: 0px;
+    --iarf-launcher-reserve-inline-end: 0px;
+}
+
+/* Toasts placed at the top (the PWA update prompt) sit below the site
+   header, using the same header-height tokens the content area anchors to. */
+.iarf-network .iarf-toast-viewport--top {
+    top: calc(env(safe-area-inset-top, 0px) + var(--header-height-mobile, 72px) + 0.5rem);
+}
+
+@media (min-width: 640px) {
+    .iarf-network .iarf-toast-viewport--top {
+        top: calc(env(safe-area-inset-top, 0px) + var(--header-height-desktop, 92px) + 0.5rem);
+    }
+}
+
+/* One restrained entry point for messages, translation, and future assisted
+   actions. This is regular CSS rather than utility-only styling because the
+   ordinary-page shell intentionally excludes Tailwind's full theme layer. */
+.iarf-network .iarf-universal-action-launcher {
+    align-items: flex-end;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    /* Above navigation (10000), below modal workspaces (10040 and higher). */
+    z-index: 10010;
+}
+
+.iarf-network .iarf-universal-action-launcher--hidden {
+    pointer-events: none;
+    visibility: hidden;
+}
+
+/* The composer's overlay lies under the launcher, so the launcher steps aside while a dialog is open.
+   Only mounted dialog frames count: a dialog kept hidden in the page does not. */
+body:has([data-iarf-dialog][aria-modal='true']) .iarf-network .iarf-universal-action-launcher {
+    pointer-events: none;
+    visibility: hidden;
+}
+
+/* On an ordinary page the shell is printed after the footer. On a phone its menu button is pinned bottom left, out of
+   the way of the launcher at the right, so it is in reach without scrolling. A theme with its own toggle never draws it. */
+@media (max-width: 1023px) {
+    #iarf-network-shell-root .network-navigation-toggle {
+        position: fixed;
+        inset-block-end: 1rem;
+        inset-inline-start: 1rem;
+        z-index: 9000;
+        margin: 0;
+        box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+    }
+}
+
+.iarf-network .iarf-universal-action-button {
+    align-items: center;
+    appearance: none;
+    background: var(--iarf-ui-primary, #246fbd) !important;
+    border: 0 !important;
+    border-radius: 9999px;
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25) !important;
+    color: var(--iarf-appearance-on-action, #fff) !important;
+    cursor: pointer;
+    display: inline-flex;
+    height: 3.5rem;
+    justify-content: center;
+    margin: 0 !important;
+    outline: 0;
+    padding: 0 !important;
+    position: relative;
+    transform: scale(1);
+    transition:
+        transform 160ms ease,
+        background-color 160ms ease;
+    width: 3.5rem;
+}
+
+.iarf-network .iarf-universal-action-button:hover:not(:disabled) {
+    background: var(--iarf-ui-primary-dark, #1f5f9f) !important;
+    transform: scale(1.05);
+}
+
+.iarf-network .iarf-universal-action-button:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.iarf-network .iarf-universal-action-button:focus-visible,
+.iarf-network .iarf-universal-action-menu-close:focus-visible,
+.iarf-network .iarf-universal-action-menu-item:focus-visible {
+    outline: 2px solid var(--iarf-ui-primary, #246fbd) !important;
+    outline-offset: 2px;
+}
+
+.iarf-network .iarf-universal-action-button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.iarf-network .iarf-universal-action-button-icon {
+    color: currentColor;
+    height: 1.5rem;
+    width: 1.5rem;
+}
+
+.iarf-network .iarf-universal-action-button-badge,
+.iarf-network .iarf-universal-action-menu-item-badge {
+    background: #ef4444;
+    border: 2px solid #fff;
+    border-radius: 9999px;
+    color: #fff;
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.iarf-network .iarf-universal-action-button-badge {
+    padding: 0.125rem 0.375rem;
+    position: absolute;
+    inset-inline-end: -0.25rem;
+    top: -0.25rem;
+}
+
+.iarf-network .iarf-universal-action-menu {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    box-shadow: 0 25px 50px -12px rgb(15 23 42 / 0.25);
+    box-sizing: border-box;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    padding: 0.5rem;
+}
+
+.iarf-network .iarf-universal-action-menu-header {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+    justify-content: space-between;
+    min-height: 2.25rem;
+    padding-inline: 0.5rem;
+}
+
+.iarf-network .iarf-universal-action-menu-title,
+.iarf-network .iarf-universal-action-menu-item-label {
+    color: #1e293b;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.iarf-network .iarf-universal-action-menu-close {
+    align-items: center;
+    appearance: none;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 9999px;
+    box-shadow: none !important;
+    color: #64748b !important;
+    cursor: pointer;
+    display: inline-flex;
+    flex: 0 0 auto;
+    height: 2.25rem;
+    justify-content: center;
+    margin: 0 !important;
+    padding: 0 !important;
+    transition:
+        background-color 160ms ease,
+        color 160ms ease;
+    width: 2.25rem;
+}
+
+.iarf-network .iarf-universal-action-menu-close:hover {
+    background: #eff6ff !important;
+    color: var(--iarf-ui-primary, #246fbd) !important;
+}
+
+.iarf-network .iarf-universal-action-menu-close-icon,
+.iarf-network .iarf-universal-action-menu-item-icon {
+    height: 1rem;
+    width: 1rem;
+}
+
+.iarf-network .iarf-universal-action-icon--spin {
+    animation: iarf-universal-action-spin 900ms linear infinite;
+}
+
+@keyframes iarf-universal-action-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.iarf-network .iarf-universal-action-menu-list {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 0.25rem;
+}
+
+.iarf-network .iarf-universal-action-menu-item {
+    align-items: center;
+    appearance: none;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0.75rem;
+    box-shadow: none !important;
+    color: #334155 !important;
+    cursor: pointer;
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-start;
+    margin: 0 !important;
+    min-height: 3rem;
+    padding: 0.5rem 0.75rem !important;
+    text-align: start;
+    transition: background-color 160ms ease;
+    width: 100%;
+}
+
+.iarf-network .iarf-universal-action-menu-item:hover:not(:disabled) {
+    background: #eff6ff !important;
+}
+
+.iarf-network .iarf-universal-action-menu-item:disabled {
+    cursor: wait;
+    opacity: 0.6;
+}
+
+.iarf-network .iarf-universal-action-menu-item-icon-wrap {
+    align-items: center;
+    background: #eff6ff;
+    border-radius: 9999px;
+    color: var(--iarf-ui-primary, #246fbd);
+    display: inline-flex;
+    flex: 0 0 auto;
+    height: 2.25rem;
+    justify-content: center;
+    width: 2.25rem;
+}
+
+.iarf-network .iarf-universal-action-menu-item-copy {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.iarf-network .iarf-universal-action-menu-item-label,
+.iarf-network .iarf-universal-action-menu-item-description {
+    display: block;
+}
+
+.iarf-network .iarf-universal-action-menu-item-description {
+    color: #64748b;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.iarf-network .iarf-universal-action-menu-item-badge {
+    flex: 0 0 auto;
+    padding: 0.125rem 0.375rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .iarf-network .iarf-universal-action-button,
+    .iarf-network .iarf-universal-action-menu-close,
+    .iarf-network .iarf-universal-action-menu-item {
+        transition: none;
+    }
+
+    .iarf-network .iarf-universal-action-button:hover:not(:disabled),
+    .iarf-network .iarf-universal-action-button:active:not(:disabled) {
+        transform: none;
+    }
+
+    .iarf-network .iarf-universal-action-icon--spin {
+        animation: none;
+    }
+}
+
+.iarf-network .sidebar-panel-primary::-webkit-scrollbar,
+.iarf-network .flyout-content-container::-webkit-scrollbar,
+.iarf-network .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.iarf-network .sidebar-panel-primary::-webkit-scrollbar-track,
+.iarf-network .flyout-content-container::-webkit-scrollbar-track,
+.iarf-network .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.iarf-network .sidebar-panel-primary::-webkit-scrollbar-thumb,
+.iarf-network .flyout-content-container::-webkit-scrollbar-thumb,
+.iarf-network .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: var(--wp--preset--color--border, #dee2e6);
+    border-radius: 3px;
+}
+
+.iarf-network .sidebar-panel-primary::-webkit-scrollbar-thumb:hover,
+.iarf-network .flyout-content-container::-webkit-scrollbar-thumb:hover,
+.iarf-network .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: var(--wp--preset--color--text-muted, #6c757d);
+}
+
+/* The primary panel shows its bar only while the pointer or keyboard focus is in it.
+   Chrome needs the -webkit- parts alone and a change of the panel's own style to
+   repaint them; Firefox gets the standard properties (see index.css, hover-only lists). */
+.iarf-network .sidebar-panel-primary::-webkit-scrollbar-thumb {
+    background-color: transparent;
+}
+.iarf-network .sidebar-panel-primary::-webkit-scrollbar-button {
+    display: none;
+}
+.iarf-network .sidebar-panel-primary:is(:hover, :focus-within) {
+    caret-color: currentColor;
+}
+.iarf-network .sidebar-panel-primary:is(:hover, :focus-within)::-webkit-scrollbar-thumb {
+    background-color: var(--wp--preset--color--border, #dee2e6);
+}
+.iarf-network .sidebar-panel-primary:is(:hover, :focus-within)::-webkit-scrollbar-thumb:hover {
+    background-color: var(--wp--preset--color--text-muted, #6c757d);
+}
+@supports not selector(::-webkit-scrollbar) {
+    .iarf-network .sidebar-panel-primary {
+        scrollbar-color: transparent transparent;
+        scrollbar-width: thin;
+    }
+    .iarf-network .sidebar-panel-primary:is(:hover, :focus-within) {
+        scrollbar-color: var(--wp--preset--color--border, #dee2e6) transparent;
+    }
+}
+
+.iarf-network .fade-in,
+.iarf-network .animate-fade-in {
+    animation: iarfNetworkFadeIn 0.2s ease-out;
+}
+
+@keyframes iarfNetworkFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (min-width: 1024px) {
+    body.has-app-sidebar .content-area {
+        margin-left: var(--sidebar-width, 84px);
+        width: calc(100% - var(--sidebar-width, 84px));
+    }
+
+    /* A theme without a .content-area wrapper gets no margin from the rules above, so the body makes room for the rail.
+       IARF's pages carry the wrapper and keep their margin. */
+    body.has-app-sidebar:not(:has(.content-area)) {
+        padding-inline-start: var(--sidebar-width, 84px);
+    }
+
+    body.has-app-sidebar .header {
+        width: 100%;
+    }
+
+    body.has-app-sidebar .alignfull {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    .iarf-network
+        .sidebar:not(
+            :is(
+                :hover:not(.nav-settling),
+                :has(:focus-visible),
+                :has(.iarf-appearance-control[open]),
+                .flyout-active,
+                .mobile-active
+            )
+        )
+        .sidebar-nav
+        li
+        :is(a, button),
+    .iarf-network
+        .sidebar:not(
+            :is(
+                :hover:not(.nav-settling),
+                :has(:focus-visible),
+                :has(.iarf-appearance-control[open]),
+                .flyout-active,
+                .mobile-active
+            )
+        )
+        .sidebar-user-link {
+        gap: 0 !important;
+        justify-content: center !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .iarf-network
+        .sidebar:not(
+            :is(
+                :hover:not(.nav-settling),
+                :has(:focus-visible),
+                :has(.iarf-appearance-control[open]),
+                .flyout-active,
+                .mobile-active
+            )
+        )
+        .sidebar-nav
+        li
+        :is(a, button)
+        > .iarf-icon,
+    .iarf-network
+        .sidebar:not(
+            :is(
+                :hover:not(.nav-settling),
+                :has(:focus-visible),
+                :has(.iarf-appearance-control[open]),
+                .flyout-active,
+                .mobile-active
+            )
+        )
+        .sidebar-user-link
+        .sidebar-avatar {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .iarf-network
+        .sidebar:not(
+            :is(
+                :hover:not(.nav-settling),
+                :has(:focus-visible),
+                :has(.iarf-appearance-control[open]),
+                .flyout-active,
+                .mobile-active
+            )
+        )
+        .submenu-indicator {
+        display: none !important;
+    }
+}
+
+@media (max-width: 1023px) {
+    #sidebar-toggle {
+        display: inline-flex !important;
+    }
+
+    #sidebar-toggle img,
+    #sidebar-toggle .sidebar-toggle-icon-mobile {
+        display: block !important;
+    }
+
+    .iarf-network .sidebar {
+        background-color: var(--wp--preset--color--white, #fff);
+        border-left: 1px solid var(--wp--preset--color--border, #dee2e6);
+        border-right: none;
+        box-shadow: none;
+        left: auto !important;
+        right: 0 !important;
+        transform: translateX(100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        width: 280px !important;
+    }
+
+    .iarf-network .sidebar.mobile-active {
+        box-shadow: -2px 0 20px rgb(0 0 0 / 0.15);
+        transform: translateX(0);
+    }
+
+    /* The open sidebar slides in from the right, under the floating launcher's corner:
+       hide the launcher until it closes, so the sidebar's last item (Log Out) stays usable. */
+    body:has(.iarf-network .sidebar.mobile-active) .iarf-network .iarf-universal-action-launcher {
+        pointer-events: none;
+        visibility: hidden;
+    }
+
+    .iarf-network .sidebar .sidebar-text {
+        display: inline-block !important;
+        max-width: none !important;
+        opacity: 1 !important;
+        position: static !important;
+        transition: none !important;
+        visibility: visible !important;
+        width: auto !important;
+    }
+
+    .iarf-network .sidebar .submenu-indicator {
+        margin-left: auto !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    .iarf-network .sidebar .sidebar-nav li :is(a, button),
+    .iarf-network .sidebar .sidebar-user-link {
+        align-items: center !important;
+        display: flex !important;
+        gap: 0.75rem !important;
+        justify-content: flex-start !important;
+        padding-left: 1.5rem !important;
+        padding-right: 1.5rem !important;
+        text-align: left !important;
+        width: 100% !important;
+    }
+
+    .iarf-network .sidebar .sidebar-nav li :is(a, button) > .iarf-icon,
+    .iarf-network .sidebar .sidebar-user-link .sidebar-avatar {
+        flex-shrink: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .iarf-network .sidebar .sidebar-user-info {
+        margin-left: 0.75rem !important;
+        max-width: 100% !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    .iarf-network .sidebar-panel-flyout {
+        background-color: var(--wp--preset--color--white, #fff);
+        height: 100% !important;
+        left: 0;
+        position: absolute !important;
+        top: 0;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        width: 100% !important;
+        z-index: 50;
+    }
+
+    .iarf-network .sidebar-panel-flyout.active {
+        transform: translateX(0);
+    }
+}
+
+/* Phones: the floating launcher stays where it is, slightly smaller, and the page keeps
+   room for it at its end, so the last card menu, toggle or footer link can always be
+   scrolled out from under it. The launcher marks <html> while it is mounted; the room
+   goes inside the theme footer (#colophon) so its own background continues, or into the
+   body's bottom padding where there is no footer (padding, not a box, so loading content
+   does not shift it). */
+@media (max-width: 767px) {
+    .iarf-network .iarf-universal-action-button {
+        height: 3rem;
+        width: 3rem;
+    }
+
+    html[data-iarf-action-launcher-owner='network-v1'] #colophon::after {
+        content: '';
+        display: block;
+        height: calc(4rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    html[data-iarf-action-launcher-owner='network-v1'] body:not(:has(#colophon)) {
+        padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+    }
+}

@@ -1,0 +1,84 @@
+/* Calendar View - app hooks plus the FullCalendar Classic palette. */
+#iarf-fullcalendar {
+    --fc-classic-border: var(--color-border);
+    --fc-classic-button: var(--color-bg-alt);
+    --fc-classic-button-border: var(--color-border);
+    --fc-classic-button-foreground: var(--color-text);
+    --fc-classic-button-strong: var(--color-primary-subtle);
+    --fc-classic-button-strong-border: var(--color-primary-light);
+    --fc-classic-primary: var(--color-primary);
+    --fc-classic-primary-foreground: var(--color-text-on-primary);
+    --fc-classic-today: var(--color-primary-subtle);
+
+    .iarf-fc-toolbar-title {
+        font-size: 1.5em;
+        color: var(--color-text);
+    }
+
+    .iarf-fc-button {
+        border-radius: 0;
+        text-transform: capitalize;
+        padding: 5px 15px;
+        font-size: 14px;
+    }
+
+    // Event styling fixes
+    .iarf-fc-event {
+        white-space: normal; /* Allow wrapping */
+        align-items: flex-start;
+        border-radius: 3px;
+        margin-top: 1px;
+        margin-bottom: 1px;
+        transition: background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+        border: none;
+        background-color: var(--color-primary);
+        color: var(--color-text-on-primary);
+        box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        padding: 2px 5px;
+        font-size: 11px;
+        cursor: pointer;
+        line-height: 1.4;
+    }
+
+    /* Distinct style for sessions vs single events (optional visual cue) */
+    .iarf-cal-is-session {
+        border-left: 3px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .iarf-fc-event-time {
+        font-weight: bold;
+        font-size: 0.85em;
+        margin-right: 4px;
+        white-space: nowrap;
+    }
+
+    .iarf-fc-event-title {
+        font-size: 0.9em;
+        line-height: 1.2;
+        overflow: hidden;
+    }
+
+    .iarf-fc-event:hover {
+        transform: scale(1.02);
+        z-index: 5;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        opacity: 1; /* Reset default FC opacity change */
+        background-color: var(--color-primary-dark);
+    }
+
+    /* Handle "More" link style */
+    .iarf-fc-more-link {
+        color: var(--color-text-muted);
+        font-size: 0.85em;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .iarf-fc-event-main {
+        color: white;
+    }
+
+    a.iarf-fc-event {
+        text-decoration: none;
+    }
+}

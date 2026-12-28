@@ -1,0 +1,95 @@
+# Paths left out of the public tree.
+# One pattern per line; blank lines and lines starting with # are ignored.
+# A pattern without a slash matches a basename at any depth; a trailing slash
+# matches a directory; a pattern with a slash matches from the repository root.
+# * and ? stay within one path segment and ** crosses segments. A line starting
+# with ! puts a path back in, and the last matching line decides, as in .gitignore.
+
+# Internal documents. The handbook pages come from the documentation work (see
+# DOCUMENT_PAGES in export.mjs). Everything else in docs/ is a work record:
+# release notes, audit evidence, reviews of the live system and plans.
+docs/**
+!docs/INSTALL.md
+!docs/ARCHITECTURE.md
+!docs/SETTINGS.md
+!docs/TESTING.md
+!docs/EXTENDING.md
+!docs/NETWORK_IDENTITY.md
+!docs/NOTIFICATION_SYSTEM.md
+!docs/INTERFACE_TRANSLATION.md
+!docs/CUSTOM_API_ENDPOINTS.md
+!docs/EVENT_TRANSLATION.md
+!docs/AUDIENCE_STATISTICS.md
+!docs/MCP_SERVER.md
+!docs/images/activity-feed.png
+
+# One-off extracts of private groups' pages, and the exports they came from.
+extracted_old_pages/**
+bp_group_8.json
+group_8_pages.json
+
+# The partner plan is internal.
+PARTNER_LEARNING_IMPLEMENTATION_PLAN.md
+
+# Deployment, repair and release scripts, server configuration, release records
+# and dev-host smoke checks. The product tools in ops/ are listed below.
+deploy.ps1
+deploy-dev.ps1
+.git-blame-ignore-revs
+ops/**
+!ops/build-route-policy-actor-matrix.php
+!ops/build-route-policy-inventory.php
+!ops/build-route-policy-runtime.php
+!ops/check-route-policy-coverage.php
+!ops/export-route-inventory.php
+!ops/extension-seams.php
+!ops/profile-route-policy-contracts.php
+!ops/reviewed-route-policy-contracts.php
+!ops/route-inventory-schema.php
+!ops/route-policy-runtime-render.php
+!ops/network-email-replies.py
+!ops/requirements-network-email-replies.txt
+!ops/run-wordpress-queues.sh
+!ops/build-settings-doc.php
+!ops/settings-constants.php
+!ops/settings-doc-render.php
+!ops/build-extending-doc.php
+!ops/extending-doc-render.php
+
+# The organisation sweep names the organisation's own values; it runs in the
+# private tree only.
+tests/organisation_values_sweep_test.php
+
+# Scripts and tests that deploy, release, or reach a development or production
+# server, or check the operations scripts that do.
+tests/network-deployment-contract.ps1
+tests/plugin-pair-promotion-contract.ps1
+tests/lms-release-gate-contract.ps1
+tests/email_deployment_crontab_rollback_test.py
+tests/email_deployment_identity_contract_test.php
+tests/release_closeout_test.py
+tests/search_console_cli_test.py
+tests/production_socket_config_contract_test.php
+tests/phase2_dev_configuration_test.py
+socket-server/test/operations.test.js
+tests/lms_ops_contract_test.php
+tests/lms_dev_smoke_guard_contract_test.php
+tests/lms_authoring_schema_migration_test.php
+tests/stage1_dev_integration.php
+tests/stage4_live_messaging_smoke.php
+tests/stage1_socket_live_test.mjs
+tests/operations_contract_test.php
+tests/deployment-scripts.test.mjs
+tests/wp_config_repair_contract_test.php
+tests/lms_calendar_title_repair_test.php
+tests/lms_session_delivery_cli.test.mjs
+tests/fixtures/resource-translation-release-rehearsal.php
+tests/integration/
+
+# The private content-pattern data and the test that needs it.
+scripts/public-tree/private-patterns.json
+tests/public-tree-private.test.mjs
+
+# The guard of the public checkout reads the private patterns, so it stays here.
+public-repo/
+tests/public-repo-guard.test.mjs

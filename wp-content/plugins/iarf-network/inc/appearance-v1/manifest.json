@@ -1,0 +1,11 @@
+{
+    "contract": "1.0.0",
+    "sourceRevision": "sha256:75dce747df6fc312a36a70f8f99371e0e58b5d09586fc2a1afa242877ecb00a0",
+    "files": {
+        "bootstrap.js": "60f4e11a393368740ac30cf5806ae057415ccd49ba3fc0421977ee483366dada",
+        "boundary.ts": "84f70d224681cac9edfc50af95a4cb76197abb49f58af81a16ce89862963f40b",
+        "locale.php": "5da170289bfea01b540b313914bd302b00e0238ed40ef3e31d47f6e16aa62192",
+        "provider.php": "0b559f76787bf10c91677107065c4f36c3cf6bdeb4eb00dc1cd59637657733c8",
+        "tokens.css": "07802f0832d9bd6c24db384b34ae8d4d1f877db12b7bba83ad60668c172ae3b8"
+    }
+}

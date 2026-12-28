@@ -1,0 +1,34 @@
+/* Utilities of our own, for the app and for the shell on the pages around it. */
+
+/*
+   `space-y-*` stack spacing that survives host element rules.
+   Tailwind 4 compiles `space-y-*` to :where(...), which has zero specificity, so
+   any element rule outranks it (the theme's `p`, `h1..h6` and `.entry-content li`
+   margins, Network's own heading and fieldset resets). Stacks of headings,
+   paragraphs, fieldsets and list items then lose or distort their gaps on the
+   site while the theme-less harness looks right. This rule has the specificity
+   of a single class and comes before the margin utilities, so it beats element
+   rules while a child's own `mt-*`/`mb-*` utility still wins. The built-in
+   utility stays (it also carries `-space-y-*`, `space-y-reverse`, arbitrary
+   values and `space-x-*`, none of which are used).
+*/
+@utility space-y-* {
+    & > :where(:not(:last-child)) {
+        margin-block-end: calc(var(--spacing, 0.25rem) * --value(number));
+    }
+}
+
+/*
+   For a control that steps back until its row is pointed at:
+   `reveal-on-hover group-hover:opacity-100`. It hides only where something can
+   hover, so a touch screen always shows it, and the keyboard brings it back.
+*/
+@utility reveal-on-hover {
+    @media (hover: hover) and (pointer: fine) {
+        opacity: 0;
+    }
+    &:focus-visible,
+    &:focus-within {
+        opacity: 1;
+    }
+}

@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "name": "246.7d8386d0.js",
+      "sha256": "8102db4a1931039df2298b706795323c5570367869ca8fef4a604cb925f31ed8"
+    },
+    {
+      "name": "846.3a41f9b8.js",
+      "sha256": "b2ad32e86ba72ab8c423c92326a2d62b23b8b7bff58f3a8f3c87445821eb93ee"
+    },
+    {
+      "name": "850.fd7e6690.js",
+      "sha256": "5b9e40714b0763749918ca781f0024f464cbc7580f3b327ae4690890d297bb60"
+    },
+    {
+      "name": "admin-rtl.css",
+      "sha256": "2bd74158f0b86d39d8ae916a6710bfc615aa8422e119f04d1ec1dbbcac58cdc2"
+    },
+    {
+      "name": "admin.asset.php",
+      "sha256": "2bec403a7c7ae69660f8772e1a519a99ca8367c055ac94507765efd983052d8d"
+    },
+    {
+      "name": "admin.css",
+      "sha256": "56f0e3e9bc279f96489598eeed95e7f7d026ee081b24c934739093f92d067600"
+    },
+    {
+      "name": "admin.js",
+      "sha256": "edeeecb9e987a6a37716f52f555ebeb84f54158372f27f6be4c6fde8036cdca2"
+    },
+    {
+      "name": "calendar-locale-de.bf21011c.js",
+      "sha256": "62a8e732a3b26063ac5ac588fc1c529342c663c9aa1b2631202102e97c9ae4b0"
+    },
+    {
+      "name": "calendar-locale-hi.6b1ed8af.js",
+      "sha256": "cc5d88badbc24238d12055129fb98c15e9b287eb5da51708999b3b0e86b1c85b"
+    },
+    {
+      "name": "calendar-locale-hu.2dbd5c9a.js",
+      "sha256": "42fd71f2ddaaa9816d4dcfda3c7ed0f86c58d37ed6372cb1bfd9d86d5ad49f3c"
+    },
+    {
+      "name": "calendar-locale-ja.e0e557e1.js",
+      "sha256": "07d08ba10d0cab4c7061785dea1308e4f56a3204df2d03481b44b00d67741463"
+    },
+    {
+      "name": "calendar-locale-nl.09979d5c.js",
+      "sha256": "ddeea2b064d02bdff6c10f44ddb19aacf88dee71db4ad3eed9197d06b531d549"
+    },
+    {
+      "name": "calendar-locale-pl.07db85bb.js",
+      "sha256": "aecf2c64300cf78416766a55bcecf630e0b58df1f0437e00c9ac7e9711e3824b"
+    },
+    {
+      "name": "calendar-view-rtl.css",
+      "sha256": "c66e7652954ae2f9fcd05599b8d4dfdafbaed65b611b80d24f04fe10e2fca4ab"
+    },
+    {
+      "name": "calendar-view.ccd35655.js",
+      "sha256": "fc40d8b107fc85d59dd4a55b4ffb86e2bd6f64db437623305ceade03b42b3342"
+    },
+    {
+      "name": "calendar-view.css",
+      "sha256": "7356251b6b55c5fc795fd4f5f2d84fd02f8edb91cc135dd8be35e26d47e37bcb"
+    },
+    {
+      "name": "carousel-rtl.css",
+      "sha256": "98d11c75b04158939da1595bd88773b8c992b0f396a9abb6b7bced239cd5c51e"
+    },
+    {
+      "name": "carousel-view-rtl.css",
+      "sha256": "1891baf724c470cc42d11c3950f187d481435169a76db4a05e8fa58c37e718de"
+    },
+    {
+      "name": "carousel-view.3651eb9d.js",
+      "sha256": "713c06b963b417a93c11c689c3fbb9c267a8ccb7c2d44cfe1724493664f0818b"
+    },
+    {
+      "name": "carousel-view.css",
+      "sha256": "61006c333e706d5fb4406d6ad6c36e91a68180454ce34aad9b3960242213ba2d"
+    },
+    {
+      "name": "carousel.asset.php",
+      "sha256": "0f2c6de61bab18607b1db6fa42e12e245b622de8d77109106e767cce8b1cfc45"
+    },
+    {
+      "name": "carousel.css",
+      "sha256": "cdac915a344e2972adb0c3beb37e506fcefbafe732a479777a620b82873ed8e4"
+    },
+    {
+      "name": "carousel.js",
+      "sha256": "45d416c99afb87c9e1eda934053a74e369c740ccdf1c351532b71f9bcd61264a"
+    },
+    {
+      "name": "event-form.3b15cd84.js",
+      "sha256": "f258019c43808896a62dbfb100b260aa5662ab9bab6aa8562801d15ae1a196c3"
+    },
+    {
+      "name": "index-rtl.css",
+      "sha256": "afe8ab5971eea5cbbd3ddc44ddb46036febca6899ca916981284ca6778be3f93"
+    },
+    {
+      "name": "index.asset.php",
+      "sha256": "9f653a628ebde1e6d81f3cbef7a8f2382b94ec2a0ffb412c4b63813d43ec31d0"
+    },
+    {
+      "name": "index.css",
+      "sha256": "cef1d834ef39eabed51f8fe6b585824a88fa052dfc3ed8c6e7b8224b672bf645"
+    },
+    {
+      "name": "index.js",
+      "sha256": "0c3eb0c92db86c9846afc247ddf2dd5837d08409f30733e2ba86d7dfd1638d5b"
+    },
+    {
+      "name": "taxonomy.7aa7983f.js",
+      "sha256": "f9c5d3e60fa7ac473edbc0c0997cb577a8b3c47484a8cf96b6b91697d033d735"
+    }
+  ],
+  "packages": [
+    {
+      "name": "@full-ui/headless-calendar",
+      "version": "7.1.0",
+      "expression": "MIT",
+      "author": "Adam Shaw",
+      "copyright": [
+        "Copyright (c) 2026 Adam Shaw"
+      ],
+      "families": [
+        "MIT"
+      ],
+      "notices": [],
+      "in": [
+        "850.fd7e6690.js"
+      ]
+    },
+    {
+      "name": "@splidejs/splide",
+      "version": "4.1.4",
+      "expression": "MIT",
+      "author": "Naotoshi Fujita",
+      "copyright": [
+        "Copyright (c) 2022 Naotoshi Fujita",
+        "COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER"
+      ],
+      "families": [
+        "MIT"
+      ],
+      "notices": [],
+      "in": [
+        "846.3a41f9b8.js",
+        "carousel-rtl.css",
+        "carousel-view-rtl.css",
+        "carousel-view.3651eb9d.js",
+        "carousel-view.css",
+        "carousel.css",
+        "carousel.js"
+      ]
+    },
+    {
+      "name": "date-fns",
+      "version": "4.4.0",
+      "expression": "MIT",
+      "author": null,
+      "copyright": [
+        "Copyright (c) 2021 Sasha Koss and Lesha Koss https://kossnocorp.mit-license.org"
+      ],
+      "families": [
+        "MIT"
+      ],
+      "notices": [],
+      "in": [
+        "carousel.js",
+        "index.js"
+      ]
+    },
+    {
+      "name": "date-fns-tz",
+      "version": "3.2.0",
+      "expression": "MIT",
+      "author": "Marnus Weststrate",
+      "copyright": [
+        "Copyright © 2018 Marnus Weststrate"
+      ],
+      "families": [
+        "MIT"
+      ],
+      "notices": [],
+      "in": [
+        "carousel.js",
+        "index.js"
+      ]
+    },
+    {
+      "name": "fullcalendar",
+      "version": "7.1.0",
+      "expression": "MIT",
+      "author": "Adam Shaw",
+      "copyright": [
+        "Copyright (c) 2026 Adam Shaw"
+      ],
+      "families": [
+        "MIT"
+      ],
+      "notices": [],
+      "in": [
+        "850.fd7e6690.js",
+        "calendar-locale-de.bf21011c.js",
+        "calendar-locale-hi.6b1ed8af.js",
+        "calendar-locale-hu.2dbd5c9a.js",
+        "calendar-locale-ja.e0e557e1.js",
+        "calendar-locale-nl.09979d5c.js",
+        "calendar-locale-pl.07db85bb.js",
+        "calendar-view-rtl.css",
+        "calendar-view.ccd35655.js",
+        "calendar-view.css"
+      ]
+    },
+    {
+      "name": "preact",
+      "version": "10.29.8",
+      "expression": "MIT",
+      "author": "The Preact Authors",
+      "copyright": [
+        "Copyright (c) 2015-present Jason Miller"
+      ],
+      "families": [
+        "MIT"
+      ],
+      "notices": [],
+      "in": [
+        "850.fd7e6690.js"
+      ]
+    },
+    {
+      "name": "sortablejs",
+      "version": "1.15.7",
+      "expression": "MIT",
+      "author": null,
+      "copyright": [
+        "Copyright (c) 2019 All contributors to Sortable"
+      ],
+      "families": [
+        "MIT"
+      ],
+      "notices": [],
+      "in": [
+        "246.7d8386d0.js",
+        "admin.js"
+      ]
+    },
+    {
+      "name": "temporal-polyfill",
+      "version": "1.0.5",
+      "expression": "MIT",
+      "author": "Adam Shaw",
+      "copyright": [
+        "Copyright (c) 2026 Adam Shaw"
+      ],
+      "families": [
+        "MIT"
+      ],
+      "notices": [],
+      "in": [
+        "850.fd7e6690.js"
+      ]
+    },
+    {
+      "name": "temporal-utils",
+      "version": "1.0.3",
+      "expression": "MIT",
+      "author": "Adam Shaw",
+      "copyright": [
+        "Copyright (c) 2026 Adam Shaw"
+      ],
+      "families": [
+        "MIT"
+      ],
+      "notices": [],
+      "in": [
+        "850.fd7e6690.js"
+      ]
+    },
+    {
+      "name": "webpack",
+      "version": "5.111.1",
+      "expression": "MIT",
+      "author": "Tobias Koppers @sokra",
+      "copyright": [
+        "Copyright JS Foundation and other contributors"
+      ],
+      "families": [
+        "MIT"
+      ],
+      "notices": [],
+      "in": [
+        "index.js"
+      ]
+    }
+  ],
+  "licenceTexts": {
+    "MIT": "MIT License\n\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of this software and associated documentation files (the\n\"Software\"), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, sublicense, and/or sell copies of the Software, and to\npermit persons to whom the Software is furnished to do so, subject to\nthe following conditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND\nNONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE\nLIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION\nWITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+  }
+}

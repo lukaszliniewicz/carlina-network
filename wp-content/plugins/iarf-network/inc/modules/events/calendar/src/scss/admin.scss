@@ -1,0 +1,263 @@
+// Main SCSS entry point for the admin area.
+
+@use 'variables';
+@use 'partials/icons';
+@use 'partials/toasts';
+
+.iarf-cal-admin-events table {
+    margin-top: 20px;
+}
+
+.iarf-cal-admin-events .description {
+    color: #666;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.approve-event {
+    margin-right: 5px;
+}
+
+.reject-event {
+    margin-right: 5px;
+}
+
+#event-preview-modal .iarf-cal-modal-content {
+    max-width: 800px;
+}
+
+/* Shortcode Generator Styles */
+.iarf-cal-shortcode-generator {
+    max-width: 800px;
+}
+
+.shortcode-output {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.shortcode-display {
+    margin: 15px 0;
+}
+
+.shortcode-display textarea {
+    width: 100%;
+    height: 80px;
+    font-family: monospace;
+    font-size: 14px;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.shortcode-output h4 {
+    margin-top: 25px;
+    color: #23282d;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+}
+
+.shortcode-output code {
+    background: #f1f1f1;
+    padding: 2px 6px;
+    margin: 2px 0;
+    display: inline-block;
+    border-radius: 3px;
+    font-family: monospace;
+}
+
+.shortcode-output ul, .shortcode-output ol {
+    margin-left: 20px;
+}
+
+.shortcode-output li {
+    margin-bottom: 5px;
+}
+
+/* Modal improvements */
+.iarf-cal-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 150000;
+    align-items: center;
+    justify-content: center;
+}
+
+.iarf-cal-modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 4px;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.iarf-cal-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+}
+
+.iarf-cal-modal-close:hover {
+    color: #000;
+}
+
+/* Button improvements */
+.delete-event-admin {
+    color: #a00 !important;
+}
+
+.delete-event-admin:hover {
+    color: #dc3232 !important;
+}
+
+.actions-column {
+    width: 180px;
+    text-align: right;
+
+    .button-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        margin: 0 2px;
+        font-size: 14px;
+        vertical-align: middle;
+
+        &.highlight-event.active {
+            color: #ffb900;
+            border-color: #ffb900;
+        }
+    }
+}
+
+
+/* Status indicators */
+tr.row-highlighted {
+    background-color: #fffbe5 !important;
+}
+
+tr.row-highlighted td {
+    border-top-color: #ffb900 !important;
+    border-bottom-color: #ffb900 !important;
+}
+
+tr.status-archived {
+    background-color: #f1f1f1 !important;
+    opacity: 0.7;
+}
+
+tr.status-archived td,
+tr.status-archived .description,
+tr.status-archived small {
+    color: #777 !important;
+}
+
+.status-private {
+    color: #800080; /* Purple */
+    font-weight: bold;
+}
+
+.status-approved {
+    color: #46b450;
+    font-weight: bold;
+}
+
+.status-pending {
+    color: #ffb900;
+    font-weight: bold;
+}
+
+.status-rejected {
+    color: #dc3232;
+    font-weight: bold;
+}
+
+.status-archived {
+    color: #555;
+    font-style: italic;
+}
+
+/* Form improvements */
+.iarf-cal-add-form {
+    background: #f9f9f9;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.iarf-cal-add-form h3 {
+    margin-top: 0;
+}
+
+.iarf-cal-add-form input, .iarf-cal-add-form select {
+    margin-right: 10px;
+}
+
+/* Loading states */
+.button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#iarf-cal-toast-container {
+    top: 50px;
+}
+
+.iarf-cal-toast {
+    position: relative;
+    background-color: #32373c;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
+}
+
+.iarf-cal-toast.success {
+    background-color: #46b450;
+}
+
+.iarf-cal-toast.error {
+    background-color: #dc3232;
+}
+
+.iarf-cal-toast::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background-color: rgba(0,0,0,0.2);
+}
+
+.iarf-cal-toast p {
+    margin: 0;
+    color: #fff;
+}
+
+.iarf-cal-media-selector {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+
+    img {
+        background: #fff;
+        border: 1px solid #ccc;
+        max-width: 200px;
+    }
+}

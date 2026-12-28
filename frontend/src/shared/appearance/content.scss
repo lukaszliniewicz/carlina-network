@@ -1,0 +1,461 @@
+@use './scope';
+
+:is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1']) {
+    --wp--preset--color--background-alt: var(--iarf-appearance-sunken);
+    --wp--preset--color--foreground: var(--iarf-appearance-text);
+    --wp--preset--color--text-muted: var(--iarf-appearance-muted);
+    --wp--preset--color--border: var(--iarf-appearance-border);
+    --wp--preset--color--primary: var(--iarf-appearance-link);
+    --wp--preset--color--primary-subtle: var(--iarf-appearance-selection);
+    --iarf-ui-surface: var(--iarf-appearance-surface);
+    --iarf-ui-surface-muted: var(--iarf-appearance-sunken);
+    --iarf-ui-border: var(--iarf-appearance-border);
+    --iarf-ui-text: var(--iarf-appearance-text);
+    --iarf-ui-muted: var(--iarf-appearance-muted);
+    --iarf-ui-primary: var(--iarf-appearance-action);
+    --iarf-ui-primary-dark: var(--iarf-appearance-action-hover);
+    --iarf-ui-primary-light: var(--iarf-appearance-action-active);
+    --iarf-ui-primary-subtle: var(--iarf-appearance-selection);
+    color: var(--iarf-appearance-text);
+}
+
+/* Route canvas owns the page surface inside the app frame. Light mode
+   reads as one white sheet to match the before state; dark mode keeps the
+   darker canvas for hierarchy. */
+.iarf-network .iarf-app-content[data-iarf-appearance='v1'] {
+    background: var(--iarf-appearance-surface);
+    color: var(--iarf-appearance-text);
+}
+html[data-iarf-mode='dark'] .iarf-network .iarf-app-content[data-iarf-appearance='v1'],
+.iarf-network .iarf-app-content[data-iarf-appearance='v1'][data-iarf-mode='dark'] {
+    background: var(--iarf-appearance-canvas);
+}
+
+/* Visible focus everywhere in migrated content: 2px outline + 2px gap on
+ * filled actions (contract 1.0.0). */
+:is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    :focus-visible {
+    outline: 2px solid var(--iarf-appearance-focus);
+    outline-offset: 2px;
+}
+:is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    :is(
+        .bg-primary.text-white,
+        .bg-primary .text-white,
+        .bg-blue-600.text-white,
+        .bg-blue-600 .text-white,
+        .meeting-activity-date-link,
+        .meeting-activity-zoom-link
+    ),
+:is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    :is(
+        .bg-primary.text-white:hover,
+        .bg-blue-600.text-white:hover,
+        .meeting-activity-date-link:hover,
+        .meeting-activity-zoom-link:hover
+    ) {
+    color: #ffffff !important;
+}
+:is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    .sidebar-nav
+    li
+    :is(a, button) {
+    color: var(--iarf-appearance-muted) !important;
+}
+:is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    :is(
+        .sidebar-nav li :is(a, button):hover,
+        .sidebar-nav li :is(a, button):focus-visible,
+        .sidebar-nav li.current-menu-item > :is(a, button),
+        .sidebar-nav li.current-menu-ancestor > :is(a, button),
+        .sidebar-nav a.flyout-trigger.active
+    ) {
+    color: var(--iarf-appearance-link) !important;
+}
+:is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    :is(a.border-transparent.text-gray-500, a.border-transparent .text-gray-500) {
+    color: var(--iarf-appearance-muted) !important;
+}
+
+/* Form chrome reads in both modes; real values come from the tokens. */
+:is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    :is(input, textarea, select) {
+    color-scheme: light;
+}
+:is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    :is(input, textarea, select)::placeholder {
+    color: var(--iarf-appearance-muted);
+    opacity: 1;
+}
+:is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    :is(input:disabled, textarea:disabled, select:disabled, button:disabled) {
+    cursor: not-allowed;
+}
+
+/* A filled button that cannot be used changes its ground and its words together. A theme may grey the
+ * ground of every disabled button, and white words would vanish on it. */
+:is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    :is(.bg-primary, .bg-primary-dark, .bg-blue-600, .bg-gray-800):is(
+        .text-white
+    ):disabled:disabled {
+    background-color: var(--iarf-appearance-disabled) !important;
+    border-color: var(--iarf-appearance-border) !important;
+    color: var(--iarf-appearance-disabled-text) !important;
+    opacity: 1 !important;
+}
+
+/* Prose links stay underlined; authored inline colours are preserved. */
+:is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    :is(.prose, .iarf-dynamic-content)
+    a {
+    color: var(--iarf-appearance-link);
+    text-decoration: underline;
+}
+:is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    :is(.prose, .iarf-dynamic-content)
+    a:hover {
+    color: var(--iarf-appearance-link-hover);
+}
+
+/* Media and embedded documents keep their own appearance. */
+:is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    :is(img, video, iframe, canvas, svg.iarf-mermaid-rendered-svg) {
+    filter: none;
+}
+
+/* Diagrams are drawn in the page's colours (shared/mermaid/mermaidPalette.ts), so the
+ * diagram stage is the page surface in both modes. */
+:is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    :is(.iarf-mermaid-stage, .iarf-mermaid-rendered) {
+    background: var(--iarf-appearance-surface);
+    color: var(--iarf-appearance-text);
+}
+/* An explicit light editorial canvas for content drawn against light colours only. */
+:is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    .mermaid-light-canvas {
+    background: #ffffff;
+    color: #343a40;
+    color-scheme: light;
+}
+/* Code source panes keep their dark editor theme in both modes. */
+:is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+    :is(pre.iarf-mermaid-source, .iarf-code-dark-pane) {
+    background: #0f172a;
+    color: #e2e8f0;
+    color-scheme: dark;
+}
+
+/* Driven by data-iarf-mode on the boundary itself (standalone/portal */
+/* roots) or on html (Theme host). No media-query duplicate.           */
+@include scope.dark($fallback: true) {
+    /* Resting fields share the muted edge. Keyboard focus has its own strong outline. */
+    & {
+        --network-field-border: var(--iarf-appearance-border);
+    }
+
+    & {
+        color-scheme: dark;
+    }
+
+    /* -- Surfaces ------------------------------------------------------ */
+    .bg-white {
+        background-color: var(--iarf-appearance-surface) !important;
+    }
+    :is(.bg-gray-50, .bg-gray-100, .bg-slate-50, .bg-slate-100) {
+        background-color: var(--iarf-appearance-sunken) !important;
+    }
+    .bg-gray-200 {
+        background-color: var(--iarf-appearance-elevated) !important;
+    }
+    :is(.hover\:bg-gray-50:hover, .hover\:bg-gray-100:hover) {
+        background-color: var(--iarf-appearance-sunken) !important;
+    }
+    /* Deliberately dark surfaces stay dark (media stage, code panes, scrims). */
+    :is(.bg-black, .bg-slate-950, .bg-neutral-950) {
+        background-color: #020617 !important;
+    }
+
+    /* -- Body/content text ---------------------------------------------- */
+    :is(
+        .text-gray-950,
+        .text-gray-900,
+        .text-gray-800,
+        .text-gray-700,
+        .text-slate-900,
+        .text-slate-800,
+        .text-slate-700
+    ) {
+        color: var(--iarf-appearance-text) !important;
+    }
+    :is(.text-gray-600, .text-gray-500, .text-gray-400, .text-slate-600, .text-slate-500) {
+        color: var(--iarf-appearance-muted) !important;
+    }
+    :is(.hover\:text-gray-700:hover, .hover\:text-gray-900:hover) {
+        color: var(--iarf-appearance-text) !important;
+    }
+    /* text-gray-300 is used for glyphs on already-dark chrome; keep literal. */
+
+    /* -- Borders/dividers/rings ------------------------------------------ */
+    :is(
+        .border-gray-50,
+        .border-gray-100,
+        .border-gray-200,
+        .border-slate-100,
+        .border-slate-200,
+        .divide-gray-100,
+        .divide-gray-200,
+        .divide-slate-200
+    ) {
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    // Responsive and translucent legacy dividers must share the quiet border.
+    :is(
+        .border-gray-200\/60,
+        .border-gray-200\/50,
+        .border-gray-100\/50,
+        .border-blue-200\/70,
+        .sm\:border-gray-100,
+        .sm\:border-gray-200,
+        .md\:border-gray-200,
+        .lg\:border-gray-100,
+        .hover\:border-gray-100:hover,
+        .hover\:border-gray-200:hover,
+        .hover\:border-gray-300:hover,
+        .hover\:border-gray-400:hover,
+        .hover\:border-slate-300:hover,
+        .hover\:border-blue-100:hover,
+        .hover\:border-blue-200:hover,
+        .hover\:border-blue-300:hover
+    ) {
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    :is(.divide-gray-100, .divide-gray-200, .divide-slate-200, .divide-blue-100)
+        > :not(:last-child) {
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    .ring-gray-200\/50 {
+        --tw-ring-color: var(--iarf-appearance-border) !important;
+    }
+    :is(.border-gray-300, .border-slate-300) {
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    :is(.ring-blue-100, .focus\:ring-blue-100:focus) {
+        --tw-ring-color: var(--iarf-appearance-selection) !important;
+    }
+    .placeholder-gray-400::placeholder {
+        color: var(--iarf-appearance-muted) !important;
+    }
+
+    /* -- Links and info washes -------------------------------------------- */
+    :is(
+        .text-blue-600,
+        .text-blue-700,
+        .text-indigo-600,
+        .text-indigo-700,
+        .text-violet-700,
+        .text-violet-800
+    ) {
+        color: var(--iarf-appearance-link) !important;
+    }
+    :is(.text-blue-800, .text-blue-900, .text-blue-950) {
+        color: var(--iarf-appearance-info) !important;
+    }
+    :is(.bg-blue-50, .bg-blue-100) {
+        background-color: var(--iarf-appearance-info-surface) !important;
+    }
+    :is(
+        .border-blue-100,
+        .border-blue-200,
+        .border-blue-300,
+        .border-indigo-100,
+        .border-indigo-200,
+        .border-violet-200
+    ) {
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    :is(.bg-indigo-50, .bg-indigo-100, .bg-violet-50) {
+        background-color: var(--iarf-appearance-selection) !important;
+    }
+    :is(.text-indigo-800, .text-indigo-900) {
+        color: var(--iarf-appearance-selection-text) !important;
+    }
+
+    /* -- Danger ---------------------------------------------------------- */
+    :is(.bg-red-50, .bg-red-100) {
+        background-color: var(--iarf-appearance-danger-surface) !important;
+    }
+    :is(.text-red-600, .text-red-700, .text-red-800, .text-red-900) {
+        color: var(--iarf-appearance-danger) !important;
+    }
+    :is(.border-red-100, .border-red-200) {
+        border-color: var(--iarf-appearance-border) !important;
+    }
+    /* text-red-500 is the form-error glyph colour; keep the light value readable
+ * on dark surfaces via the danger token only where it labels an error. */
+    .text-red-500 {
+        color: var(--iarf-appearance-danger) !important;
+    }
+    /* Solid danger fills keep white text in both modes (contrast-checked). */
+
+    /* -- Warning ---------------------------------------------------------- */
+    :is(.bg-amber-50, .bg-amber-100, .bg-yellow-50, .bg-yellow-100) {
+        background-color: var(--iarf-appearance-warning-surface) !important;
+    }
+    :is(
+        .text-amber-600,
+        .text-amber-700,
+        .text-amber-800,
+        .text-amber-900,
+        .text-amber-950,
+        .text-yellow-700,
+        .text-yellow-800
+    ) {
+        color: var(--iarf-appearance-warning) !important;
+    }
+    :is(.border-amber-100, .border-amber-200, .border-amber-300, .border-yellow-200) {
+        border-color: var(--iarf-appearance-border) !important;
+    }
+
+    /* -- Success ---------------------------------------------------------- */
+    :is(.bg-green-50, .bg-green-100, .bg-emerald-50, .bg-emerald-100) {
+        background-color: var(--iarf-appearance-success-surface) !important;
+    }
+    :is(
+        .text-green-600,
+        .text-green-700,
+        .text-green-800,
+        .text-emerald-600,
+        .text-emerald-700,
+        .text-emerald-800
+    ) {
+        color: var(--iarf-appearance-success) !important;
+    }
+    :is(.border-green-100, .border-green-200, .border-emerald-200) {
+        border-color: var(--iarf-appearance-border) !important;
+    }
+
+    /* -- White on filled actions ------------------------------------------ */
+    /* In dark mode the action token is a light blue, so literal white text on
+ * a token-driven action fill fails contrast. Only text sitting on an
+ * action fill is re-homed to on-action. White text anywhere else (photo
+ * overlays, scrims, dark badges, video stage) is intentionally untouched. */
+    :is(.bg-primary, .bg-primary-dark) :is(.text-white),
+    :is(.bg-primary.text-white, .bg-primary-dark.text-white) {
+        color: var(--iarf-appearance-on-action) !important;
+    }
+
+    /* -- Forms, inputs, editors -------------------------------------------- */
+    :is(input, textarea, select) {
+        color-scheme: dark;
+    }
+    :is(input, textarea, select, .ProseMirror) {
+        background-color: var(--iarf-appearance-surface) !important;
+        border-color: var(--network-field-border) !important;
+        color: var(--iarf-appearance-text) !important;
+    }
+    :is(input:focus, textarea:focus, select:focus, .ProseMirror:focus) {
+        border-color: var(--iarf-appearance-focus) !important;
+    }
+    :is(input:disabled, textarea:disabled, select:disabled) {
+        background-color: var(--iarf-appearance-disabled) !important;
+        border-color: var(--iarf-appearance-border) !important;
+        color: var(--iarf-appearance-disabled-text) !important;
+    }
+    /* Editor toolbar buttons keep token chrome; the editable canvas is above. */
+    .ProseMirror a {
+        color: var(--iarf-appearance-link) !important;
+    }
+
+    /* -- Prose / authored content chrome ------------------------------------- */
+    :is(.prose, .iarf-dynamic-content) {
+        color: var(--iarf-appearance-text) !important;
+    }
+    :is(.prose, .iarf-dynamic-content) :is(h1, h2, h3, h4, strong, th, dt) {
+        color: var(--iarf-appearance-text) !important;
+    }
+    /* Authored inline colours win over the prose default (fidelity rule). */
+    :is(.prose, .iarf-dynamic-content) [style] {
+        color: revert !important;
+    }
+
+    /* -- FullCalendar (owned embedded calendar chrome) ------------------------ */
+    .iarf-fc {
+        --fc-page-bg-color: var(--iarf-appearance-surface);
+        --fc-neutral-bg-color: var(--iarf-appearance-sunken);
+        --fc-neutral-text-color: var(--iarf-appearance-muted);
+        --fc-border-color: var(--iarf-appearance-border);
+        --fc-button-text-color: var(--iarf-appearance-on-action);
+        --fc-button-bg-color: var(--iarf-appearance-action);
+        --fc-button-border-color: var(--iarf-appearance-action);
+        --fc-button-hover-bg-color: var(--iarf-appearance-action-hover);
+        --fc-button-hover-border-color: var(--iarf-appearance-action-hover);
+        --fc-button-active-bg-color: var(--iarf-appearance-action-active);
+        --fc-button-active-border-color: var(--iarf-appearance-action-active);
+        --fc-event-bg-color: var(--iarf-appearance-action);
+        --fc-event-border-color: var(--iarf-appearance-action);
+        --fc-event-text-color: var(--iarf-appearance-on-action);
+        --fc-list-event-hover-bg-color: var(--iarf-appearance-sunken);
+        --fc-today-bg-color: var(--iarf-appearance-selection);
+        background: var(--iarf-appearance-surface);
+        color: var(--iarf-appearance-text);
+    }
+    .iarf-fc :is(.fc-popover, .fc-more-popover) {
+        background: var(--iarf-appearance-elevated) !important;
+        border-color: var(--iarf-appearance-border) !important;
+        color: var(--iarf-appearance-text) !important;
+    }
+    .iarf-fc-toolbar-title {
+        color: var(--iarf-appearance-text) !important;
+    }
+
+    /* -- Messaging authored chrome (index.css hardcodes with !important) ------- */
+    :is(.message-search-shell) {
+        background-color: var(--iarf-appearance-surface) !important;
+        border-bottom-color: var(--iarf-appearance-border) !important;
+    }
+    :is(.message-search-input) {
+        background-color: var(--iarf-appearance-surface) !important;
+        border-color: var(--network-field-border) !important;
+        color: var(--iarf-appearance-text) !important;
+    }
+    :is(.message-search-input::placeholder) {
+        color: var(--iarf-appearance-muted) !important;
+    }
+    :is(.message-search-input:focus) {
+        background-color: var(--iarf-appearance-surface) !important;
+        border-color: var(--iarf-appearance-focus) !important;
+    }
+
+    /* -- Dialog shadows ------------------------------------------------------ */
+    /* (Toast/status badges are covered by the family rules above; no compound
+ * overrides: a compound wash+text selector would outrank the family rules
+ * and recolour ordinary status blocks, e.g. .bg-red-50.text-red-700.      */
+    .shadow-2xl {
+        box-shadow:
+            0 0 0 1px var(--iarf-appearance-border),
+            0 1.5rem 3rem rgb(0 0 0 / 55%) !important;
+    }
+
+    /* Every bound root carries data-iarf-mode (capability, else OS query),  */
+    /* so these :not guards go inert the moment JS binds. An explicit Light  */
+    /* choice (bound data-iarf-mode='light') always wins over this fallback. */
+    /* The declaration list mirrors section 2 exactly; the parity test       */
+    /* fails if the variant sets drift apart.                                */
+}
+
+@media (forced-colors: active) {
+    :is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1']) {
+        forced-color-adjust: auto;
+    }
+    :is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1'])
+        :focus-visible {
+        outline-color: Highlight;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1']),
+    :is(.iarf-network[data-iarf-appearance='v1'], .iarf-network [data-iarf-appearance='v1']) * {
+        transition-duration: 0s;
+        animation-duration: 0s;
+    }
+}

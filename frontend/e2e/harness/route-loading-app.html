@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Route-loading App smoke harness</title>
+    <script>
+      const route = new URLSearchParams(window.location.search).get('route') === 'messages'
+        ? '/network/messages'
+        : '/network/activity';
+      window.history.replaceState(null, '', route);
+      window.IARF_Settings = {
+        root: `${window.location.origin}/wp-json/`,
+        nonce: 'local-e2e-nonce',
+        app_root: '/network',
+        base_path: '/',
+        approval_status: 'approved',
+        user_id: 0,
+        capabilities: { actions: {} },
+      };
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/route-loading-app.tsx"></script>
+  </body>
+</html>

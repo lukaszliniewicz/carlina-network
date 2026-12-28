@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notification display harness</title>
+    <style>
+      :root { --iarf-color-primary: #246fbd; --iarf-color-primary-dark: #1a5494; }
+      .iarf-network.notification-harness .sidebar-panel-flyout {
+        position: relative !important; inset: auto; width: 100%; height: 640px !important;
+        transform: none; opacity: 1; visibility: visible;
+      }
+    </style>
+    <script>
+      window.IARF_Settings = {
+        root: '/wp-json/', nonce: 'visual-harness', app_root: '/network',
+        user_id: 7, user_slug: 'luke', user_name: 'Test Member',
+        approval_status: 'approved', is_site_admin: false
+      };
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/notifications.tsx"></script>
+  </body>
+</html>

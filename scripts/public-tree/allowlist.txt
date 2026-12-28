@@ -1,0 +1,81 @@
+# Paths exempt from content checks. One entry per line; # starts a comment.
+# A line starting with ! exempts the path from every content check. Only the
+# checker and its detection fixtures need that, because they name the forbidden
+# patterns in order to find them.
+# Any other line is a check id (home, secret, email, or a private check id), a
+# space, and a path pattern: the path is exempt from that check only. Give a
+# reason in the comment after each entry.
+!scripts/public-tree/**            # the checker names the patterns it looks for
+!tests/public-tree.test.mjs        # detection fixtures for the checker
+
+# Digests, pinned hashes and encoded test images. These are not keys or tokens.
+secret tests/fixtures/**                                              # recorded fixtures: protocol hashes, content digests, encoded images
+secret wp-content/plugins/iarf-network/tests/fixtures/**              # recorded contract fixtures: content hashes
+secret tests/review-v1/**                                             # vendored review contract kit: digests and example hashes
+secret wp-content/plugins/iarf-network/inc/review-v1/**               # vendored copy of the review contract: digests
+secret wp-content/plugins/iarf-network/inc/appearance-v1/**           # vendored appearance contract: source digests
+secret wp-content/plugins/iarf-network/inc/modules/events/calendar/build/**  # committed build: third-party digests
+secret .github/**                                                     # commit and archive digests pinned for CI
+secret wp-content/plugins/iarf-network/inc/profiles/class-profile-link-cleaner.php  # RFC 3986 character sets, not secrets
+secret frontend/tests/fixtures/**                                     # recorded catalogue fixtures: source and PO digests
+secret frontend/tests/*-browser.test.mjs                              # encoded test images and pinned build commits
+secret frontend/tests/form-payloads.test.mjs                          # catalogue revision in a payload fixture
+secret frontend/scripts/bundle-budgets.json                           # recorded source commit of the budget baseline
+secret frontend/scripts/check-artifact.mjs                            # artifact digest constants
+secret frontend/e2e/harness/media-lightbox.tsx                        # encoded test video
+secret README.md                                                      # public release checksum of the WP-CLI archive
+secret tests/fresh-site/**                                            # image digests pinned for the fresh-site container
+secret tests/structure-debt-baseline.json                             # recorded commit id of the structure baseline
+secret tests/activity_translation_content_test.php                    # pinned digest of a fixture
+secret tests/course_equivalents_test.php                              # digest of the equivalents file
+secret tests/image_import_orientation_test.php                        # encoded test image
+secret tests/lms_cover_upload_test.php                                # encoded test image
+secret tests/lms_figure_upload_test.php                               # encoded test image
+secret tests/lms_published_calendar_image_test.php                    # encoded test image
+secret tests/meeting_artifact_command_persistence_test.php            # encoded test payload
+secret tests/lms_course_card_answer_test.php                          # fixture digest
+secret tests/lms_course_lifecycle_persistence_test.php                # script digest
+secret tests/lms_pandrator_client_test.php                            # text digest
+secret tests/lms_pandrator_import_test.php                            # artefact digest
+secret tests/lms_pandrator_subtitle_test.php                          # text digest
+secret tests/lms_participant_cursor_test.php                          # alphabet constant
+secret tests/mcp_server_test.php                                      # digest fixtures and a route name
+secret tests/media_svg_contract_test.php                              # pinned archive digest
+secret tests/meeting_draft_route_inventory_test.php                   # schema digest
+secret tests/meeting_list_pagination_test.php                         # projection digest
+secret tests/profile_choice_policy_test.php                           # choice list digest
+secret tests/profile_language_choices_test.php                        # language list digest
+secret tests/profile_manager_controller_test.php                      # revision digest
+secret tests/registration_form_publication_test.php                   # revision digest
+secret tests/registration_journal_fingerprint_test.php                # fixture revision
+secret tests/registration_privacy_test.php                            # fixture attempt digest
+secret tests/review_vendor_test.php                                   # pinned manifest digest
+secret tests/translation_contract_r5_test.php                         # file digest
+secret tests/translation_run_service_test.php                         # protocol hash
+
+# Invented people and folders on real services and in ordinary places.
+email tests/google_*_test.php                                         # invented accounts at Gmail: the rules for Gmail addresses are what is tested
+email tests/profile_link_cleaner_test.php                             # an invented Mastodon handle
+email tests/fixtures/lms-page/embed-cases.json                        # a video address with a user part, which must be refused
+home frontend/tests/chat-composer.test.mjs                            # a pasted file address of an invented person
+home frontend/tests/text-pictures-browser.test.mjs                    # a pasted file address of an invented person
+home tests/calendar_protected_*_test.php                              # an invented hosting account inside a temporary folder
+home tests/media_*_test.php                                           # an invented hosting account inside a temporary folder
+home tests/phase2_email_reply_address_worker_test.py                  # the pattern of a home folder, which the worker must not contain
+email tests/zoom_read_transcript_test.php                             # an address with a user part, which must be refused
+
+# Already public with the Free Library: the shared contracts and the address of its repository.
+host tests/review-v1/**                                               # vendored review contract kit
+person tests/review-v1/**                                             # vendored review contract kit
+host frontend/tests/fixtures/catalogue-index/schema.json              # the identifier of the shared contract
+host frontend/tests/i18n-catalogue-index.test.mjs                     # the identifier of the shared contract
+person .github/free-library.pin                                       # the address of the Library's repository
+person README.md                                                      # the address of the Library's repository
+person scripts/fetch-free-library.mjs                                 # the address of the Library's repository
+
+# The author, named where a plugin and its packages name one.
+person wp-content/plugins/iarf-network/iarf-network.php               # the author and the address of the source
+person wp-content/plugins/iarf-network/composer.json                  # the author
+person wp-content/plugins/iarf-network/inc/modules/events/calendar/iarf-cal.php # the author
+person wp-content/plugins/iarf-network/inc/admin/class-setup-page.php # the address of the Library's repository
+person frontend/package.json                                          # the author

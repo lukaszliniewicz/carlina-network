@@ -1,0 +1,48 @@
+.iarf-network .course-leave-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--iarf-ui-border);
+    border-radius: 0.375rem;
+    color: var(--iarf-ui-muted);
+    background: transparent;
+    font-size: 0.8125rem;
+}
+.iarf-network .course-leave-button:hover {
+    color: var(--iarf-ui-text);
+    background: var(--iarf-ui-surface-muted);
+}
+.iarf-network .course-leave-button:focus-visible {
+    outline: 2px solid var(--iarf-appearance-focus);
+    outline-offset: 2px;
+}
+/* The course header's quiet form: text beside "Registered", underlined on hover and focus. */
+.iarf-network .course-leave-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+}
+.iarf-network .course-leave-link:hover,
+.iarf-network .course-leave-link:focus-visible {
+    text-decoration-thickness: 2px;
+}
+.iarf-network .course-leave-link:focus-visible {
+    outline: 2px solid var(--iarf-appearance-focus);
+    outline-offset: 2px;
+}
+.iarf-network .course-leave-link:disabled {
+    cursor: progress;
+    opacity: 0.7;
+}

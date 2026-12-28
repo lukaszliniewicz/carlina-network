@@ -1,0 +1,24 @@
+From: Member Example <member@example.test>
+To: IARF <member34@example.org>
+Subject: Re: Meeting date
+Message-ID: <plain-reply@example.test>
+Date: Tue, 28 Jul 2026 17:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="plain-boundary"
+
+--plain-boundary
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Thursday works for me.
+
+Alex
+
+On Tue, 28 Jul 2026 at 16:30, IARF wrote:
+> Which date works?
+--plain-boundary
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+<html><body><div>Thursday works for me.</div><div>Alex</div><blockquote type="cite">Which date works?</blockquote></body></html>
+--plain-boundary--

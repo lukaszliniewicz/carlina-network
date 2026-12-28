@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "types": {
+    "website": {
+      "key": "website",
+      "name": "Website",
+      "role": "link.website",
+      "hosts": [],
+      "bare": null,
+      "canonical_host": null,
+      "paths": [],
+      "example": "https://example.org/"
+    },
+    "linkedin": {
+      "key": "linkedin",
+      "name": "LinkedIn",
+      "role": "link.linkedin",
+      "hosts": [
+        "linkedin.com"
+      ],
+      "bare": "https://www.linkedin.com/in/{name}",
+      "canonical_host": "www.linkedin.com",
+      "paths": [
+        "/in/*",
+        "/company/*",
+        "/school/*"
+      ],
+      "example": "https://www.linkedin.com/in/jane-doe"
+    },
+    "facebook": {
+      "key": "facebook",
+      "name": "Facebook",
+      "role": "link.facebook",
+      "hosts": [
+        "facebook.com",
+        "fb.com"
+      ],
+      "bare": "https://www.facebook.com/{name}",
+      "canonical_host": "www.facebook.com",
+      "paths": [
+        "/*",
+        "/people/*/*",
+        "/share/*",
+        "/profile.php"
+      ],
+      "keep_query": {
+        "/profile.php": {
+          "id": "digits"
+        }
+      },
+      "example": "https://www.facebook.com/jane"
+    },
+    "instagram": {
+      "key": "instagram",
+      "name": "Instagram",
+      "role": "link.instagram",
+      "hosts": [
+        "instagram.com"
+      ],
+      "bare": "https://www.instagram.com/{name}",
+      "canonical_host": "www.instagram.com",
+      "paths": [
+        "/*"
+      ],
+      "example": "https://www.instagram.com/jane"
+    },
+    "youtube": {
+      "key": "youtube",
+      "name": "YouTube",
+      "role": "link.youtube",
+      "hosts": [
+        "youtube.com"
+      ],
+      "bare": "https://www.youtube.com/@{name}",
+      "canonical_host": "www.youtube.com",
+      "paths": [
+        "/@*",
+        "/channel/*",
+        "/c/*",
+        "/user/*"
+      ],
+      "example": "https://www.youtube.com/@jane"
+    },
+    "x": {
+      "key": "x",
+      "name": "X",
+      "role": "link.x",
+      "hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "bare": "https://x.com/{name}",
+      "canonical_host": "x.com",
+      "paths": [
+        "/*"
+      ],
+      "example": "https://x.com/jane"
+    },
+    "mastodon": {
+      "key": "mastodon",
+      "name": "Mastodon",
+      "role": "link.mastodon",
+      "hosts": [],
+      "bare": "https://{server}/@{name}",
+      "canonical_host": null,
+      "paths": [
+        "/@*"
+      ],
+      "example": "https://mastodon.social/@jane"
+    },
+    "bluesky": {
+      "key": "bluesky",
+      "name": "Bluesky",
+      "role": "link.bluesky",
+      "hosts": [
+        "bsky.app"
+      ],
+      "bare": "https://bsky.app/profile/{name}",
+      "bare_requires_dot": true,
+      "canonical_host": "bsky.app",
+      "paths": [
+        "/profile/*"
+      ],
+      "example": "https://bsky.app/profile/alice.bsky.social"
+    },
+    "orcid": {
+      "key": "orcid",
+      "name": "ORCID",
+      "role": "link.orcid",
+      "hosts": [
+        "orcid.org"
+      ],
+      "bare": "https://orcid.org/{name}",
+      "canonical_host": "orcid.org",
+      "paths": [
+        "/*"
+      ],
+      "example": "https://orcid.org/0000-0002-1825-0097"
+    },
+    "researchgate": {
+      "key": "researchgate",
+      "name": "ResearchGate",
+      "role": "link.researchgate",
+      "hosts": [
+        "researchgate.net"
+      ],
+      "bare": "https://www.researchgate.net/profile/{name}",
+      "canonical_host": "www.researchgate.net",
+      "paths": [
+        "/profile/*"
+      ],
+      "example": "https://www.researchgate.net/profile/Jane-Doe"
+    },
+    "academia": {
+      "key": "academia",
+      "name": "Academia.edu",
+      "role": "link.academia",
+      "hosts": [
+        "academia.edu"
+      ],
+      "bare": null,
+      "canonical_host": null,
+      "paths": [
+        "/*"
+      ],
+      "example": "https://independent.academia.edu/Jane-Doe"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Shared controls appearance harness</title>
+        <style>
+            :root {
+                --iarf-color-primary: #246fbd;
+                --iarf-color-primary-dark: #1a5494;
+                --iarf-color-primary-light: #4a8ad6;
+                --iarf-color-primary-subtle: #e8f2ff;
+            }
+        </style>
+        <script>
+            window.IARF_Settings = {
+                root: '/wp-json/',
+                nonce: 'visual-harness',
+                app_root: '/network',
+                base_path: '/',
+                user_id: 7,
+                has_free_library: true,
+                has_community_tours: true,
+                has_pandatask: true,
+                library_page_url: '/library/',
+                is_site_admin: new URLSearchParams(location.search).has('lms'),
+                user_slug: 'luke',
+                user_name: 'Meeting Owner',
+                timezone: 'Europe/Warsaw',
+                approval_status: 'approved',
+                capabilities: {
+                    actions: {
+                        create_personal_meetings: { allowed: true },
+                    },
+                },
+            };
+        </script>
+        <script
+            src="/appearance-bootstrap.js"
+            data-iarf-owner="network"
+            data-iarf-scope="products"
+            data-iarf-storage-policy="allowed"
+        ></script>
+    </head>
+    <body style="margin: 0; background: #fff; color: #111">
+        <aside id="neutral-host">Neutral host — outside Network</aside>
+        <div
+            id="root"
+            class="iarf-network"
+            data-iarf-appearance="v1"
+            data-iarf-product="network"
+        ></div>
+        <script>
+            if (new URLSearchParams(location.search).has('theme')) {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = '/theme.css';
+                document.head.prepend(link);
+            }
+            if (new URLSearchParams(location.search).has('library')) {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = '/library-activity.css';
+                document.head.append(link);
+            }
+        </script>
+        <script type="module" src="/appearance-controls.tsx"></script>
+    </body>
+</html>

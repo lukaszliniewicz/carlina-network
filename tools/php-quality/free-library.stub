@@ -1,0 +1,49 @@
+<?php
+
+/**
+ * Analysis-only external API declarations for Network's Library boundaries.
+ *
+ * Free Library supplies these classes at runtime. Keep this file exclusively
+ * in PHPStan's scanFiles; the plugin and tests must never load it.
+ * Source: free-library/includes/core/class-free-library-share-notification-*.php.
+ * Source: free-library/includes/rest-api/class-free-library-rest-delegated-uploads-controller.php.
+ */
+final class Free_Library_Share_Notification_Access {
+    /**
+     * @param int $grant_id Exact grant incarnation.
+     * @return array{grant_id:int,entity_type:string,entity_id:int,recipient_id:int,sender_id:int,title:string,url:string}|WP_Error|null
+     */
+    public static function resolve( int $grant_id ): array|WP_Error|null {}
+}
+
+final class Free_Library_Share_Notification_Presentation {
+    /**
+     * @param array<string,mixed> $context Current Library access proof.
+     * @return array{subject:string,text:string,html:string,link:string,heading:string}
+     */
+    public static function message( array $context ): array {}
+}
+
+final class Free_Library_Share_Notification_Delivery {
+    /**
+     * @param array<string,mixed> $context Current Library proof.
+     * @return bool Whether a record exists or was created.
+     */
+    public static function add_in_app( array $context ): bool {}
+}
+
+/** Exact native callback ABI; no runtime or test may load this declaration. */
+final class Free_Library_REST_Delegated_Uploads_Controller {
+    public function check_permissions( WP_REST_Request $request ): bool|WP_Error {}
+    public function transfer( WP_REST_Request $request ): WP_REST_Response|WP_Error {}
+}
+
+/** Same-process source-revision contract; source: Library Media Service. */
+class Free_Library_Media_Service {
+    public function __construct( bool $initialize_storage = true ) {}
+    public static function lms_source_subtitle_revision_contract_version(): int {}
+    /** @param array<string,mixed> $input
+     * @return array{new_version_id:int,predecessor_version_id:int,old_source_hash:string,new_source_hash:string,language_code:string,timeline_group:string,revision_key:string,idempotent_replay:bool}|WP_Error
+     */
+    public function replace_lms_source_subtitle_revision( array $input ): array|WP_Error {}
+}

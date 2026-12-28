@@ -1,0 +1,50 @@
+.aider*
+node_modules/
+vendor/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+__pycache__/
+*.py[cod]
+.venv-search-console/
+.DS_Store
+Thumbs.db
+.cecli*
+wp-content.lnk
+iarf-network.zip
+/iarf-network.zip.release.json
+*.zip
+commit-messages.txt
+commits.txt
+deploy.ps1
+.codegraph/
+.iarf-release-consumption/
+/forensics/
+/graphify-out/
+/frontend/graphify-out/
+/wp-content/graphify-out/
+/perms.txt
+/rest_routes.txt
+/.serena/
+/2026-08-23-lms-media-workflow-reliability-notes.md
+/deployment-backups/
+
+# Development-only quality tools
+/tools/php-quality/vendor/
+/.cache/
+
+# Disposable browser acceptance outputs
+/frontend/e2e/reliability-dist/
+/frontend/e2e/test-results/
+/frontend/playwright-report/
+
+# Compiled catalogues; package generation builds them from the PO files.
+/wp-content/plugins/iarf-network/languages/*.mo
+/wp-content/plugins/iarf-network/languages/*.json
+/wp-content/plugins/iarf-network/languages/*.catalogue-index.json
+/wp-content/plugins/iarf-network/languages/*.js
+
+# Notices written for the relay from its installed packages (frontend: npm run notices:relay)
+/socket-server/THIRD-PARTY-NOTICES.txt

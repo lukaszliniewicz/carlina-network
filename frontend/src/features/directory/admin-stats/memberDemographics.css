@@ -1,0 +1,39 @@
+.network-analytics .member-demographics {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    align-items: start;
+    gap: 1.5rem;
+}
+.network-analytics .member-demographics__panel {
+    padding: 1.5rem;
+}
+.network-analytics .member-demographics__panel ul {
+    max-height: 26rem;
+    margin: 1rem 0 0 !important;
+    padding: 0 0.5rem 0 0 !important;
+    overflow-y: auto;
+    list-style: none;
+}
+.network-analytics .member-demographics__panel li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem 1rem;
+    margin: 0 0 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+.network-analytics .member-demographics__panel strong {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.network-analytics .member-demographics__bar {
+    grid-column: 1 / -1;
+    height: 0.375rem;
+    border-radius: 999px;
+    background: var(--iarf-ui-primary);
+}
+.network-analytics .member-demographics__panel p {
+    margin: 1rem 0 0;
+    color: var(--iarf-appearance-muted);
+}

@@ -1,0 +1,2138 @@
+name: Quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  socket:
+    name: Network socket relay checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: socket-server
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: "24.18.0"
+          package-manager-cache: false
+      - name: Pin npm
+        run: npm install --global npm@11.16.0
+      - name: Install locked relay dependencies
+        run: npm ci
+      - name: Check relay syntax and behavior
+        run: npm run check && npm test
+      - name: Audit relay production dependencies
+        run: npm audit --omit=dev
+  frontend:
+    name: Network frontend quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: "24.18.0"
+          package-manager-cache: false
+
+      - name: Set up PHP for the bundled runtime
+        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # v2
+        with:
+          php-version: "8.5"
+          extensions: gd, mysqli, pdo_sqlite, zip, exif, intl, mbstring, xml, xsl, fileinfo
+          tools: composer:2.10.2
+          coverage: none
+
+      - name: Install gettext
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes gettext
+
+      - name: Install verified WP-CLI
+        run: |
+          set -euo pipefail
+          cli_path="$RUNNER_TEMP/iarf-wp-cli-2.12.0.phar"
+          curl --fail --show-error --location --proto '=https' --proto-redir '=https' --tlsv1.2 \
+            --output "$cli_path" \
+            'https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar'
+          printf '%s  %s\n' 'ce34ddd838f7351d6759068d09793f26755463b4a4610a5a5c0a97b68220d85c' "$cli_path" | sha256sum --check
+          printf 'IARF_WP_CLI=%s\n' "$cli_path" >> "$GITHUB_ENV"
+
+      - name: Fetch the WordPress core the PHP tests use
+        run: node ../scripts/fetch-wordpress-core.mjs
+
+      - name: Pin npm
+        run: npm install --global npm@11.16.0
+
+      - name: Install locked frontend dependencies
+        id: deps
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox
+
+      - name: Install bundled Network runtime dependencies
+        run: composer --working-dir=wp-content/plugins/iarf-network install --no-dev --no-interaction --prefer-dist
+        working-directory: .
+
+      # From here every check runs whatever failed before it, so one run
+      # reports them all. scripts/run-suite.mjs runs the commands behind the
+      # named package scripts a few at a time and retries a failure once alone.
+      - name: Check that every test file runs in a step
+        run: node ../scripts/check-test-coverage.mjs
+      - name: Check frontend quality
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: node scripts/run-suite.mjs quality
+
+      - name: Build frontend
+        id: build
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: npm run build
+
+      - name: Run frontend tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: node scripts/run-suite.mjs test
+
+      - name: Check production loading, performance, calendar layout and task links
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: >-
+          node scripts/run-suite.mjs
+          test:performance
+          test:production-build
+          test:mermaid-build
+          test:catalogue-loading-browser
+          test:viewer-editing-loading-browser
+          test:member-profile-loading-browser
+
+      - name: Check deterministic workspace and sidebar browser behavior
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: npm run test:e2e:reliability
+
+      # A step of its own: it builds before it tests and serves on the same port
+      # as the step above, so the suite runner must not take it apart.
+      - name: Check recording playback in Chromium and Firefox
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: npm run test:lms-playback
+
+      - name: Prepare plugin translations for the archive
+        id: translations
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: |
+          npm run check:appearance
+          npm run i18n:compile
+
+      - name: Build plugin archive without a version change
+        id: archive
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.translations.outcome == 'success' }}
+        run: node build-zip.js
+        env:
+          IARF_SKIP_VERSION_BUMP: "1"
+
+      - name: Verify plugin archive
+        if: ${{ !cancelled() && steps.archive.outcome == 'success' }}
+        run: npm run check:artifact
+
+      - name: Check formatting policy
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: npm run test:format-policy
+
+      - name: Audit production Node dependencies
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: npm audit --omit=dev --audit-level=high
+
+  native-calendar:
+    name: Native Calendar contracts and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: wp-content/plugins/iarf-network/inc/modules/events/calendar
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "24.18.0"
+          package-manager-cache: false
+      - run: npm install --global npm@11.16.0
+      - run: npm ci
+      - run: npm run test:worship && npm test
+      - run: npm run build
+      - name: Verify committed Calendar assets
+        run: |
+          git diff --exit-code -- build
+          test -z "$(git ls-files --others --exclude-standard -- build)"
+
+  php:
+    name: Network PHP ${{ matrix.php }} quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        php:
+          - "8.5"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: "24.18.0"
+          package-manager-cache: false
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: gd, mysqli, pdo_sqlite, zip, exif, intl, mbstring, xml, xsl, fileinfo, imagick
+          tools: composer:2.10.2
+          coverage: none
+
+      - name: Install PHP analysis dependencies
+        run: composer --working-dir=tools/php-quality install --no-interaction --prefer-dist
+
+      - name: Install locked plugin dependencies for transport analysis
+        run: composer --working-dir=wp-content/plugins/iarf-network install --no-dev --no-interaction --prefer-dist
+
+      # Every check below runs whatever failed before it.
+      - name: Audit PHP analysis dependencies
+        if: ${{ !cancelled() }}
+        run: composer --working-dir=tools/php-quality audit --locked
+
+      - name: Audit locked plugin dependencies
+        if: ${{ !cancelled() }}
+        run: composer --working-dir=wp-content/plugins/iarf-network audit --locked --no-dev
+
+      - name: Check worship source and publication boundaries
+        if: ${{ !cancelled() }}
+        run: |
+          php tests/worship_calendar_catalogue_test.php
+          php tests/worship_calendar_relation_schema_test.php
+          php tests/worship_calendar_query_contract_test.php
+          php tests/calendar_worship_source_test.php
+          php tests/calendar_worship_series_form_test.php
+          php tests/calendar_worship_gate_test.php
+          php tests/calendar_worship_visibility_test.php
+          php tests/calendar_worship_collection_test.php
+          php tests/calendar_worship_communities_with_dates_test.php
+          php tests/calendar_worship_display_catalogue_test.php
+          php tests/calendar_worship_grid_fields_test.php
+          php tests/calendar_public_cache_locale_test.php
+          php tests/calendar_collection_links_test.php
+          php tests/calendar_worship_lifecycle_test.php
+          php tests/worship_calendar_recurrence_test.php
+          php tests/worship_calendar_generic_monthly_test.php
+          php tests/roster_monthly_repeat_test.php
+          php tests/worship_calendar_series_storage_test.php
+          php tests/worship_calendar_relation_deferred_effects_test.php
+          php tests/worship_calendar_series_preview_test.php
+          php tests/worship_calendar_series_reconciliation_test.php
+          php tests/worship_calendar_series_revision_operations_test.php
+          php tests/calendar_published_image_display_test.php
+          php tests/calendar_export_link_test.php
+          php tests/ics_writer_test.php
+          php tests/calendar_removed_code_test.php
+          php tests/calendar_meeting_link_projection_test.php
+          php tests/calendar_shadow_post_visibility_test.php
+
+      - name: Exercise event content language and translations
+        if: ${{ !cancelled() }}
+        run: |
+          php tests/calendar_event_language_test.php
+          php tests/event_language_normalize_test.php
+          php tests/content_translation_schema_test.php
+          php tests/event_translation_service_test.php
+          php tests/event_translation_run_test.php
+          php tests/event_translation_surface_test.php
+          php tests/event_translation_route_policy_test.php
+          php tests/translation_run_service_test.php
+          php tests/translation_contract_r5_test.php
+          php tests/translation_run_r5_test.php
+          php tests/activity_translation_routes_test.php
+          php tests/translation_mcp_contract_test.php
+          php tests/translation_record_test.php
+          php tests/translation_schema_install_test.php
+          php tests/review_vendor_test.php
+          php tests/translation_review_service_test.php
+          php tests/translation_review_provider_test.php
+          php tests/translation_suggestions_test.php
+          php tests/translation_suggestible_agreement_test.php
+          php tests/translation_reviewer_query_budget_test.php
+          php tests/lms_translation_access_test.php
+          php tests/lms_translation_access_enrich_test.php
+          php tests/lms_translation_access_migration_test.php
+          php tests/lms_pandrator_schema_command_test.php
+          php tests/lms_pandrator_import_test.php
+          php tests/lms_translation_invitation_grants_contract_test.php
+          php tests/translation_run_overview_null_test.php
+
+      - name: Exercise the course list, its cards and the reads of one course page
+        if: ${{ !cancelled() }}
+        run: |
+          php tests/lms_catalogue_access_matrix_test.php
+          php tests/lms_course_card_answer_test.php
+          php tests/lms_course_card_test.php
+          php tests/lms_course_preview_grant_scope_test.php
+          php tests/lms_course_read_staff_scope_test.php
+          php tests/translation_review_request_reads_test.php
+
+      - name: Fetch the WordPress core the PHP tests use
+        if: ${{ !cancelled() }}
+        run: node scripts/fetch-wordpress-core.mjs
+
+      - name: Exercise translation work notifications and the notification catalogue
+        if: ${{ !cancelled() }}
+        run: |
+          php tests/notification_catalogue_test.php
+          php tests/translation_work_notifications_test.php
+          php tests/mail_locale_test.php
+          php tests/mail_frame_test.php
+          php tests/mail_reply_audience_test.php
+          php tests/mail_mentions_language_test.php
+          php tests/attendance_mail_test.php
+          php tests/mail_chat_language_test.php
+          php tests/mail_digest_language_test.php
+          php tests/digest_run_chunks_test.php
+          php tests/mail_locale_request_test.php
+          php tests/mail_account_language_test.php
+
+      - name: Check PHP syntax
+        if: ${{ !cancelled() }}
+        run: node scripts/check-php-syntax.mjs
+
+      - name: Check route-policy coverage, request schemas and Notes contracts
+        if: ${{ !cancelled() }}
+        run: |
+          php tests/route_policy_request_schema_drift_test.php
+          php tests/pandatask_notes_route_policy_test.php
+          php tests/pandatask_group_work_log_settings_url_test.php
+          php tests/pandatask_capture_route_policy_test.php
+          php tests/phase2_lms_route_permission_contract_test.php
+          php tests/route_policy_duplicate_identity_test.php
+          php tests/route_policy_builder_parity_test.php
+          php tests/lms_cover_route_policy_test.php
+          php tests/lms_cover_route_wiring_test.php
+          php tests/lms_course_translation_route_policy_test.php
+          php tests/lms_course_translation_route_wiring_test.php
+          php tests/lms_translation_access_missing_class_test.php
+          php tests/lms_pandrator_route_policy_test.php
+          php tests/route_param_conflict_test.php
+          php tests/rate_limit_counter_test.php
+          php tests/roster_route_params_test.php
+          php tests/activity_context_visibility_test.php
+          php tests/lms_by_slug_route_param_test.php
+
+      - name: Exercise LMS cover writes and publication notification controls
+        if: ${{ !cancelled() }}
+        run: |
+          php tests/image_import_checksum_test.php
+          php tests/image_import_drive_scope_test.php
+          php tests/image_import_colour_profile_test.php
+          php tests/image_import_idempotency_prune_test.php
+          php tests/image_import_orientation_test.php
+          php tests/image_import_gif_frames_test.php
+          php tests/lms_course_image_media_contract_test.php
+          php tests/lms_course_image_admission_test.php
+          php tests/lms_course_image_alt_text_test.php
+          php tests/lms_session_cover_media_test.php
+          php tests/lms_cover_upgrade_command_test.php
+          php tests/lms_cover_mcp_mutation_test.php
+          php tests/lms_cover_upload_test.php
+          php tests/lms_staged_upload_test.php
+          php tests/lms_cover_writer_acknowledgement_test.php
+          php tests/lms_cover_position_test.php
+          php tests/lms_session_header_layout_test.php
+          php tests/lms_session_layout_schema_test.php
+          php tests/lms_learner_note_schema_test.php
+          php tests/lms_syllabus_create_item_test.php
+          php tests/lms_publication_notification_policy_test.php
+          php tests/lms_publication_quiet_republish_test.php
+          php tests/lms_publication_activity_snapshot_test.php
+          php tests/lms_author_save_publication_test.php
+
+      - name: Exercise group Library enrollment
+        if: ${{ !cancelled() }}
+        run: php tests/group-library-enrollment-test.php
+
+      - name: Exercise the group Library switch without the Library
+        if: ${{ !cancelled() }}
+        run: php tests/group_library_switch_without_library_test.php
+
+      - name: Exercise the group Documents tab with and without the Library
+        if: ${{ !cancelled() }}
+        run: php tests/group_documents_menu_entry_test.php
+
+      - name: Exercise the site's names for its network
+        if: ${{ !cancelled() }}
+        run: php tests/network_identity_test.php
+
+      - name: Exercise group member promotion
+        if: ${{ !cancelled() }}
+        run: php tests/group_member_promotion_test.php
+
+      - name: Exercise what adding, inviting, changing a role and removing a member change
+        if: ${{ !cancelled() }}
+        run: php tests/group_membership_outcomes_test.php
+
+      - name: Exercise how discussion themes keep their slugs and move posts on save
+        if: ${{ !cancelled() }}
+        run: php tests/group_forum_themes_test.php
+
+      - name: Exercise inviting and adding many people, each answered on their own
+        if: ${{ !cancelled() }}
+        run: php tests/group_bulk_membership_test.php
+
+      - name: Exercise hidden groups opened by their address
+        if: ${{ !cancelled() }}
+        run: php tests/group_slug_visibility_test.php
+
+      - name: Exercise clearing a group's description
+        if: ${{ !cancelled() }}
+        run: php tests/group_description_clear_test.php
+
+      - name: Exercise the group documents screen's listing of hidden groups
+        if: ${{ !cancelled() }}
+        run: php tests/group_drive_hidden_groups_test.php
+
+      - name: Exercise creating, changing and deleting member and group types
+        if: ${{ !cancelled() }}
+        run: php tests/types_service_test.php
+
+      - name: Exercise what a signed-out visitor can read of members' posts and uploads
+        if: ${{ !cancelled() }}
+        run: php tests/signed_out_member_data_test.php
+      - name: Exercise who may see and answer meetings and events, and how their replies are stored
+        if: ${{ !cancelled() }}
+        run: php tests/attendance_replies_test.php
+      - name: Exercise the replies routes, what each member and organiser sees and each refusal
+        if: ${{ !cancelled() }}
+        run: php tests/attendance_routes_test.php
+      - name: Exercise the groups a new member joins at approval, the join that happens once and the first steps
+        if: ${{ !cancelled() }}
+        run: php tests/new_member_groups_test.php
+      - name: Exercise the first-steps routes and the administrator's group routes, who may call them and what a refusal saves
+        if: ${{ !cancelled() }}
+        run: php tests/first_steps_routes_test.php
+      - name: Exercise the sign-up review service, the reviewer rules and the approval and rejection of an account
+        if: ${{ !cancelled() }}
+        run: php tests/sign_up_review_test.php
+      - name: Exercise the sign-up review routes, the reviewer list and what a refusal shows
+        if: ${{ !cancelled() }}
+        run: php tests/sign_up_review_routes_test.php
+      - name: Exercise the mail to the reviewers and its retries
+        if: ${{ !cancelled() }}
+        run: php tests/sign_up_review_mail_test.php
+      - name: Exercise the account suspension rules, the stored states, restore, the sign-in gate, mail, push and post visibility
+        if: ${{ !cancelled() }}
+        run: php tests/account_suspension_test.php
+      - name: Exercise the account suspension routes, the member view and the route policy entries
+        if: ${{ !cancelled() }}
+        run: php tests/account_suspension_routes_test.php
+      - name: Exercise the report rules
+        if: ${{ !cancelled() }}
+        run: php tests/reports_test.php
+      - name: Exercise the report routes, the answers they give and the route policy rows that describe them
+        if: ${{ !cancelled() }}
+        run: php tests/reports_routes_test.php
+      - name: Exercise the mail about reports, who gets it, what it says and that each one is sent once
+        if: ${{ !cancelled() }}
+        run: php tests/reports_mail_test.php
+      - name: Exercise the personal data of reports, in the export of the reporter and in the erasures
+        if: ${{ !cancelled() }}
+        run: php tests/reports_privacy_test.php
+      - name: Exercise the site's languages, the sign-up choice and the source language
+        if: ${{ !cancelled() }}
+        run: php tests/site_languages_test.php
+      - name: Exercise the public language prefixes and the alternates' source language
+        if: ${{ !cancelled() }}
+        run: php tests/language_prefix_policy_test.php
+      - name: Exercise the activity translation source and default target
+        if: ${{ !cancelled() }}
+        run: php tests/activity_source_language_test.php
+      - name: Exercise the catalogue header's default title and source tags
+        if: ${{ !cancelled() }}
+        run: php tests/catalogue_header_languages_test.php
+      - name: Exercise the source language of a course import with no stated language
+        if: ${{ !cancelled() }}
+        run: php tests/course_import_source_language_test.php
+      - name: Exercise the installed app's colour and icons
+        if: ${{ !cancelled() }}
+        run: php tests/app_identity_icons_test.php
+      - name: Exercise the links the site sets to pages it does not provide
+        if: ${{ !cancelled() }}
+        run: php tests/site_links_test.php
+      - name: Exercise the chapter line of group member cards
+        if: ${{ !cancelled() }}
+        run: php tests/member_card_lines_test.php
+      - name: Exercise the country codes that member queries accept
+        if: ${{ !cancelled() }}
+        run: php tests/member_country_codes_test.php
+      - name: Exercise a member's country list through the country filter
+        if: ${{ !cancelled() }}
+        run: php tests/member_country_list_test.php
+      - name: Exercise the route rows other plugins supply through the policy filter
+        if: ${{ !cancelled() }}
+        run: php tests/route_policy_companions_test.php
+
+      - name: Check that every route the Network registers has a row in the core inventory
+        if: ${{ !cancelled() }}
+        run: php tests/route_policy_network_routes_test.php
+      - name: Check the namespace a site adds to the route policy
+        if: ${{ !cancelled() }}
+        run: php tests/route_policy_site_namespaces_test.php
+      - name: Check the route policy tools for a site's own plugin
+        if: ${{ !cancelled() }}
+        run: php tests/route_policy_site_tools_test.php
+      - name: Exercise the REST policy enforcer on the Network's own routes, with _fields and the decisions it passes on
+        if: ${{ !cancelled() }}
+        run: php tests/phase2_rest_policy_enforcer_test.php
+      - name: Check the Network's version, extension API and the page that lists them
+        if: ${{ !cancelled() }}
+        run: php tests/extension_contract_test.php
+      - name: Check that the settings page describes every IARF_ constant the code reads or defines
+        if: ${{ !cancelled() }}
+        run: php tests/settings_doc_contract_test.php
+      - name: Check that the group contacts reconcile runs on MySQL when no transaction is open
+        if: ${{ !cancelled() }}
+        run: php tests/group_contacts_mysql_reconcile_test.php
+      - name: Check which hosts course texts may embed on the server, with a site's additions
+        if: ${{ !cancelled() }}
+        run: php tests/lms_page_embed_hosts_test.php
+      - name: Check that a site's refusal of an enrolment or of a course's content reaches the member without opening anything
+        if: ${{ !cancelled() }}
+        run: php tests/lms_enrolment_refusal_test.php
+      - name: Check that a site's refusal stops attempts, course work, progress and reminders for the person refused
+        if: ${{ !cancelled() }}
+        run: php tests/lms_view_refusal_reads_test.php
+      - name: Exercise the navigation tab names a reader sees and an administrator chose
+        if: ${{ !cancelled() }}
+        run: php tests/group_tab_names_test.php
+      - name: Exercise the conversation notices and previews a reader sees in her language
+        if: ${{ !cancelled() }}
+        run: php tests/messaging_notice_test.php
+      - name: Exercise the thread list a member's screen reads, with the sentence in both fields
+        if: ${{ !cancelled() }}
+        run: php tests/messaging_thread_list_answer_test.php
+      - name: Exercise the quoted replies that leave the app, in a Polish mail, and their previews and pushes
+        if: ${{ !cancelled() }}
+        run: php tests/quote_heading_test.php
+      - name: Exercise the scheduling poll sentences a reader and a recipient see in their language
+        if: ${{ !cancelled() }}
+        run: php tests/scheduling_poll_notice_text_test.php
+      - name: Exercise recordings withheld from readers who may not open them
+        if: ${{ !cancelled() }}
+        run: php tests/lms_visitor_recordings_released_test.php
+      - name: Exercise the SEO output that comes from the site's own values
+        if: ${{ !cancelled() }}
+        run: php tests/site_values_seo_test.php
+      - name: Exercise the admin bar on the Network's pages and elsewhere
+        if: ${{ !cancelled() }}
+        run: php tests/admin_bar_app_pages_test.php
+      - name: Exercise the sign-in dialog's addresses and membership block
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_signin_dialog_test.php
+      - name: Exercise the calendar's fallback description and own organisers
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_event_site_values_test.php
+      - name: Exercise the approval e-mail's site sentences
+        if: ${{ !cancelled() }}
+        run: php tests/approval_email_site_values_test.php
+      - name: Exercise the e-mail accent colour from the brand
+        if: ${{ !cancelled() }}
+        run: php tests/email_brand_accent_test.php
+      - name: Exercise the certificate defaults that come from the site
+        if: ${{ !cancelled() }}
+        run: php tests/certificate_default_site_values_test.php
+      - name: Exercise the user agent the network sends with outbound requests
+        if: ${{ !cancelled() }}
+        run: php tests/http_user_agent_site_value_test.php
+      - name: Exercise the shared WordPress stand-ins
+        if: ${{ !cancelled() }}
+        run: php tests/wordpress_stand_ins_test.php
+      - name: Exercise learning-event batches that are limited by the route alone
+        if: ${{ !cancelled() }}
+        run: php tests/learning_event_ingest_rate_test.php
+      - name: Exercise the memo of a complete Google sign-in profile, which a profile change ends at once
+        if: ${{ !cancelled() }}
+        run: php tests/profile_completion_memo_test.php
+      - name: Exercise the edit right that each history entry of a group contacts record shows
+        if: ${{ !cancelled() }}
+        run: php tests/group_contacts_history_rights_test.php
+      - name: Exercise the media of posts, which takes the visibility of each post
+        if: ${{ !cancelled() }}
+        run: php tests/media_activity_visibility_policy_test.php
+      - name: Exercise the size limits of every stored picture, read from its header
+        if: ${{ !cancelled() }}
+        run: php tests/media_picture_size_limits_test.php
+      - name: Exercise the copy of a link preview's picture
+        if: ${{ !cancelled() }}
+        run: php tests/link_preview_picture_test.php
+      - name: Exercise a link preview's picture once a post holds it
+        if: ${{ !cancelled() }}
+        run: php tests/link_preview_post_picture_test.php
+      - name: Exercise who may copy an app-media file into the importer
+        if: ${{ !cancelled() }}
+        run: php tests/image_import_attachment_access_test.php
+      - name: Exercise the removal of a protected event picture with its picture or event
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_protected_copy_removal_test.php
+      - name: Exercise the sweep of unreferenced media objects, which waits thirty days and runs once armed
+        if: ${{ !cancelled() }}
+        run: php tests/media_orphan_sweep_test.php
+      - name: Exercise the file mode of a stored picture derivative, which is private
+        if: ${{ !cancelled() }}
+        run: php tests/media_profile_file_mode_test.php
+      - name: Exercise the member profile reader while the profile catalogue cannot be read
+        if: ${{ !cancelled() }}
+        run: php tests/member_profile_catalogue_fault_test.php
+      - name: Exercise that a replay claim is won by one request, even when another inserts the same nonce
+        if: ${{ !cancelled() }}
+        run: php tests/replay_claim_atomic_test.php
+      - name: Exercise what an existing site's sign-up answers, mails and journal states stay as
+        if: ${{ !cancelled() }}
+        run: php tests/registration_existing_site_signup_test.php
+      - name: Check how an anti-spam tool refuses a sign-up
+        if: ${{ !cancelled() }}
+        run: php tests/registration_check_test.php
+      - name: Exercise the sign-up's name and address locks, the busy answer and the mail after the release
+        if: ${{ !cancelled() }}
+        run: php tests/registration_sign_up_lock_test.php
+
+      - name: Exercise the e-mail address link, its resend limits and the link page
+        if: ${{ !cancelled() }}
+        run: php tests/address_confirmation_test.php
+      - name: Exercise that BuddyPress' AJAX writes are unhooked and its reads stay
+        if: ${{ !cancelled() }}
+        run: php tests/buddypress_ajax_writes_test.php
+      - name: Exercise that one password rule covers sign-up, changes and resets
+        if: ${{ !cancelled() }}
+        run: php tests/password_policy_test.php
+      - name: Exercise that the generated route policy file is current, silent when run directly, and enough without its JSON
+        if: ${{ !cancelled() }}
+        run: php tests/route_policy_runtime_file_test.php
+      - name: Exercise the client address that every limit counts, with forged and trusted forwarded headers
+        if: ${{ !cancelled() }}
+        run: php tests/client_address_test.php
+      - name: Exercise the stored email settings after a save, with a new and an existing installation
+        if: ${{ !cancelled() }}
+        run: php tests/email_settings_stored_fields_test.php
+      - name: Exercise the Site Health check and the notice for plain permalinks
+        if: ${{ !cancelled() }}
+        run: php tests/network_permalink_health_test.php
+      - name: Exercise the Network addresses on a site at the root of its domain and in a subdirectory
+        if: ${{ !cancelled() }}
+        run: php tests/subdirectory_network_routes_test.php
+      - name: Exercise the web app's scope, addresses and worker statement on a root, moved and subdirectory site
+        if: ${{ !cancelled() }}
+        run: php tests/web_app_paths_test.php
+      - name: Exercise the BuddyPress parts the Network needs, and the chat with the messages part off
+        if: ${{ !cancelled() }}
+        run: php tests/buddypress_components_test.php
+      - name: Exercise live chat updates on a Redis server elsewhere, over TLS, and on this machine
+        if: ${{ !cancelled() }}
+        run: php tests/chat_redis_remote_tls_test.php && php tests/chat_redis_local_health_test.php
+
+      - name: Check that Google sign-in and web push use library copies that fit
+        if: ${{ !cancelled() }}
+        run: php tests/library_fit_test.php
+
+      - name: Check that switching the plugin off clears its jobs and rewrite rules and keeps its data
+        if: ${{ !cancelled() }}
+        run: php tests/plugin_deactivation_test.php
+
+      - name: Check that deleting the plugin deletes tables only when the setting asks and the list is present
+        if: ${{ !cancelled() }}
+        run: php tests/plugin_uninstall_test.php
+      - name: Walk a course with a text, a link and a YouTube address through creation, publication and reading without the Library
+        if: ${{ !cancelled() }}
+        run: php tests/lms_without_library_course_walk_test.php
+      - name: Start a course with the organiser the site names, or with nobody
+        if: ${{ !cancelled() }}
+        run: php tests/lms_default_organiser_test.php
+
+      - name: Check that the times the database fills in are written in UTC
+        if: ${{ !cancelled() }}
+        run: php tests/utc_database_time_writes_rest_test.php
+
+      - name: Check that the activity poll row is written in UTC
+        if: ${{ !cancelled() }}
+        run: php tests/activity_poll_row_utc_test.php
+
+      - name: Check that meeting, poll and artefact rows are written in UTC
+        if: ${{ !cancelled() }}
+        run: php tests/utc_database_time_writes_meetings_test.php
+
+      - name: Check that calendar rows are written in UTC
+        if: ${{ !cancelled() }}
+        run: php tests/utc_database_time_writes_calendar_test.php
+
+      - name: Check that course revision and lease writes are stamped in UTC
+        if: ${{ !cancelled() }}
+        run: php tests/utc_database_time_writes_courses_test.php
+
+      - name: Check that database writes name columns their tables have, and leave no time to the database
+        if: ${{ !cancelled() }}
+        run: php tests/database_write_columns_test.php
+
+      - name: Check that a function from wp-admin is called only after its file was loaded
+        if: ${{ !cancelled() }}
+        run: php tests/admin_function_loading_test.php
+
+      - name: Publish the quizzes of a course against tables as the installer defines them
+        if: ${{ !cancelled() }}
+        run: php tests/lms_assessment_promotion_test.php
+
+      - name: Preview an assessment and score the same answers as a real attempt
+        if: ${{ !cancelled() }}
+        run: php tests/lms_assessment_preview_test.php
+
+      - name: Exercise the chat schema check on ordinary requests and the repair answers
+        if: ${{ !cancelled() }}
+        run: php tests/chat_schema_fast_path_test.php
+      - name: Exercise the chat installation on a new site, after a refused table and on an existing site
+        if: ${{ !cancelled() }}
+        run: php tests/chat_schema_install_test.php
+      - name: Refuse the BuddyPress message import once a conversation exists
+        if: ${{ !cancelled() }}
+        run: php tests/chat_legacy_import_refusal_test.php
+      - name: Keep version flags and recurring job checks off ordinary requests
+        if: ${{ !cancelled() }}
+        run: php tests/recurring_job_and_flag_fast_path_test.php
+      - name: Keep the LMS installer off ordinary requests while its stamps match
+        if: ${{ !cancelled() }}
+        run: php tests/lms_db_version_fast_path_test.php
+      - name: Keep the notification preference version off the query path once the migration has finished
+        if: ${{ !cancelled() }}
+        run: php tests/notification_preferences_fast_path_test.php
+      - name: Keep the private meetings schema check off ordinary requests while its stored version matches
+        if: ${{ !cancelled() }}
+        run: php tests/personal_meetings_schema_fast_path_test.php
+      - name: Leave signed-in reads out of the rate limit fallback when no persistent cache is in use
+        if: ${{ !cancelled() }}
+        run: php tests/rate_limit_fallback_fast_path_test.php
+      - name: Keep doubled indexes out of the table definitions and report the existing ones without dropping them on upgrade
+        if: ${{ !cancelled() }}
+        run: php tests/doubled_index_audit_test.php
+      - name: Sweep publication jobs every ten minutes and replace the every-minute action once
+        if: ${{ !cancelled() }}
+        run: php tests/lms_publication_sweeper_interval_test.php
+      - name: Keep one pending scheduled job per publication, cleanup or outbox job and its arguments, and move an earlier request forward
+        if: ${{ !cancelled() }}
+        run: php tests/lms_publication_pending_action_test.php
+      - name: Check the generated route policy file against its JSON source and refuse damaged copies
+        if: ${{ !cancelled() }}
+        run: php tests/route_policy_runtime_inventory_test.php
+      - name: Exercise the cache rules of the web app manifest
+        if: ${{ !cancelled() }}
+        run: php tests/web_app_manifest_cache_test.php
+      - name: Exercise which pages print the service worker client
+        if: ${{ !cancelled() }}
+        run: php tests/public_service_worker_test.php
+      - name: Exercise the translation parts the members app loads per locale
+        if: ${{ !cancelled() }}
+        run: php tests/translation_parts_test.php
+      - name: Exercise how member-typed names are quoted in Google Drive queries
+        if: ${{ !cancelled() }}
+        run: php tests/gdrive_query_escaping_test.php
+
+      - name: Check where the old roster links now lead
+        if: ${{ !cancelled() }}
+        run: |
+          php tests/roster_share_redirect_test.php
+          php tests/group_roster_redirect_test.php
+
+      - name: Exercise a private calendar event changing between timed and all-day
+        if: ${{ !cancelled() }}
+        run: php tests/personal_calendar_time_shape_switch_test.php
+
+      - name: Exercise how a group event's reminders in the personal calendar follow a trash and a restore
+        if: ${{ !cancelled() }}
+        run: php tests/personal_calendar_reminder_restore_test.php
+
+      - name: Exercise the day-range query of the group events list against stored rows
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_group_event_range_test.php
+
+      - name: Check that the activity tag filter matches whole tags
+        if: ${{ !cancelled() }}
+        run: php tests/activity_tag_filter_whole_tag_test.php
+
+      - name: Check that a whole topic is deleted completely or not at all
+        if: ${{ !cancelled() }}
+        run: php tests/activity_topic_delete_failure_test.php
+
+      - name: Check that an activity update writes only what its author may change
+        if: ${{ !cancelled() }}
+        run: php tests/activity_update_writes_test.php
+
+      - name: Check that the change log names every action and field the contacts server writes
+        if: ${{ !cancelled() }}
+        run: php tests/group_contacts_change_vocabulary_test.php
+      - name: Check that a failed contacts write rolls back and logs where it failed
+        if: ${{ !cancelled() }}
+        run: php tests/group_contacts_write_failures_test.php
+      - name: Check that an affiliation changes only the records its editor may change
+        if: ${{ !cancelled() }}
+        run: php tests/group_contacts_affiliation_edit_test.php
+      - name: Check that the suppression key comes only from a real salt
+        if: ${{ !cancelled() }}
+        run: php tests/group_contacts_suppression_salt_test.php
+      - name: Check that an erasure blanks the names its sharing rows keep
+        if: ${{ !cancelled() }}
+        run: php tests/group_contacts_erasure_sharing_test.php
+      - name: Check that the personal data export lists the affiliation notes and links
+        if: ${{ !cancelled() }}
+        run: php tests/group_contacts_export_completeness_test.php
+      - name: Check that an erasure waits for a running reconcile of the provider's groups
+        if: ${{ !cancelled() }}
+        run: php tests/group_contacts_erasure_lock_test.php
+
+      - name: Exercise the size message of a cover picture that the server refused
+        if: ${{ !cancelled() }}
+        run: php tests/profile_cover_upload_limit_test.php
+
+      - name: Exercise the picture size a cover upload can open with this request's memory
+        if: ${{ !cancelled() }}
+        run: php tests/profile_cover_image_memory_test.php
+
+      - name: Exercise friend requests to unknown, unapproved and own accounts
+        if: ${{ !cancelled() }}
+        run: php tests/member_friend_request_test.php
+
+      - name: Text pictures open for the text's readers
+        if: ${{ !cancelled() }}
+        run: php tests/text_pictures_test.php
+
+      - name: Submitted articles wait for review and are announced once
+        if: ${{ !cancelled() }}
+        run: php tests/submitted_article_test.php
+
+      - name: Course managers add people, and do not get their address
+        if: ${{ !cancelled() }}
+        run: php tests/add_participants_test.php
+
+      - name: Keep friends lists private
+        if: ${{ !cancelled() }}
+        run: php tests/friends_privacy_test.php
+
+      - name: Exercise who sent a pending group invitation and when
+        if: ${{ !cancelled() }}
+        run: php tests/member_group_invites_test.php
+
+      - name: Exercise the group that a profile's chapter or organisation names
+        if: ${{ !cancelled() }}
+        run: php tests/profile_entity_group_link_test.php
+
+      - name: Exercise the catalogue title and introduction that search engines and the no-script page read
+        if: ${{ !cancelled() }}
+        run: php tests/seo_catalogue_text_test.php
+
+      - name: Exercise search over stored names, titles and messages with ł, ß or umlauts
+        if: ${{ !cancelled() }}
+        run: php tests/search_database_terms_test.php
+
+      - name: Exercise calendar search over stored titles with ł, ß or umlauts
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_search_forms_test.php
+
+      - name: Exercise a calendar search result's time in the event's own zone, and an all-day date alone
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_search_event_time_test.php
+
+      - name: Exercise which calendar events an event search checks, prepares and finds for an editor
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_search_candidates_test.php
+
+      - name: Exercise the structured place of a physical calendar event, which keeps its street and country
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_event_schema_location_test.php
+
+      - name: Exercise search result times and dates in the meeting's zone and the site's zone
+        if: ${{ !cancelled() }}
+        run: php tests/search_result_dates_test.php
+
+      - name: Exercise who may move an activity or a reply, at the route and in the feed's menu
+        if: ${{ !cancelled() }}
+        run: php tests/activity_move_rule_test.php
+
+      - name: Check that each group feature has a translatable label and line about it
+        if: ${{ !cancelled() }}
+        run: php tests/group_feature_copy_test.php
+
+      - name: Check the order of a group page's scripts and their data
+        if: ${{ !cancelled() }}
+        run: php tests/group_page_script_assets_test.php
+
+      - name: Check one account state for every access check
+        if: ${{ !cancelled() }}
+        run: php tests/account_state_test.php
+
+      - name: Exercise the Google button on a login page
+        if: ${{ !cancelled() }}
+        run: php tests/google_identity_login_button_test.php
+
+      - name: Exercise the one-time e-mail link shared by Google and sign-up confirmation
+        if: ${{ !cancelled() }}
+        run: php tests/email_challenge_test.php
+
+      - name: Exercise which members a theme post reaches
+        if: ${{ !cancelled() }}
+        run: php tests/activity_theme_follower_exact_test.php
+      - name: Exercise the storage a new meeting draft starts with, with and without the Library
+        if: ${{ !cancelled() }}
+        run: |
+          php tests/meeting_draft_storage_default_test.php
+          php tests/meeting_draft_storage_without_library_test.php
+      - name: Exercise meeting, personal and calendar reminders and event cards in each member's language and time zone
+        if: ${{ !cancelled() }}
+        run: |
+          php tests/meeting_reminder_delivery_test.php
+          php tests/meeting_description_paragraphs_test.php
+          php tests/personal_calendar_reminder_follow_test.php
+          php tests/calendar_event_card_locale_zone_test.php
+      - name: Exercise what a deleted member keeps of their Calendar subscriptions and queued reminders
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_deleted_member_rows_test.php
+
+      - name: Exercise who a Calendar announcement subscription belongs to after an address change or account link
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_subscription_owner_test.php
+
+      - name: Exercise who may still receive a queued Calendar reminder or announcement
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_reminder_visibility_test.php
+
+      - name: Exercise which general subscribers a restricted Calendar event is announced to
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_restricted_announcement_test.php
+
+      - name: Exercise how the Calendar reminder sweep orders, batches, claims and logs late reminders
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_reminder_sweep_test.php
+
+      - name: Exercise how a moved Calendar start moves its queued reminders, and what a refused write restores
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_reminder_reschedule_test.php
+
+      - name: Exercise how a failed Calendar reminder is retried, claimed and given up
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_reminder_retry_test.php
+
+      - name: Exercise which series and group reminders the coming-days window queues, and who may receive them
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_reminder_window_test.php
+
+      - name: Exercise how new-event announcements are paged, claimed through the ledger and restricted
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_announcement_batch_test.php
+
+      - name: Check that only a group admin's reminder rule is saved, and that a group change clears it
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_group_reminder_save_test.php
+
+      - name: Check that text is never compared between two tables without BINARY or COLLATE
+        if: ${{ !cancelled() }}
+        run: php tests/sql_cross_table_text_comparison_test.php
+
+      - name: Check that an address moves off a row that holds it before another account takes it
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_subscription_email_takeover_test.php
+
+      - name: Check that saving calendar criteria lifts the calendar stream and that suppression is asked for the member
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_subscription_criteria_lift_test.php
+
+      - name: Exercise what a banned, removed or departed member loses in a group's meetings and discussions
+        if: ${{ !cancelled() }}
+        run: php tests/group_member_departure_test.php
+
+      - name: Test that a group's stored member count is the number its list shows
+        if: ${{ !cancelled() }}
+        run: php tests/group_member_count_test.php
+
+      - name: Test which kinds of document a meeting type shares with the calendar
+        if: ${{ !cancelled() }}
+        run: php tests/meeting_type_sharing_test.php
+
+      - name: Test the meetings that one form plans for several dates
+        if: ${{ !cancelled() }}
+        run: php tests/meeting_repeats_test.php
+
+      - name: Exercise what a deleted group takes with it and what it leaves in place
+        if: ${{ !cancelled() }}
+        run: php tests/group_deletion_service_test.php
+      - name: Exercise the registration journal's fingerprint, replay and completion
+        if: ${{ !cancelled() }}
+        run: php tests/registration_journal_fingerprint_test.php
+
+      - name: Exercise what registration keeps of a sign-up and removes with the person
+        if: ${{ !cancelled() }}
+        run: php tests/registration_privacy_test.php
+
+      - name: Exercise a browser's push device moving to the account that registers it
+        if: ${{ !cancelled() }}
+        run: php tests/push_device_one_browser_test.php
+      - name: Deleting an attachment removes its files unless something else still uses them
+        if: ${{ !cancelled() }}
+        run: php tests/media_object_removal_on_delete_test.php
+
+      - name: Turning and stripping pictures before they are stored
+        if: ${{ !cancelled() }}
+        run: php tests/media_image_normaliser_test.php
+
+      - name: Storing a picture sent to a group, feed or course upright and without its position
+        if: ${{ !cancelled() }}
+        run: php tests/media_picture_ingest_test.php
+
+      - name: Thumbnails, cards and email pictures are cut from the picture as the viewer sees it
+        if: ${{ !cancelled() }}
+        run: php tests/media_derivative_orientation_test.php
+
+      - name: Stored originals lose their metadata, and the bridge stores pictures without it
+        if: ${{ !cancelled() }}
+        run: php tests/media_original_cleanup_test.php
+
+      - name: Public pictures and files may be indexed, and anything else keeps noindex
+        if: ${{ !cancelled() }}
+        run: php tests/media_robots_header_test.php
+
+      - name: Damaged, oversized and odd pictures are stored, and repeated stores are identical
+        if: ${{ !cancelled() }}
+        run: php tests/media_image_normaliser_limits_test.php
+
+      - name: A stale picture keeps its variants on disk while the new ones are made
+        if: ${{ !cancelled() }}
+        run: php tests/media_stale_variant_serving_test.php
+
+      - name: Exercise whether an encrypted original's derivatives are matched to the stored original
+        if: ${{ !cancelled() }}
+        run: php tests/media_encrypted_derivative_fingerprint_test.php
+
+      - name: Whether a picture is ready is read from its rows, and a look does not try it again
+        if: ${{ !cancelled() }}
+        run: php tests/media_derivative_row_readiness_test.php
+
+      - name: Pictures whose job stopped are taken up once a day, and failed after three tries
+        if: ${{ !cancelled() }}
+        run: php tests/media_stalled_pictures_test.php
+
+      - name: A meeting's picture is asked for once, however often its preview is opened
+        if: ${{ !cancelled() }}
+        run: php tests/meeting_artifact_preview_queue_test.php
+
+      - name: Calendar event pictures keep their shadow post's featured image to public events
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_media_shadow_thumbnail_test.php
+
+      - name: Exercise how the Calendar synchronization works through events in batches and skips matching shadow posts
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_shadow_sync_batches_test.php
+
+      - name: Exercise how a restricted event's picture is checked by a background job after the save, and kept while its copy is current
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_picture_scan_deferred_test.php
+
+      - name: Exercise the template list of the Add Event window, which offers members, editors and administrators only the events they may load
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_event_template_list_test.php
+
+      - name: Exercise the events collection with fields=summary, which keeps the keys a card draws and leaves the full answer as it was
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_event_summary_test.php
+
+      - name: Calendar event pictures uploaded from a form stay protected until their event is public
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_media_event_upload_test.php
+      - name: Exercise the personal data register and its guard
+        if: ${{ !cancelled() }}
+        run: php tests/personal_data_register_test.php
+
+      - name: Erase a member's data by user id through the register
+        if: ${{ !cancelled() }}
+        run: php tests/personal_data_erasure_test.php
+
+      - name: A certificate whose holder's name was removed says so in the public verify answer
+        if: ${{ !cancelled() }}
+        run: php tests/lms_certificate_verify_name_test.php
+
+      - name: Reading a conversation marks it read only when the member has it in view
+        if: ${{ !cancelled() }}
+        run: php tests/messaging_thread_read_test.php
+
+      - name: Keep administrators and moderators out of conversations they do not take part in
+        if: ${{ !cancelled() }}
+        run: php tests/chat_admin_private_access_test.php
+
+      - name: Member query shows nobody without the approval helper
+        if: ${{ !cancelled() }}
+        run: php tests/member_query_approval_fail_closed_test.php
+      - name: Member profile filter lists nobody without the hidden-fields helper
+        if: ${{ !cancelled() }}
+        run: php tests/member_query_profile_without_hidden_api_test.php
+      - name: Retired surfaces stay removed
+        if: ${{ !cancelled() }}
+        run: php tests/removed_surfaces_stay_removed_test.php
+      - name: Exercise the worship directory without a REST catalogue fallback
+        if: ${{ !cancelled() }}
+        run: php tests/worship_catalogue_no_rest_fallback_test.php
+      - name: Exercise the additive schema installers on activation, new sites, updates and managed sites
+        if: ${{ !cancelled() }}
+        run: php tests/schema_installers_test.php
+
+      - name: Exercise the schema runner on current sites, dry runs, the upgrade button, failures and managed sites
+        if: ${{ !cancelled() }}
+        run: php tests/schema_migrator_test.php
+
+      - name: Exercise the schema installers that store a version after their tables, a refused table and a repeat
+        if: ${{ !cancelled() }}
+        run: php tests/schema_stamp_after_check_test.php
+
+      - name: Exercise the private meeting tables on a new installation, a complete site and a missing table
+        if: ${{ !cancelled() }}
+        run: php tests/personal_meetings_fresh_install_test.php
+
+      - name: Exercise the Calendar's date queries for empty-string comparisons
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_datetime_empty_comparison_test.php
+      - name: Exercise that the Library checks refuse to pass without a checkout
+        if: ${{ !cancelled() }}
+        run: php tests/library_agreement_checkout_test.php
+      - name: Exercise a parent group's administrators on subgroup requests
+        if: ${{ !cancelled() }}
+        run: php tests/route_policy_parent_request_test.php
+
+      - name: Compare the reviewed route policy actor matrix with the policy kernel
+        if: ${{ !cancelled() }}
+        run: php tests/route_policy_actor_matrix_test.php
+
+      - name: Check group route callbacks against the policy kernel
+        if: ${{ !cancelled() }}
+        run: php tests/route_policy_callback_agreement_test.php
+
+      - name: Check calendar route callbacks against the policy kernel
+        if: ${{ !cancelled() }}
+        run: php tests/route_policy_callback_agreement_calendar_test.php
+
+      - name: Check meeting route callbacks against the policy kernel
+        if: ${{ !cancelled() }}
+        run: php tests/route_policy_callback_agreement_meetings_test.php
+
+      - name: Check poll route callbacks against the policy kernel
+        if: ${{ !cancelled() }}
+        run: php tests/route_policy_callback_agreement_polls_test.php
+
+      - name: Check roster route callbacks against the policy kernel
+        if: ${{ !cancelled() }}
+        run: php tests/route_policy_callback_agreement_roster_test.php
+
+      - name: Check activity route callbacks against the policy kernel
+        if: ${{ !cancelled() }}
+        run: php tests/route_policy_callback_agreement_activity_test.php
+
+      - name: Check group contacts route callbacks against the policy kernel
+        if: ${{ !cancelled() }}
+        run: php tests/route_policy_callback_agreement_contacts_test.php
+
+      - name: Check LMS course edit route callbacks against the policy kernel
+        if: ${{ !cancelled() }}
+        run: php tests/route_policy_callback_agreement_lms_course_test.php
+      - name: Exercise calendar e-mail and reminder links built with the BuddyPress helpers
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_buddypress_url_helpers_test.php
+
+      - name: Exercise discussion search by title, replies and access
+        if: ${{ !cancelled() }}
+        run: php tests/search_activity_discussions_test.php
+      - name: Exercise the calendar user search for approval and e-mail addresses
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_user_search_test.php
+
+      - name: Exercise the group topics path, which keeps only its public read
+        if: ${{ !cancelled() }}
+        run: php tests/activity_group_topic_route_test.php
+      - name: Exercise hidden accounts on the member routes, by name and by ID
+        if: ${{ !cancelled() }}
+        run: php tests/member_route_approval_test.php
+
+      - name: Keep Gravatar off so avatar URLs never carry an email hash
+        if: ${{ !cancelled() }}
+        run: php tests/gravatar_privacy_test.php
+
+      - name: Offer the setup page to administrators of a new site only
+        if: ${{ !cancelled() }}
+        run: php tests/setup_page_test.php && php tests/first_setup_test.php
+
+      - name: Read new versions of the plugin from its releases
+        if: ${{ !cancelled() }}
+        run: php tests/update_notice_test.php
+
+      - name: Answer a private group's polls as for a missing group
+        if: ${{ !cancelled() }}
+        run: php tests/polls_group_access_refusal_test.php
+      - name: Exercise who may open a calendar event's own page
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_direct_event_visibility_test.php
+
+      - name: Exercise who may be served a protected calendar event image
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_protected_media_visibility_test.php
+
+      - name: Exercise who may read a cancelled calendar occurrence for editing
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_trashed_occurrence_read_test.php
+      - name: Exercise the count and mutations for course notifications
+        if: ${{ !cancelled() }}
+        run: php tests/lms_notification_registered_component_test.php
+
+      - name: Exercise the friend request notification link
+        if: ${{ !cancelled() }}
+        run: php tests/friend_request_notification_link_test.php
+
+      - name: Exercise the wording of bell notifications for the person reading them
+        if: ${{ !cancelled() }}
+        run: php tests/notification_bell_language_test.php
+
+      - name: Exercise BuddyPress email profile and group sub-page links
+        if: ${{ !cancelled() }}
+        run: php tests/network_url_subpage_test.php
+
+      - name: Exercise the deterministic single Message-ID in notification mail
+        if: ${{ !cancelled() }}
+        run: php tests/email_single_message_id_test.php
+      - name: Exercise which accounts may open private media, Editors included
+        if: ${{ !cancelled() }}
+        run: php tests/media_editor_bypass_test.php
+
+      - name: Exercise browser-reported time zone aliases in calendar saves
+        if: ${{ !cancelled() }}
+        run: |
+          php tests/personal_calendar_timezone_aliases_test.php
+          php tests/calendar_timezone_aliases_test.php
+
+      - name: Exercise chat mail and push for members whose access was withdrawn
+        if: ${{ !cancelled() }}
+        run: php tests/chat_notification_approval_test.php
+
+      - name: Exercise chat push and mail queued by the message request, on the real delivery ledger
+        if: ${{ !cancelled() }}
+        run: php tests/chat_notification_queue_test.php
+
+      - name: Exercise chat pushes that fall due after the response, each device once
+        if: ${{ !cancelled() }}
+        run: php tests/chat_push_after_response_test.php
+
+      - name: Exercise the after-response helper (order, budget, failures, a server without a finished response)
+        if: ${{ !cancelled() }}
+        run: php tests/after_response_work_test.php
+
+      - name: Exercise group post notifications planned in batches, with a watchdog for a batch that dies
+        if: ${{ !cancelled() }}
+        run: php tests/group_post_batch_test.php
+
+      - name: Mention cohorts are queued before any is sent, each with a watchdog, and a run that dies leaves nobody out or mails twice
+        if: ${{ !cancelled() }}
+        run: php tests/mention_cohort_batches_test.php
+
+      - name: Exercise chat mail that waits for a pause, an online member or a read
+        if: ${{ !cancelled() }}
+        run: php tests/chat_email_wait_test.php
+
+      - name: Exercise chat push that goes on to the devices which did not accept it
+        if: ${{ !cancelled() }}
+        run: php tests/chat_push_device_retry_test.php
+
+      - name: Exercise the message text switch for chat alerts, mail and digests
+        if: ${{ !cancelled() }}
+        run: php tests/chat_message_text_switch_test.php
+
+      - name: Exercise the last activity that others may see
+        if: ${{ !cancelled() }}
+        run: php tests/member_last_activity_visibility_test.php
+
+      - name: Exercise what typed chat text shows in the list, notices, system messages and edits
+        if: ${{ !cancelled() }}
+        run: php tests/chat_message_text_test.php
+
+      - name: Exercise what a member reads of each chat message, such as its edited flag
+        if: ${{ !cancelled() }}
+        run: php tests/chat_message_read_shape_test.php
+
+      - name: Exercise which conversation a message joins when no participant key matches
+        if: ${{ !cancelled() }}
+        run: php tests/chat_conversation_reuse_test.php
+
+      - name: Exercise the digest's Library section as each recipient
+        if: ${{ !cancelled() }}
+        run: php tests/digest_library_recipient_test.php
+      - name: Exercise single-date edits of recurring calendar series
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_series_single_date_edit_test.php
+
+      - name: Exercise who may set a calendar event's status on update
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_event_status_update_test.php
+
+      - name: Exercise who may highlight a calendar event and when the highlight is written
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_event_highlight_test.php
+
+      - name: Exercise recurring event recurrence types, end dates and registration deadlines
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_event_recurrence_guards_test.php
+
+      - name: Exercise event writes that must not report partial success, addresses, sessions, moderation and series status
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_event_write_guards_test.php
+
+      - name: Exercise what a roster writer may store as a participant
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_roster_participants_storage_test.php
+
+      - name: Exercise a roster share link of a roster that is switched off
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_roster_share_switch_test.php
+
+      - name: Exercise the calendar user search for approved members and literal terms
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_user_search_test.php
+
+      - name: Exercise who may attach an event to a course source on create and update
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_event_source_write_test.php
+
+      - name: Exercise the subscribe modal for a visitor and a member
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_subscribe_modal_test.php
+
+      - name: Exercise the calendar unsubscribe pages' HTTP status
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_unsubscribe_status_test.php
+
+      - name: Exercise the calendar schema upgrade lock, verification and retry window
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_schema_upgrade_test.php
+
+      - name: Exercise the reply switch of calendar events through the events routes and the route policy
+        if: ${{ !cancelled() }}
+        run: php tests/attendance_event_field_test.php
+
+      - name: Exercise activity cards that follow their event's approval, trash, restriction, group and privacy
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_activity_card_follow_test.php
+
+      - name: Exercise the calendar leftovers command, which counts before it removes anything
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_leftovers_command_test.php
+
+      - name: Exercise the calendar's custom card, saved without added backslashes and repaired one level at a time
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_custom_card_unslash_test.php
+
+      - name: Exercise the admin event lists, which page through every event and begin with what is coming
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_admin_event_paging_test.php
+
+      - name: Exercise the query behind the admin event lists, its count and its sort columns
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_event_list_query_test.php
+
+      - name: Exercise the calendar subscriber list, which shows categories and organisers and says none where there are none
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_subscriber_list_test.php
+
+      - name: Exercise the calendar ribbon, which announces the next event of its audience on its own day
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_ribbon_next_event_test.php
+
+      - name: Exercise the public events page's heading, its first public events and its Clear Filters line
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_events_listing_test.php
+
+      - name: Exercise the calendar announcement mails, their recipients, languages, zone-named dates and sessions
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_announcement_mail_test.php
+
+      - name: Exercise the roster participants shown on the calendar's display, with no deprecated BuddyPress profile call
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_roster_participants_display_test.php
+
+      - name: Exercise the calendar reminder mails, their recipients, languages and zone-named dates
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_reminder_mail_test.php
+
+      - name: Exercise the calendar roster mails, their recipients, languages and zone-named dates
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_roster_mail_test.php
+
+      - name: Exercise the event page's own words and its dates in the calendar wording
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_event_detail_text_test.php
+
+      - name: Exercise roster item ids and what a caller learns about other rosters' items
+        if: ${{ !cancelled() }}
+        run: php tests/roster_item_identity_test.php
+
+      - name: Exercise the local times a roster request sends and the refusal of unreadable ones
+        if: ${{ !cancelled() }}
+        run: php tests/roster_local_time_test.php
+
+      - name: Exercise course edits that match lessons and sessions by id in one transaction
+        if: ${{ !cancelled() }}
+        run: php tests/roster_course_update_test.php
+
+      - name: Exercise roster settings that change only what a request sends and clear nullable ones
+        if: ${{ !cancelled() }}
+        run: php tests/roster_group_settings_test.php
+
+      - name: Exercise the roster share link through the route policy, for private, hidden and public groups
+        if: ${{ !cancelled() }}
+        run: php tests/roster_share_link_policy_test.php
+
+      - name: Exercise guest proposals, guest windows, contacts hidden from links, and volunteering by name
+        if: ${{ !cancelled() }}
+        run: php tests/roster_guest_proposals_test.php
+
+      - name: Exercise the roster repair command, which counts without --apply and repairs children with --apply
+        if: ${{ !cancelled() }}
+        run: php tests/roster_repair_items_test.php
+
+      - name: Exercise the calendar Trash button and explicit permanent deletes
+        if: ${{ !cancelled() }}
+        run: php tests/calendar_event_admin_trash_test.php
+      - name: Exercise who may see the voters of a poll
+        if: ${{ !cancelled() }}
+        run: php tests/poll_voter_visibility_test.php
+
+      - name: Exercise a named ballot cast under the poll row's lock
+        if: ${{ !cancelled() }}
+        run: php tests/poll_named_vote_test.php
+
+      - name: Exercise the guest link of a poll, found by its token alone
+        if: ${{ !cancelled() }}
+        run: php tests/poll_guest_link_test.php
+
+      - name: Exercise who may read a group's documents
+        if: ${{ !cancelled() }}
+        run: php tests/group_documents_access_test.php
+
+      - name: Exercise who may open a group's documents and what a new Drive file takes
+        if: ${{ !cancelled() }}
+        run: php tests/group_documents_open_to_test.php
+
+      - name: Exercise which Drive folders a group's members can reach as they join and leave
+        if: ${{ !cancelled() }}
+        run: php tests/group_documents_sharing_test.php
+
+      - name: Exercise the queued passes, refusals, removals, deleted groups and erasure of a members-only group's Drive sharing
+        if: ${{ !cancelled() }}
+        run: php tests/group_documents_sharing_lifecycle_test.php
+
+      - name: Exercise the read-only link of a group's file and who may open a group's files
+        if: ${{ !cancelled() }}
+        run: php tests/group_documents_share_link_test.php
+
+      - name: Exercise who may rename, move or delete a group's files, decided per folder
+        if: ${{ !cancelled() }}
+        run: php tests/group_documents_change_policy_test.php
+
+      - name: Exercise the count of public links on group Documents and their removal
+        if: ${{ !cancelled() }}
+        run: php tests/group_documents_public_links_audit_test.php
+
+      - name: Exercise which activity tags name a course
+        if: ${{ !cancelled() }}
+        run: php tests/course_tag_notification_test.php
+
+      - name: Exercise who is told of a mention or a post in a course
+        if: ${{ !cancelled() }}
+        run: php tests/course_post_mention_notice_test.php
+
+      - name: Exercise the language and time zone of course updates, reminders and course posts
+        if: ${{ !cancelled() }}
+        run: php tests/lms_notification_locale_test.php
+
+      - name: Exercise who may read a course discussion
+        if: ${{ !cancelled() }}
+        run: php tests/course_discussion_readers_test.php
+
+      - name: Exercise the account fields a course discussion leaves out
+        if: ${{ !cancelled() }}
+        run: php tests/lms_course_activity_account_fields_test.php
+      - name: Exercise media kept or removed when a member is deleted
+        if: ${{ !cancelled() }}
+        run: php tests/media_deletion_retention_test.php
+
+      - name: Exercise hidden groups as parent candidates and join requests
+        if: ${{ !cancelled() }}
+        run: php tests/group_parent_visibility_test.php
+
+      - name: Exercise profile text round trips through BuddyPress storage
+        if: ${{ !cancelled() }}
+        run: php tests/profile_text_storage_round_trip_test.php
+
+      - name: Exercise member workspace route projections
+        if: ${{ !cancelled() }}
+        run: php tests/member_meetings_projection_contract_test.php
+
+      - name: Exercise resource writes, upload recovery and reading starts
+        if: ${{ !cancelled() }}
+        run: |
+          php tests/lms_resource_controller_test.php
+          php tests/lms_resource_draft_writer_test.php
+          php tests/lms_resource_mcp_test.php
+          php tests/lms_resource_publication_test.php
+          php tests/lms_resource_library_admission_test.php
+          php tests/lms_resource_library_binding_test.php
+          php tests/lms_resource_reading_start_presenter_test.php
+          php tests/lms_resource_reading_start_storage_test.php
+          php tests/lms_resource_reading_starts_test.php
+          php tests/lms_resource_promotion_receipt_test.php
+          php tests/lms_resource_reader_test.php
+          php tests/lms_resource_translation_test.php
+          php tests/lms_resource_upload_service_test.php
+          php tests/lms_resource_workflow_controller_test.php
+          php tests/lms_resource_upload_without_library_test.php
+          php tests/lms_resource_publication_test.php --missing-library
+          php tests/lms_resource_publication_test.php --legacy-library
+          php tests/lms_resource_reading_starts_test.php --legacy-projection
+
+      - name: Run PHPStan
+        if: ${{ !cancelled() }}
+        run: tools/php-quality/vendor/bin/phpstan analyse --configuration=tools/php-quality/phpstan.neon --memory-limit=1G --no-progress
+
+      - name: Run PHPStan names check
+        if: ${{ !cancelled() }}
+        run: tools/php-quality/vendor/bin/phpstan analyse --configuration=tools/php-quality/phpstan-names.neon --memory-limit=1G --no-progress
+
+      - name: Run PHP security coding standards
+        if: ${{ !cancelled() }}
+        run: tools/php-quality/vendor/bin/phpcs --standard=tools/php-quality/security.xml
+
+      - name: Exercise real Meetings read and completion recovery
+        if: ${{ !cancelled() }}
+        run: php tests/meeting_read_store_test.php
+
+      - name: Exercise participant persistence and creation failure boundaries
+        if: ${{ !cancelled() }}
+        run: |
+          php tests/meeting_participant_transaction_test.php
+          php tests/meeting_creation_participant_failure_test.php
+
+      - name: Exercise Calendar reconciliation and shared resource locks
+        if: ${{ !cancelled() }}
+        run: |
+          php tests/meeting_calendar_reconciliation_test.php
+          php tests/meeting_calendar_reconciliation_test.php --case=module_absence
+          php tests/meeting_calendar_materials_test.php
+
+      - name: Exercise Zoom reconciliation and checked reference persistence
+        if: ${{ !cancelled() }}
+        run: php tests/meeting_zoom_reconciliation_test.php
+
+      - name: Exercise deleting the Zoom meeting a replaced group meeting link leaves behind
+        if: ${{ !cancelled() }}
+        run: php tests/meeting_zoom_replacement_test.php
+
+      - name: Exercise Zoom recordings kept apart, with a manager's choices left alone
+        if: ${{ !cancelled() }}
+        run: php tests/meeting_zoom_recording_test.php
+
+      - name: Exercise checked meeting command persistence
+        if: ${{ !cancelled() }}
+        run: php tests/meeting_command_persistence_test.php
+
+      - name: Exercise meeting type saves that check their writes and stay in the group
+        if: ${{ !cancelled() }}
+        run: php tests/meeting_type_save_test.php
+
+      - name: Exercise publication problems, each with its own sentence and field
+        if: ${{ !cancelled() }}
+        run: php tests/meeting_publication_problems_test.php
+
+      - name: Exercise publication stops, resume, abandon and retry
+        if: ${{ !cancelled() }}
+        run: php tests/meeting_publication_resolution_test.php
+
+      - name: Exercise meeting creation persistence and partial failures
+        if: ${{ !cancelled() }}
+        run: |
+          php tests/meeting_creation_persistence_test.php
+          php tests/meeting_storage_lifecycle_contract_test.php
+
+      - name: Exercise verified meeting activity and resource sync failure boundaries
+        if: ${{ !cancelled() }}
+        run: |
+          php tests/meeting_activity_persistence_test.php
+          php tests/meeting_deleted_card_test.php
+          php tests/resource_activity_sync_test.php
+          php tests/topic_index_persistence_test.php
+          php tests/topic_access_rename_persistence_test.php
+
+      - name: Exercise scheduled meeting completion composition
+        if: ${{ !cancelled() }}
+        run: |
+          php tests/meeting_completion_composition_test.php
+          php tests/meeting_silent_publication_notification_test.php
+          php tests/meeting_mention_schedule_notice_test.php
+          php tests/meeting_announcement_queue_size_test.php
+
+      - name: Exercise legacy generated Zoom persistence
+        if: ${{ !cancelled() }}
+        run: php tests/meeting_legacy_zoom_persistence_test.php
+
+      - name: Exercise serialized Zoom generation and provider recovery
+        if: ${{ !cancelled() }}
+        run: php tests/meeting_zoom_generation_command_test.php
+
+      - name: Exercise artifact persistence and safe cleanup ordering
+        if: ${{ !cancelled() }}
+        run: |
+          php tests/meeting_artifact_command_persistence_test.php
+          php tests/meeting_derivative_queue_retirement_test.php
+          php tests/meeting_artifact_media_contract_test.php
+          php tests/meeting_creation_agenda_test.php
+
+      - name: Exercise atomic meeting deletion and separate cleanup
+        if: ${{ !cancelled() }}
+        run: php tests/meeting_deletion_persistence_test.php
+
+      - name: Exercise durable Zoom cleanup for deleted meetings
+        if: ${{ !cancelled() }}
+        run: php tests/personal_meeting_zoom_cleanup_test.php
+
+      - name: Exercise private meeting Zoom updates that keep the other field
+        if: ${{ !cancelled() }}
+        run: php tests/personal_meeting_zoom_update_test.php
+
+      - name: Tell invitees about a moved or cancelled private meeting
+        if: ${{ !cancelled() }}
+        run: php tests/personal_meeting_notices_test.php
+
+      - name: Exercise who may see a private meeting in the invitees' list
+        if: ${{ !cancelled() }}
+        run: php tests/personal_meeting_list_status_test.php
+
+      - name: Exercise artifact creation against meeting deletion
+        if: ${{ !cancelled() }}
+        run: php tests/meeting_artifact_deletion_race_test.php
+
+      - name: Exercise request-ledger persistence and adoption
+        if: ${{ !cancelled() }}
+        run: |
+          php tests/request_idempotency_store_contract_test.php
+          php tests/request_idempotency_persistence_test.php
+          php tests/request_idempotency_adoption_contract_test.php
+
+      - name: Run pure backend PHP tests
+        if: ${{ !cancelled() }}
+        run: |
+          php tests/lms_participant_identity_projection_test.php
+          php tests/lms_participant_approval_test.php
+          php tests/lms_operational_recipients_test.php
+          php tests/lms_participant_cursor_test.php
+          php tests/lms_library_authoring_gateway_test.php
+          php tests/lms_staged_media_claim_admission_test.php
+          php tests/lms_library_upload_delegation_test.php
+          php tests/lms_library_upload_delegation_test.php --absent
+          php tests/lms_library_upload_delegation_test.php --legacy-host
+          php tests/lms_published_calendar_image_test.php
+          php tests/lms_calendar_image_intent_test.php
+          php tests/lms_calendar_image_reconciliation_test.php
+          php tests/mcp_connect_manifest_test.php
+          php tests/mcp_connect_adapter_test.php
+          php tests/mcp_oauth_instructions_test.php
+          php tests/mcp_server_test.php
+          php tests/profile_foundation_contract_test.php
+          php tests/profile_native_required_signup_test.php
+          php tests/registration_form_compiler_test.php
+          php tests/registration_form_publication_test.php
+          php tests/registration_public_form_memo_test.php
+          php tests/registration_sign_up_link_test.php
+          php tests/registration_integration_configuration_test.php
+          php tests/profile_presets_seam_test.php
+          php tests/registration_integration_management_test.php
+          php tests/registration_integration_field_impact_test.php
+          php tests/profile_request_schemas_test.php
+          php tests/profile_manager_route_inventory_test.php
+          php tests/profile_mcp_policy_test.php
+          php tests/profile_manager_controller_test.php
+          php tests/profile_native_field_commands_test.php
+          php tests/profile_field_management_service_test.php
+          php tests/profile_configuration_codec_test.php
+          php tests/profile_configuration_importer_test.php
+          php tests/profile_maintenance_command_test.php
+          php tests/profile_choice_policy_test.php
+          php tests/directory_configuration_test.php
+          php tests/directory_schema_test.php
+          php tests/directory_controller_test.php
+          php tests/directory_settings_service_test.php
+          php tests/directory_runtime_test.php
+          php tests/directory_runtime_test.php --case=no_hidden
+          php tests/directory_runtime_test.php --case=no_visibility
+          php tests/directory_runtime_test.php --case=missing_status_sql
+          php tests/directory_runtime_test.php --case=missing_wp_user_query
+          php tests/directory_member_query_test.php
+          php tests/directory_member_values_test.php
+          php tests/directory_field_options_test.php
+          php tests/directory_query_count_test.php
+          php tests/directory_mentions_test.php
+          php tests/directory_cli_protocol_test.php
+          php tests/profile_label_localisation_test.php
+          php tests/route_namespace_case_test.php
+          php tests/notification_preferences_projection_test.php
+          php tests/phase2_socket_policy_adapter_test.php
+          php tests/phase2_signed_webhook_framework_test.php
+          php tests/phase2_admin_command_bus_test.php
+          php tests/email_kernel_test.php
+          php tests/email_unsubscribe_page_test.php
+          php tests/email_manage_link_placement_test.php
+          php tests/email_readability_test.php
+          php tests/rewrite_activation_test.php
+          php tests/web_push_delivery_lifecycle_test.php
+          php tests/web_push_transport_compatibility_test.php
+          php tests/lms_access_policy_test.php
+          php tests/lms_people_picker_approval_test.php
+          php tests/lms_course_preview_access_test.php
+          php tests/lms_share_access_test.php
+          php tests/lms_share_link_reads_test.php
+          php tests/lms_share_link_speaker_rights_test.php
+          php tests/lms_share_link_schema_test.php
+          php tests/lms_share_link_settings_test.php
+          php tests/course_route_hints_test.php
+          php tests/member_data_access_test.php
+          php tests/lms_session_progress_rollup_test.php
+          php tests/lms_enrolment_progress_rollup_test.php
+          php tests/lms_course_discussion_feed_test.php
+          php tests/lms_learning_hidden_playback_test.php
+          php tests/lms_learning_playing_budget_test.php
+          php tests/lms_language_registry_transaction_test.php
+          php tests/lms_locale_resolution_test.php
+          php tests/lms_localization_row_format_test.php
+          php tests/lms_public_localization_read_test.php
+          php tests/lms_course_read_locked_translation_test.php
+          php tests/course_equivalents_test.php
+          php tests/network_request_path_test.php
+          php tests/course_public_page_test.php
+          php tests/lms_main_feed_groups_test.php
+          php tests/groups_component_off_test.php
+          php tests/pwa_embed_strings_test.php
+          php tests/content_language_control_test.php
+          php tests/event_equivalents_test.php
+          php tests/calendar_event_seo_image_test.php
+          php tests/calendar_event_primary_image_test.php
+          php tests/lms_permalink_service_test.php
+          php tests/calendar_personal_data_columns_test.php
+          php tests/lms_course_language_transaction_test.php
+          php tests/lms_localization_noop_test.php
+          php tests/lms_translation_workspace_test.php
+          php tests/lms_translation_source_reader_test.php
+          php tests/lms_media_transaction_guard_test.php
+          php tests/lms_media_transaction_admission_test.php
+          php tests/lms_course_writer_transaction_test.php
+          php tests/buddypress_rest_compatibility_test.php
+          php tests/activity_thread_fence_test.php
+          php tests/activity_move_store_test.php
+          php tests/activity_mutation_coordinator_test.php
+          php tests/activity_buddypress_write_adapter_test.php
+          php tests/activity_attachment_only_content_test.php
+          php tests/activity_upload_strings_test.php
+          php tests/activity_poll_edit_unchanged_test.php
+          php tests/activity_course_sharing_test.php
+          php tests/activity_poll_topic_guest_access_test.php
+          php tests/activity_shared_thread_access_test.php
+          php tests/topic_guest_mention_grant_test.php
+          php tests/mention_retry_reaches_failed_members_test.php
+          php tests/topic_guest_management_test.php
+          php tests/activity_discussion_guest_enforcer_test.php
+          php tests/activity_discussion_reply_permission_test.php
+          php tests/activity_buddypress_read_adapter_test.php
+          php tests/activity_buddypress_read_adapter_test.php --missing-policy
+          php tests/activity_link_limit_test.php
+          php tests/database_transaction_control_test.php
+          php tests/lms_course_lifecycle_transaction_test.php
+          php tests/lms_library_marker_maintenance_command_test.php --library-missing
+          php tests/lms_library_youtube_alias_retirement_command_test.php --library-missing
+          php tests/lms_course_lifecycle_persistence_test.php
+          php tests/lms_course_revision_read_test.php
+          php tests/lms_course_structure_flag_test.php
+          php tests/lms_syllabus_write_contract_test.php
+          php tests/lms_library_sync_behavior_test.php
+          php tests/lms_required_course_contributors_test.php
+          php tests/lms_contributor_canonical_photo_test.php
+          php tests/lms_library_sync_contract_test.php
+          php tests/lms_syllabus_controller_behavior_test.php
+          php tests/lms_resource_revision_tokens_test.php
+          php tests/lms_structure_revision_test.php
+          php tests/lms_download_controller_behavior_test.php
+          php tests/lms_admin_enrollment_status_test.php
+          php tests/lms_protected_media_url_test.php
+          php tests/lms_working_subtitle_metadata_test.php
+          php tests/lms_subtitle_locked_hash_test.php
+          php tests/lms_subtitle_workspace_access_test.php
+          php tests/lms_pandrator_client_test.php
+          php tests/lms_pandrator_binding_test.php
+          php tests/lms_pandrator_unbind_region_test.php
+          php tests/lms_pandrator_course_delete_test.php
+          php tests/lms_pandrator_subtitle_test.php
+          php tests/lms_pandrator_admin_only_test.php
+          php tests/lms_source_subtitle_revision_contract_test.php
+          php tests/lms_source_subtitle_prepared_authority_test.php
+          php tests/lms_source_subtitle_staff_authority_test.php
+          php tests/lms_source_subtitle_revision_recovery_test.php
+          php tests/lms_source_subtitle_preparation_test.php
+          php tests/lms_source_subtitle_finalization_test.php
+          php tests/lms_german_media_lifecycle_hotfix_test.php
+          php tests/lms_migration_direct_upgrade_test.php
+          php tests/lms_published_media_migration_guard_test.php
+          php tests/lms_resource_source_migration_test.php
+          php tests/lms_published_snapshot_reader_test.php
+          php tests/search_course_candidate_limit_test.php
+          php tests/search_engine_test.php
+          php tests/search_source_label_translation_test.php
+          php tests/search_result_text_translation_test.php
+          php tests/lms_catalogue_snapshot_batch_test.php
+          php tests/lms_catalogue_text_localisation_test.php
+          php tests/lms_catalogue_permission_record_test.php
+          php tests/lms_publication_snapshot_builder_test.php
+          php tests/lms_course_provider_behavior_test.php
+          php tests/lms_publication_preview_readonly_test.php
+          php tests/lms_publication_job_lease_store_test.php
+          php tests/lms_publication_heartbeat_worker_test.php
+          php tests/lms_publication_fencing_compensation_test.php
+          php tests/lms_publication_job_terminalization_test.php
+          php tests/lms_publication_journal_supersede_test.php
+          php tests/lms_publication_undo_retry_test.php
+          php tests/lms_publication_journal_rewrite_test.php
+          php tests/lms_publication_undo_baseline_test.php
+          php tests/lms_publication_failure_notice_test.php
+          php tests/lms_publication_notice_locale_test.php
+          php tests/lms_zoom_recording_notice_test.php
+          php tests/lms_publication_attempt_limit_test.php
+          php tests/lms_publication_deferred_caption_sync_test.php
+          php tests/lms_publication_transaction_guard_test.php
+          php tests/lms-publication-owned-completion-test.php
+          php tests/lms-publication-reference-admission-test.php
+          php tests/lms-publication-promotion-completion-test.php
+          php tests/lms_publication_transaction_start_test.php
+          php tests/lms_publication_preflight_transaction_start_test.php
+          php tests/action_scheduler_compatibility_contract_test.php
+          php tests/activity_inline_media_test.php
+          php tests/activity_pinned_meeting_response_test.php
+          php tests/admin_zoom_creation_test.php
+          php tests/zoom_meeting_room_settings_test.php
+          php tests/analytics_retention_log_test.php
+          php tests/audience_schema_test.php
+          php tests/audience_recorder_test.php
+          php tests/audience_report_test.php
+          php tests/audience_controller_test.php
+          php tests/audience_statistics_site_test.php
+          php tests/backend_review_contract_test.php
+          php tests/buddypress_email_delivery_test.php
+          php tests/calendar_email_overhaul_test.php
+          php tests/calendar_identity_contract_test.php
+          php tests/calendar_media_retention_guard_test.php
+          php tests/calendar_default_categories_test.php
+          php tests/calendar_default_organiser_types_test.php
+          php tests/calendar_category_kind_test.php
+          php tests/calendar_event_category_kind_test.php
+          php tests/calendar_course_settings_upgrade_test.php
+          php tests/calendar_course_settings_seed_test.php
+          php tests/calendar_category_kind_gate_test.php
+          php tests/calendar_course_category_settings_test.php
+          php tests/lms_course_calendar_settings_test.php
+          php tests/calendar_media_series_retention_test.php
+          php tests/calendar_shortcode_sources_contract_test.php
+          php tests/calendar_subscription_projection_test.php
+          php tests/calendar_unsubscribe_privacy_test.php
+          php tests/chat_schema_marker_contract_test.php
+          php tests/chat_schema_migration_command_contract_test.php
+          php tests/current_actor_endpoint_test.php
+          php tests/email_caller_stream_contract_test.php
+          php tests/email_cli_contract_test.php
+          php tests/email_group_lms_contract_test.php
+          php tests/email_media_contract_test.php
+          php tests/email_media_service_test.php
+          php tests/email_member_subscription_test.php
+          php tests/email_member_newsletter_stream_test.php
+          php tests/email_member_newsletter_stream_test.php --case=installed
+          php tests/email_member_newsletter_stream_test.php --case=broken
+          php tests/email_observability_test.php
+          php tests/email_provider_event_ingress_test.php
+          php tests/email_schema_boot_readonly_test.php
+          php tests/email_stream_enabled_test.php
+          php tests/email_suppression_test.php
+          php tests/email_template_brand_test.php
+          php tests/frontend_security_boundary_contract_test.php
+          php tests/gdrive_group_boundary_contract_test.php
+          php tests/group_avatar_delivery_contract_test.php
+          php tests/group_avatar_rest_upload_test.php
+          php tests/group_page_appearance_guidance_test.php
+          php tests/group_page_redirects_behavior_test.php
+          php tests/group_page_restore_redirect_behavior_test.php
+          php tests/inbound_email_payload_contract_test.php
+          php tests/library_share_notification_gateway_test.php
+          php tests/lms_attempt_result_release_test.php
+          php tests/lms_attempt_owner_only_test.php
+          php tests/lms_attempt_shapes_contract_test.php
+          php tests/lms_grading_marks_test.php
+          php tests/lms_grading_unmarked_test.php
+          php tests/lms_identity_withheld_test.php
+          php tests/lms_referrer_meta_test.php
+          php tests/lms_legacy_course_link_test.php
+          php tests/lms_speaker_public_view_test.php
+          php tests/lms_attempt_voided_restart_test.php
+          php tests/lms_artifact_per_item_test.php
+          php tests/lms_course_work_scope_test.php
+          php tests/lms_my_course_work_test.php
+          php tests/lms_course_work_calendar_test.php
+          php tests/lms_course_work_notices_test.php
+          php tests/lms_answer_text_as_typed_test.php
+          php tests/lms_reopen_deadline_test.php
+          php tests/lms_attempt_time_out_test.php
+          php tests/lms_assessment_placement_dates_test.php
+          php tests/lms_assessment_deadline_rules_test.php
+          php tests/lms_assessment_deadlines_test.php
+          php tests/lms_learner_note_test.php
+          php tests/lms_certificate_lifecycle_test.php
+          php tests/lms_published_progress_test.php
+          php tests/lms_time_slot_completion_test.php
+          php tests/lms_author_merge_adapter_test.php
+          php tests/lms_new_site_install_test.php
+          php tests/lms_calendar_event_title_test.php
+          php tests/lms_calendar_publication_preservation_test.php
+          php tests/lms_catalogue_grouping_test.php
+          php tests/lms_contributor_classification_test.php
+          php tests/lms_contributor_enrollment_test.php
+          php tests/lms_course_library_version_batch_test.php
+          php tests/lms_course_participant_write_policy_test.php
+          php tests/lms_document_resources_migration_test.php
+          php tests/lms_feature_migration_guard_test.php
+          php tests/lms_global_authorization_test.php
+          php tests/lms_instructor_projection_test.php
+          php tests/lms_upgrade_list_test.php
+          php tests/lms_migration_gate_test.php
+          php tests/lms_request_params_test.php
+          php tests/lms_library_authoring_gateway_contract_test.php
+          php tests/lms_library_authoring_gateway_deletion_test.php
+          php tests/lms_library_authoring_gateway_incompatible_test.php
+          php tests/lms_library_authoring_gateway_missing_dependency_test.php
+          php tests/lms_library_gateway_incompatible_test.php
+          php tests/lms_library_gateway_test.php
+          php tests/lms_localization_source_delivery_test.php
+          php tests/lms_migration_current_retirement_test.php
+          php tests/lms_publication_calendar_visibility_test.php
+          php tests/lms_publication_candidate_cancel_test.php
+          php tests/lms_publication_canonical_job_types_test.php
+          php tests/lms_publication_delivery_refusal_test.php
+          php tests/lms_publication_lifecycle_walkthrough_test.php
+          php tests/lms_publication_previous_release_test.php
+          php tests/lms_publication_republish_after_withdrawal_test.php
+          php tests/lms_publication_retry_revival_test.php
+          php tests/lms_publication_review_token_test.php
+          php tests/lms_publication_supersession_test.php
+          php tests/lms_publication_withdrawal_boundary_test.php
+          php tests/lms_route_params_controller_test.php
+          php tests/lms_rules_progress_test.php
+          php tests/lms_learning_rollup_schedule_test.php
+          php tests/lms_learning_statistics_test.php
+          php tests/session_register_test.php
+          php tests/session_register_routes_test.php
+          php tests/lms_session_delivery_controller_test.php
+          php tests/lms_session_delivery_preflight_test.php
+          php tests/lms_subtitle_workspace_test.php
+          php tests/lms_zoom_historical_meeting_policy_test.php
+          php tests/lms_zoom_preflight_test.php
+          php tests/lms_zoom_topic_length_test.php
+          php tests/media_access_policy_test.php
+          php tests/media_attachment_bridge_contract_test.php
+          php tests/media_attachment_owner_grants_test.php
+          php tests/media_delivery_content_identity_test.php
+          php tests/media_delivery_contract_test.php
+          php tests/media_derivative_storage_contract_test.php
+          php tests/media_erasure_invalidation_test.php
+          php tests/media_image_helper_test.php
+          php tests/media_exec_disabled_test.php
+          php tests/media_job_dispatcher_test.php
+          php tests/media_range_parser_test.php
+          php tests/media_registry_request_cache_test.php
+          php tests/media_registry_schema_contract_test.php
+          php tests/media_status_contract_test.php
+          php tests/media_storage_drivers_test.php
+          php tests/media_private_folder_test.php
+          php tests/media_live_layout_test.php
+          php tests/media_fallback_check_test.php
+          php tests/media_meeting_storage_test.php
+          php tests/media_work_folder_refusal_test.php
+          php tests/calendar_protected_storage_test.php
+          php tests/media_svg_contract_test.php
+          php tests/media_svg_custom_property_policy_test.php
+          php tests/media_svg_render_limits_test.php
+          php tests/media_svg_pattern_bounds_test.php
+          php tests/media_svg_policy_order_test.php
+          php tests/media_svg_attribute_text_test.php
+          php tests/media_svg_data_reference_test.php
+          php tests/media_svg_helper_test.php
+          php tests/media_svg_resvg_integration_test.php
+          php tests/mermaid_editorial_contract_test.php
+          php tests/notification_audience_test.php
+          php tests/notification_delivery_contract_test.php
+          php tests/notification_mermaid_email_test.php
+          php tests/notification_preferences_test.php
+          php tests/notification_scheduler_continuation_test.php
+          php tests/pandatask_activity_realtime_test.php
+          php tests/performance_enrichment_contract_test.php
+          php tests/performance_frontend_lazy_messages_contract_test.php
+          php tests/performance_frontend_polling_contract_test.php
+          php tests/performance_messaging_message_meta_contract_test.php
+          php tests/performance_messaging_threads_contract_test.php
+          php tests/performance_pwa_precache_contract_test.php
+          php tests/performance_schema_contract_test.php
+          php tests/performance_tag_cache_contract_test.php
+          php tests/performance_topic_hydration_contract_test.php
+          php tests/personal_calendar_event_transport_contract_test.php
+          php tests/personal_calendar_personal_event_service_contract_test.php
+          php tests/phase2_admin_command_integration_contract_test.php
+          php tests/phase2_admin_command_registry_test.php
+          php tests/bulk_group_email_frequency_test.php
+          php tests/phase2_email_reply_address_test.php
+          php tests/phase2_email_reply_capability_test.php
+          php tests/email_reply_token_prune_test.php
+          php tests/phase2_inbound_email_service_test.php
+          php tests/phase2_integration_gateway_test.php
+          php tests/phase2_policy_kernel_test.php
+          php tests/phase2_policy_repository_test.php
+          php tests/roster_idempotency_assignment_contract_test.php
+          php tests/roster_metadata_test.php
+          php tests/roster_notification_policy_test.php
+          php tests/roster_operations_test.php
+          php tests/roster_reminder_writeback_test.php
+          php tests/roster_reminders_test.php
+          php tests/stage1_activity_visibility_test.php
+          php tests/stage1_containment_contract_test.php
+          php tests/stage1_group_page_ownership_test.php
+          php tests/stage1_security_core_test.php
+          php tests/stage1_zoom_webhook_test.php
+          php tests/user_avatar_media_contract_test.php
+          php tests/user_avatar_rest_upload_test.php
+
+      - name: Run the Python tests
+        if: ${{ !cancelled() }}
+        run: |
+          python3 tests/mailbox_worker_test.py
+          python3 tests/phase2_email_reply_address_worker_test.py
+          python3 tests/local_quality_test.py
+
+  php-floor:
+    name: Network PHP 8.3 syntax floor
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: "24.18.0"
+          package-manager-cache: false
+
+      - name: Set up PHP 8.3, the declared floor
+        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # v2
+        with:
+          php-version: "8.3"
+          coverage: none
+
+      - name: Check PHP syntax on the declared floor
+        run: node scripts/check-php-syntax.mjs
+
+  library-core:
+    name: Free Library and WordPress core checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: "24.18.0"
+          package-manager-cache: false
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # v2
+        with:
+          php-version: "8.5"
+          extensions: gd, mysqli, pdo_sqlite, zip, exif, intl, mbstring, xml, xsl, fileinfo
+          coverage: none
+
+      - name: Check out the Free Library at the pinned commit
+        run: node scripts/fetch-free-library.mjs
+
+      - name: Fetch the WordPress core the PHP tests use
+        run: node scripts/fetch-wordpress-core.mjs
+
+      - name: Exercise the LMS page and activity tests that need WordPress core
+        run: |
+          php tests/lms_page_normalizer_test.php
+          php tests/lms_page_figures_normalizer_test.php
+          php tests/lms_page_service_test.php
+          php tests/lms_page_translation_service_test.php
+          php tests/activity_translation_content_test.php
+          php tests/topic_delete_request_test.php
+          php tests/lms_resource_mcp_native_validator_test.php
+          php tests/mcp_profile_command_validation_test.php
+          php tests/network_module_script_tag_test.php
+          php tests/form_payloads_activity_test.php
+          php tests/form_payloads_discussion_test.php
+          php tests/form_payloads_messages_test.php
+          php tests/form_payloads_groups_settings_test.php
+          php tests/form_payloads_meetings_test.php
+          php tests/form_payloads_calendar_test.php
+          php tests/form_payloads_contacts_test.php
+          php tests/form_payloads_profile_test.php
+          php tests/form_payloads_roster_test.php
+          php tests/form_payloads_polls_test.php
+          php tests/form_payloads_group_pages_test.php
+          php tests/form_payloads_lms_test.php
+
+      - name: Let the Library judge the Network's gateways
+        run: php tests/lms_library_accepts_the_gateways_test.php
+
+      - name: Exercise the Library's event, route and marker contracts
+        run: |
+          php tests/lms_event_type_contract_test.php
+          php tests/lms_library_marker_maintenance_test.php
+          php tests/lms_library_marker_maintenance_command_test.php
+          php tests/lms_library_youtube_alias_retirement_test.php

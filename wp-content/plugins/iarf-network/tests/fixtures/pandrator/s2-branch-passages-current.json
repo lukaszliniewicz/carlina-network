@@ -1,0 +1,87 @@
+{
+  "name": "s2-branch-passages-current",
+  "recorded_from": "Pandrator 0.17.0 (local disposable instance, see tools/pandrator/README.md)",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/translation-branches/2857c25d-d2ab-4997-bcdd-c6cb2957b620/passages?offset=0&limit=1",
+    "headers": {
+      "Authorization": "<redacted>"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Cache-Control": "private, no-store",
+      "Connection": "close",
+      "Content-Length": "1505",
+      "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-qYBygtv9nqnPJ07c6RM+L0lk4dMUfq6Na1kIZ2QXvW8='",
+      "Content-Type": "application/json",
+      "Permissions-Policy": "camera=(), geolocation=(), microphone=(self)",
+      "Referrer-Policy": "no-referrer",
+      "Server": "waitress",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "SAMEORIGIN",
+      "X-Request-Id": "0dd03e52-561b-4f52-ba53-243e14fe4975"
+    },
+    "body": {
+      "branch_id": "2857c25d-d2ab-4997-bcdd-c6cb2957b620",
+      "head": {
+        "artifact_id": "8000681d-2862-462b-8ccf-3bc789d4d83f",
+        "attribution": {
+          "actor": {
+            "token_id": "3a8efbd3-b613-4ff6-9599-a2f76060c2cc",
+            "user_id": "3ae4caaa-7f00-447f-9522-a81cd4aace63",
+            "via": "token"
+          },
+          "note": "Checked.",
+          "on_behalf_of": {
+            "accepted_by": null,
+            "name": "Gudrun",
+            "subject": "wp-user:123",
+            "system": "iarf-network",
+            "worker": null,
+            "written_as": "person"
+          }
+        },
+        "composition_hash": "471d0c4f1c81b7adaed2bd28ce84a588d6c5cc649c50e7869419aa454862ea9c",
+        "content_hash": "96ac203fd8e13c390940e394ed22ea110e19f5dbbee210ccb3f082e6341963ff",
+        "created_at": "2026-12-14T19:34:10.496132+00:00",
+        "revision": 3,
+        "revision_id": "256557bc-685b-45d5-be63-3e3c3bbbe536"
+      },
+      "limit": 1,
+      "media": {
+        "artifact_id": "84650823-564d-454e-8dda-afc008b987ca",
+        "kind": "video",
+        "media_edit_revision_id": null,
+        "mime_type": "video/mp4"
+      },
+      "offset": 0,
+      "passages": [
+        {
+          "end_ms": 2000,
+          "id": "p000001",
+          "ordinal": 0,
+          "review_note": "",
+          "review_state": "clear",
+          "source_sha256": "96d4b01f1fd9fcbaebafe923a0870d88c3e78e75b6ca068e93f623cae1048494",
+          "source_text": "Hello from the source.",
+          "speaker": null,
+          "start_ms": 500,
+          "text": "Witaj poprawione.",
+          "text_sha256": "55b6286c7f2725fecb83dd2e8ae164095fa7ed34ccd2bf0d69fe6d5caadb59ac"
+        }
+      ],
+      "project_id": "2c5d6c49-b8f3-4670-8d4e-fbfa2d483ee2",
+      "session_id": "5fd9dac2-dd86-4631-9350-921100bef28d",
+      "source": {
+        "artifact_id": "1a883261-b9d4-44c8-b805-2e4aa8da71f8",
+        "content_hash": "9c4527c55aa2a8237d3d48785dcccaccf283bf2d9cafd4e246062ec4856a11f1"
+      },
+      "source_language": "en",
+      "target_language": "pl",
+      "total": 4
+    }
+  }
+}
