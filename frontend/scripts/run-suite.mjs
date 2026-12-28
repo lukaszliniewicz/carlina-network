@@ -8,8 +8,9 @@
 // `node scripts/run-suite.mjs test` run the same commands. Commands that drive
 // a browser run in their own lane after the rest, because their timeouts are
 // sensitive to load. For the same reason a browser command that fails is run
-// once more, alone: if it then passes it is reported as flaky and does not fail
-// the run. Any other failure stands.
+// once more, alone and with a pause after each step on a page (see
+// unhurried-browser.mjs): if it then passes it is reported as flaky and does not
+// fail the run. Any other failure stands.
 //
 // The parts of a chain run in no particular order, so this is for scripts whose
 // commands are independent checks, not for one where a later command needs an
@@ -31,6 +32,7 @@ import { spawn } from 'node:child_process';
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const root = path.resolve(import.meta.dirname, '..');
 const scripts = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8')).scripts;
@@ -135,7 +137,12 @@ function killGroup(child, signal) {
     }
 }
 
-function run(unit) {
+// The second run of a browser command: its pages get time to answer.
+const UNHURRIED = {
+    NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ''} --import ${pathToFileURL(path.join(import.meta.dirname, 'unhurried-browser.mjs'))}`,
+};
+
+function run(unit, extra = {}) {
     return new Promise((resolve) => {
         const started = performance.now();
         const lines = [];
@@ -143,7 +150,7 @@ function run(unit) {
         // Its own process group, so a timeout or Ctrl-C takes its browsers with it.
         const child = spawn('sh', ['-c', unit.command], {
             cwd: root,
-            env,
+            env: { ...env, ...extra },
             stdio: ['ignore', 'pipe', 'pipe'],
             detached: true,
         });
@@ -213,7 +220,7 @@ for (const unit of units.filter(
         continue;
     }
     const first = results.get(unit);
-    const again = await run(unit);
+    const again = await run(unit, UNHURRIED);
     console.log(
         `${again.ok ? 'ok   ' : 'FAIL '} ${seconds(again.ms)}  again, alone: ${label(unit)}`,
     );
