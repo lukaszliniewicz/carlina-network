@@ -100,9 +100,9 @@ PHP_IMAGES = {
     "8.3": "wordpress:7.2-php8.3-apache",
 }
 # Binary that shows an apt package from the workflow is installed here.
-PACKAGE_TOOLS = {"gettext": "msgfmt"}
+PACKAGE_TOOLS = {"gettext": "msgfmt", "webp": "cwebp"}
 # The same for a package that is a Python module.
-PACKAGE_MODULES = {"python3-lxml": "lxml"}
+PACKAGE_MODULES = {"python3-lxml": "lxml", "python3-yaml": "yaml"}
 MATRIX_EXPRESSION = re.compile(r"\$\{\{\s*matrix\.([\w-]+)\s*\}\}")
 # The `if:` forms understood here: run although an earlier step failed, and
 # optionally only when the named steps passed.

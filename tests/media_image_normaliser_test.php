@@ -42,11 +42,11 @@ function wp_delete_file( $file ): void {
 
 require_once dirname( __DIR__ ) . '/wp-content/plugins/iarf-network/inc/services/class-media-image-normaliser.php';
 
-const NORMALISER_SRGB = '/usr/share/color/icc/colord/sRGB.icc';
-
-/** The profile that goes into the pictures: a real sRGB one where the system has it, else a stand-in blob. */
+/** The smallest colour profile that the picture libraries accept: a header and no entries. */
 function normaliser_icc(): string {
-	return is_file( NORMALISER_SRGB ) ? (string) file_get_contents( NORMALISER_SRGB ) : str_repeat( "\x5A", 3000 );
+	$head = "TEST\2\x10\0\0mntrRGB XYZ " . pack( 'n6', 2026, 1, 1, 0, 0, 0 ) . 'acsp' . str_repeat( "\0", 28 )
+		. pack( 'N3', 0xF6D6, 0x10000, 0xD32D ) . str_repeat( "\0", 48 );
+	return pack( 'N', 4 + strlen( $head ) + 4 ) . $head . pack( 'N', 0 );
 }
 
 /** A 40 by 20 picture: red top left, green top right, blue bottom left, white bottom right. */
@@ -263,6 +263,9 @@ foreach ( $engines as $engine ) {
 		normaliser_assert( normaliser_has( $out['bytes'], 'iCCP' ), "A turned PNG lost its colour profile with $engine." );
 		normaliser_assert( normaliser_quadrants( $out['bytes'] ) === [ 'blue', 'red', 'white', 'green' ], "A PNG turned by $engine is not upright." );
 	}
+	// A damaged colour profile does not stand in the way of the turn.
+	$out = normaliser_run( $dir, 'damaged-profile-png-' . $engine, normaliser_camera_png( normaliser_gd_quadrants(), 6, 'no profile' ), $engine );
+	normaliser_assert( is_array( $out ) && normaliser_quadrants( $out['bytes'] ) === [ 'blue', 'red', 'white', 'green' ], "A PNG with a damaged colour profile was not turned by $engine." );
 
 	// Turned still WebP: the EXIF chunk goes, the profile stays, the size is turned.
 	$webp = normaliser_camera_webp( normaliser_gd_quadrants(), 6, $icc );

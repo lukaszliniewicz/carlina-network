@@ -12,6 +12,7 @@ You need:
   PHP 8.5 and a syntax check on PHP 8.3.
 - Node 24. The frontend pins 24.18.0 in `frontend/.nvmrc`, and the workflow pins npm 11.16.0.
 - GNU gettext (`msgfmt`) for the translation steps, and `unzip`, which the archive check (`npm run check:artifact`) uses.
+- `cwebp` for the picture tests, and Python 3 with `lxml` and `PyYAML` for the Python tests.
 
 Install the locked dependencies once. The folders `node_modules` and `vendor` are not part of the repository.
 
