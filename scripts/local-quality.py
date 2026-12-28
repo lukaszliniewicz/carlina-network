@@ -56,6 +56,7 @@ import contextlib
 import fcntl
 import functools
 import hashlib
+import importlib.util
 import itertools
 import json
 import os
@@ -100,6 +101,8 @@ PHP_IMAGES = {
 }
 # Binary that shows an apt package from the workflow is installed here.
 PACKAGE_TOOLS = {"gettext": "msgfmt"}
+# The same for a package that is a Python module.
+PACKAGE_MODULES = {"python3-lxml": "lxml"}
 MATRIX_EXPRESSION = re.compile(r"\$\{\{\s*matrix\.([\w-]+)\s*\}\}")
 # The `if:` forms understood here: run although an earlier step failed, and
 # optionally only when the named steps passed.
@@ -462,7 +465,15 @@ def translate(script: str, env: dict[str, str]) -> tuple[str | None, str | None]
             for word in line.split(" install ", 1)[1].split()
             if not word.startswith("-")
         ]
-        missing = [p for p in packages if not shutil.which(PACKAGE_TOOLS.get(p, p))]
+        missing = [
+            p
+            for p in packages
+            if not (
+                importlib.util.find_spec(PACKAGE_MODULES[p])
+                if p in PACKAGE_MODULES
+                else shutil.which(PACKAGE_TOOLS.get(p, p))
+            )
+        ]
         if missing:
             raise StepError(f"install with the system package manager: {missing}")
         return None, f"installed: {', '.join(packages)}"

@@ -68,6 +68,8 @@ final class Share_Test_DB {
 	private SQLite3 $db;
 	public function __construct() {
 		$this->db = new SQLite3( ':memory:' );
+		// SQLite knows IF() since 3.48, MySQL always did.
+		$this->db->createFunction( 'IF', static fn( $condition, $then, $else ) => $condition ? $then : $else, 3 );
 		$this->db->enableExceptions( true );
 		foreach ( array(
 			'CREATE TABLE wp_iarf_lms_share_links (id INTEGER PRIMARY KEY, course_id INT, syllabus_id INT DEFAULT 0, selector TEXT UNIQUE, include_live INT DEFAULT 0, note TEXT DEFAULT "", created_by INT, created_at TEXT, expires_at TEXT, revoked_at TEXT, revoked_by INT DEFAULT 0, open_count INT DEFAULT 0, last_opened_at TEXT)',

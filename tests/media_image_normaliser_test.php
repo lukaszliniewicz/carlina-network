@@ -333,17 +333,13 @@ if ( in_array( 'imagick', $engines, true ) ) {
 
 // An animated PNG keeps its animation chunks as they are.
 if ( in_array( 'imagick', $engines, true ) ) {
-	$frames = new Imagick();
-	foreach ( [ 'red', 'blue' ] as $colour ) {
-		$frame = new Imagick();
-		$frame->newImage( 40, 20, new ImagickPixel( $colour ) );
-		$frame->setImageDelay( 10 );
-		$frame->setImageFormat( 'APNG' );
-		$frames->addImage( $frame );
-	}
-	$apng = $frames->getImagesBlob();
-	$frames->clear();
-	$frames->destroy();
+	// Put together here, because ImageMagick needs ffmpeg to write one.
+	$chunk = static fn( string $type, string $data ): string => pack( 'N', strlen( $data ) ) . $type . $data . pack( 'N', crc32( $type . $data ) );
+	$control = static fn( int $number ): string => $chunk( 'fcTL', pack( 'N5n2C2', $number, 40, 20, 0, 0, 10, 100, 0, 0 ) );
+	$pixels = static fn( string $colour ): string => (string) gzcompress( str_repeat( "\0" . str_repeat( $colour, 40 ), 20 ) );
+	$apng = "\x89PNG\r\n\x1a\n" . $chunk( 'IHDR', pack( 'N2C5', 40, 20, 8, 2, 0, 0, 0 ) ) . $chunk( 'acTL', pack( 'N2', 2, 0 ) )
+		. $control( 0 ) . $chunk( 'IDAT', $pixels( "\xff\0\0" ) )
+		. $control( 1 ) . $chunk( 'fdAT', pack( 'N', 2 ) . $pixels( "\0\0\xff" ) ) . $chunk( 'IEND', '' );
 	$out = normaliser_run( $dir, 'apng-upright', $apng, 'auto' );
 	normaliser_assert( is_array( $out ) && normaliser_has( $out['bytes'], 'acTL' ) && normaliser_has( $out['bytes'], 'fcTL' ), 'An upright APNG lost its animation.' );
 }
