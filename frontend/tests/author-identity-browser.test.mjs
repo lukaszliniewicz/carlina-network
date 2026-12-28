@@ -168,9 +168,9 @@ test('canonical author 182 is selectable without materialising another identity'
     const { page, errors } = await open();
     try {
         await page.getByRole('button', { name: /Ben Example/ }).click();
-        const selected = JSON.parse(
-            await page.getByLabel('Selected contributor data').textContent(),
-        );
+        const data = page.getByLabel('Selected contributor data');
+        await data.filter({ hasText: 'Ben Example' }).waitFor({ state: 'attached' });
+        const selected = JSON.parse(await data.textContent());
         assert.equal(selected[0].library_author_id, 182);
         assert.equal(selected[0].network_user_id, 828);
         assert.equal(selected[0].grant_access, false);

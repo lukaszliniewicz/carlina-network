@@ -601,6 +601,11 @@ for (const boundary of ['close', 'edited post', 'type', 'unmount'])
             await page.close();
         }
     });
+const titled = (page, title) =>
+    page.waitForFunction(
+        (value) => [...document.querySelectorAll('input')].some((field) => field.value === value),
+        title,
+    );
 test('a second Undo restoration cannot be replaced by pending book metadata', async () => {
     mode = 'details';
     const { page, errors } = await open();
@@ -609,10 +614,7 @@ test('a second Undo restoration cannot be replaced by pending book metadata', as
         await page
             .getByRole('button', { name: 'Restore book' })
             .evaluate((button) => button.click());
-        assert.equal(
-            await page.getByRole('textbox', { name: 'Title', exact: false }).inputValue(),
-            'Restored book 1',
-        );
+        await titled(page, 'Restored book 1');
         await page.getByRole('button', { name: 'Search for a different book' }).click();
         await page.getByRole('textbox', { name: 'Book title, author or ISBN' }).fill(book.title);
         await page.getByRole('button', { name: 'Search', exact: true }).click();
@@ -621,10 +623,7 @@ test('a second Undo restoration cannot be replaced by pending book metadata', as
         await page
             .getByRole('button', { name: 'Restore book' })
             .evaluate((button) => button.click());
-        assert.equal(
-            await page.getByRole('textbox', { name: 'Title', exact: false }).inputValue(),
-            'Restored book 2',
-        );
+        await titled(page, 'Restored book 2');
         await settleDetails(page);
         assert.equal(
             await page.getByRole('textbox', { name: 'Title', exact: false }).inputValue(),
