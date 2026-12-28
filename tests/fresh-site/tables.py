@@ -31,7 +31,9 @@ FUNCTION_RE = re.compile(r"\bfunction\s+(\w+)\s*\(")
 INTERPOLATION_RE = re.compile(r"\{\$([^}]*)\}|\$(\w+)")
 CAST_RE = re.compile(r"^\(\s*(?:string|int|integer|float|bool)\s*\)\s*")
 CALL_PATTERN = r"(?:(?:self|static)::|\$this->)?(\w+)\s*\((.*)\)"
-MAX_DEPTH = 16
+MAX_DEPTH = 32
+# A comment that begins its line. An apostrophe in one would pass for a quote.
+COMMENT_RE = re.compile(r"^[ \t]*(?://[^\n]*|#(?!\[)[^\n]*|/\*.*?\*/)", re.M | re.S)
 PREFIX_ATOMS = {"$wpdb->prefix", "$wpdb->base_prefix", "$wpdb->get_blog_prefix()"}
 
 # Names made at run time rather than by the install. A site listed here is excluded
@@ -218,10 +220,16 @@ class Bound:
     scope: Scope
 
 
+def _blank(match: re.Match[str]) -> str:
+    """The same length and lines, so that positions and line numbers stay right."""
+    return re.sub(r"[^\n]", " ", match[0])
+
+
 class Index:
     def __init__(self, files: dict[str, str]) -> None:
         self.sources: dict[str, Source] = {
-            path: Source(path, text) for path, text in files.items()
+            path: Source(path, COMMENT_RE.sub(_blank, text))
+            for path, text in files.items()
         }
         self.by_name: dict[str, list[Func]] = {}
         for source in self.sources.values():
@@ -269,6 +277,9 @@ def _values(index: Index, expr: str, scope: Scope, depth: int) -> list[str]:
         return _values(index, branch, scope, depth + 1)
     if expr[0] == "(" and _close(expr, 0) == len(expr) - 1:
         return _values(index, expr[1:-1], scope, depth + 1)
+    fallback = re.fullmatch(r"(\$[\w>-]+)\s*\?\?\s*'[^']*'", expr)
+    if fallback:
+        return _values(index, fallback.group(1), scope, depth + 1)
     parts = split_top(expr, ".")
     if len(parts) == 1:
         return _atom(index, expr, scope, depth + 1)
@@ -285,6 +296,8 @@ def _atom(index: Index, atom: str, scope: Scope, depth: int) -> list[str]:
     if depth > MAX_DEPTH:
         return []
     atom = CAST_RE.sub("", atom.strip())
+    if atom.startswith("(") and _close(atom, 0) == len(atom) - 1:
+        return _values(index, atom, scope, depth + 1)
     if atom in PREFIX_ATOMS or re.fullmatch(r"\$\w+->(?:base_)?prefix", atom):
         return [PREFIX]
     if len(atom) >= 2 and atom[0] == atom[-1] == "'":
@@ -296,13 +309,16 @@ def _atom(index: Index, atom: str, scope: Scope, depth: int) -> list[str]:
     match = re.fullmatch(r"(.+)\[\s*'([^']*)'\s*\]", atom, re.S)
     if match:
         return _subscript(index, match.group(1).strip(), match.group(2), scope, depth)
-    match = re.fullmatch(
-        r"(?:self|static)::(\w+)\s*\((.*)\)", atom, re.S
-    ) or re.fullmatch(r"\$this->(\w+)\s*\((.*)\)", atom, re.S)
-    if match is None:
-        match = re.fullmatch(r"(\w+)\s*\((.*)\)", atom, re.S)
+    match = re.fullmatch(r"((?:self|static)::\w+|\$\w+)\[\s*(\$\w+)\s*\]", atom)
     if match:
-        return _call(index, match.group(1), match.group(2), scope, depth)
+        found: list[str] = []
+        for key in _values(index, match.group(2), scope, depth + 1):
+            found.extend(_subscript(index, match.group(1), key, scope, depth))
+        return found
+    match = re.fullmatch(CALL_PATTERN, atom, re.S)
+    if match:
+        own = not atom.startswith(match.group(1))
+        return _call(index, match.group(1), match.group(2), scope, depth, own)
     return []
 
 
@@ -429,6 +445,8 @@ def _array_literal(
         return None
     if expr.startswith("[") and _close(expr, 0) == len(expr) - 1:
         return expr, scope
+    if re.match(r"array\s*\(", expr) and expr.endswith(")"):
+        return f"[{expr[expr.index('(') + 1 : -1]}]", scope
     if re.fullmatch(r"\$\w+", expr):
         text = scope.source.text
         start = scope.func.body_start if scope.func else 0
@@ -445,7 +463,10 @@ def _array_literal(
         )
     match = re.fullmatch(r"(?:self|static)::([A-Z_][A-Z0-9_]*)", expr)
     if match:
-        for source in index.sources.values():
+        own_first = sorted(
+            index.sources.values(), key=lambda source: source is not scope.source
+        )
+        for source in own_first:
             const = re.search(rf"\bconst\s+{match.group(1)}\s*=\s*", source.text)
             if const:
                 value = source.text[
@@ -457,7 +478,8 @@ def _array_literal(
         return None
     match = re.fullmatch(CALL_PATTERN, expr, re.S)
     if match:
-        for fn in _candidates(index, match.group(1), scope):
+        own = not expr.startswith(match.group(1))
+        for fn in _candidates(index, match.group(1), scope, own):
             source = index.sources[fn.file]
             for ret in re.finditer(
                 r"\breturn\s+", source.text[fn.body_start : fn.body_end]
@@ -496,19 +518,39 @@ def _items(index: Index, expr: str, scope: Scope, depth: int) -> list[str]:
     if not found:
         return []
     out: list[str] = []
+    if re.fullmatch(r"\$\w+", expr):
+        # Items added one by one, as in $missing[] = $name.
+        start = scope.func.body_start if scope.func else 0
+        text = scope.source.text
+        for match in re.finditer(
+            rf"{re.escape(expr)}\[\s*\]\s*=(?!=)", text[: scope.pos]
+        ):
+            if match.start() >= start:
+                value = text[match.end() : _scan(text, match.end(), ";")]
+                added = index.scope_at(scope.source, match.start())
+                out.extend(_values(index, value, added, depth + 1))
     for _key, value in _entries(found[0]):
         out.extend(_values(index, value, found[1], depth + 1))
     return out
 
 
-def _candidates(index: Index, name: str, scope: Scope) -> list[Func]:
+def _candidates(index: Index, name: str, scope: Scope, own: bool) -> list[Func]:
+    """Functions of that name, the file's own first.
+
+    A call through self, static or $this means the class's own function where it has
+    one: another class's function of the same name would give a wrong table.
+    """
     found = index.by_name.get(name, [])
+    if own and any(fn.file == scope.source.path for fn in found):
+        return [fn for fn in found if fn.file == scope.source.path]
     return sorted(found, key=lambda fn: fn.file != scope.source.path)
 
 
-def _call(index: Index, name: str, args: str, scope: Scope, depth: int) -> list[str]:
+def _call(
+    index: Index, name: str, args: str, scope: Scope, depth: int, own: bool
+) -> list[str]:
     arg_exprs = [a for a in split_top(args, ",") if a]
-    for fn in _candidates(index, name, scope):
+    for fn in _candidates(index, name, scope, own):
         source = index.sources[fn.file]
         bind: dict[str, object] = {}
         for position, param in enumerate(fn.params):
@@ -616,7 +658,8 @@ def package_sources(package: Path) -> dict[str, str]:
     """PHP files of the plugin in the package, without tests and vendored code."""
     files: dict[str, str] = {}
     with zipfile.ZipFile(package) as archive:
-        for name in archive.namelist():
+        # Sorted: the order in the archive depends on the system that packed it.
+        for name in sorted(archive.namelist()):
             # Current packages hold the plugin in a folder; older ones at the root.
             plugin_name = name.removeprefix("iarf-network/")
             if not plugin_name.endswith(".php") or any(
