@@ -2052,6 +2052,7 @@ jobs:
         run: |
           python3 tests/mailbox_worker_test.py
           python3 tests/phase2_email_reply_address_worker_test.py
+          python3 tests/fresh_site_tables_test.py
           python3 tests/local_quality_test.py
 
   php-floor:
