@@ -63,7 +63,7 @@ final class IARF_Profile_Cover_Image {
 	}
 
 	/**
-	 * @return array<string, array{path:string, width:int, height:int, bytes:int}>|WP_Error
+	 * @return array<int, array{path:string, width:int, height:int, bytes:int}>|WP_Error
 	 */
 	public static function build( string $path, string $directory ): array|WP_Error {
 		$checked = self::inspect( $path );

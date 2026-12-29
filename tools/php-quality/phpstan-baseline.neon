@@ -3,18 +3,6 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Parameter \#1 \$query of method WP_HTML_Tag_Processor\:\:next_tag\(\) expects array\{tag_name\?\: string\|null, match_offset\?\: int\|null, class_name\?\: string\|null, tag_closers\?\: string\|null\}\|null, ''SCRIPT'' given\.$#'
-			identifier: argument.type
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/iarf-network.php
-
-		-
-			message: '#^Parameter \#1 \$text of function esc_attr expects string, int\<1, max\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/iarf-network.php
-
-		-
 			message: '#^Parameter \#2 \$callback of function array_filter expects \(callable\(string\)\: bool\)\|null, ''strlen'' given\.$#'
 			identifier: argument.type
 			count: 2
@@ -47,12 +35,6 @@ parameters:
 		-
 			message: '#^Offset 1 on array\{0\: int\<0, max\>, 1\: int\<0, max\>, 2\: int, 3\: string, mime\: string, channels\?\: int, bits\?\: int\} on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/activity-uploads.php
-
-		-
-			message: '#^Parameter \#1 \$query of method WP_HTML_Tag_Processor\:\:next_tag\(\) expects array\{tag_name\?\: string\|null, match_offset\?\: int\|null, class_name\?\: string\|null, tag_closers\?\: string\|null\}\|null, ''IMG'' given\.$#'
-			identifier: argument.type
 			count: 1
 			path: ../../wp-content/plugins/iarf-network/inc/activity-uploads.php
 
@@ -96,18 +78,6 @@ parameters:
 			message: '#^Strict comparison using \!\=\= between '''' and '''' will always evaluate to false\.$#'
 			identifier: notIdentical.alwaysFalse
 			count: 2
-			path: ../../wp-content/plugins/iarf-network/inc/audience/class-audience-schema-verifier.php
-
-		-
-			message: '#^Strict comparison using \!\=\= between '''' and '''' will always evaluate to false\.$#'
-			identifier: notIdentical.alwaysFalse
-			count: 2
-			path: ../../wp-content/plugins/iarf-network/inc/audience/class-audience-schema.php
-
-		-
-			message: '#^Strict comparison using \=\=\= between '''' and '''' will always evaluate to true\.$#'
-			identifier: identical.alwaysTrue
-			count: 1
 			path: ../../wp-content/plugins/iarf-network/inc/audience/class-audience-schema.php
 
 		-
@@ -273,12 +243,6 @@ parameters:
 			path: ../../wp-content/plugins/iarf-network/inc/lms/class-lms-authoring-schema-migration-command.php
 
 		-
-			message: '#^Parameter \#1 \$array \(array\{\}\|array\{''learning migration…''\}\|array\{0\: ''state migration…'', 1\?\: ''learning migration…''\}\|list\{0\: ''cover position…'', 1\?\: ''cover position…''\|''document_options…''\|''iarf_lms…''\|''learning migration…''\|''state migration…''\|''subtitle drafts…'', 2\?\: ''document_options…''\|''iarf_lms…''\|''learning migration…''\|''state migration…''\|''subtitle drafts…'', 3\?\: ''learning migration…''\|''state migration…''\|''subtitle drafts…'', 4\?\: ''learning migration…''\|''state migration…''\|''subtitle drafts…'', 5\?\: ''learning migration…''\|''state migration…'', 6\?\: ''learning migration…''\}\|list\{0\: ''cover position…'', 1\?\: ''document_options…''\|''iarf_lms…''\|''learning migration…''\|''state migration…''\|''subtitle drafts…'', 2\?\: ''learning migration…''\|''state migration…''\|''subtitle drafts…'', 3\?\: ''learning migration…''\|''state migration…''\|''subtitle drafts…'', 4\?\: ''learning migration…''\|''state migration…'', 5\?\: ''learning migration…''\}\|list\{0\: ''document_options…''\|''iarf_lms…'', 1\?\: ''learning migration…''\|''state migration…''\|''subtitle drafts…'', 2\?\: ''learning migration…''\|''state migration…''\|''subtitle drafts…'', 3\?\: ''learning migration…''\|''state migration…'', 4\?\: ''learning migration…''\}\|list\{0\: ''subtitle drafts…'', 1\?\: ''learning migration…''\|''state migration…'', 2\?\: ''learning migration…''\}\|list\{0\: ''subtitle drafts…'', 1\?\: ''learning migration…''\|''state migration…''\|''subtitle drafts…'', 2\?\: ''learning migration…''\|''state migration…'', 3\?\: ''learning migration…''\}\) of array_values is already a list, call has no effect\.$#'
-			identifier: arrayValues.list
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/lms/class-lms-authoring-schema-migration-command.php
-
-		-
 			message: '#^Parameter \#1 \$array \(list\) of array_values is already a list, call has no effect\.$#'
 			identifier: arrayValues.list
 			count: 3
@@ -287,12 +251,6 @@ parameters:
 		-
 			message: '#^Call to function method_exists\(\) with ''IARF_LMS_DB…'' and ''db_version'' will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/lms/class-lms-document-resources-migration-command.php
-
-		-
-			message: '#^Parameter \#1 \$array \(array\{\}\|array\{''learning migration…''\}\|array\{0\: ''state migration…'', 1\?\: ''learning migration…''\}\|list\{0\: ''cover position…'', 1\?\: ''cover position…''\|''learning migration…''\|''state migration…''\|''subtitle drafts…'', 2\?\: ''learning migration…''\|''state migration…''\|''subtitle drafts…'', 3\?\: ''learning migration…''\|''state migration…''\|''subtitle drafts…'', 4\?\: ''learning migration…''\|''state migration…'', 5\?\: ''learning migration…''\}\|list\{0\: ''cover position…'', 1\?\: ''learning migration…''\|''state migration…''\|''subtitle drafts…'', 2\?\: ''learning migration…''\|''state migration…''\|''subtitle drafts…'', 3\?\: ''learning migration…''\|''state migration…'', 4\?\: ''learning migration…''\}\|list\{0\: ''subtitle drafts…'', 1\?\: ''learning migration…''\|''state migration…'', 2\?\: ''learning migration…''\}\|list\{0\: ''subtitle drafts…'', 1\?\: ''learning migration…''\|''state migration…''\|''subtitle drafts…'', 2\?\: ''learning migration…''\|''state migration…'', 3\?\: ''learning migration…''\}\) of array_values is already a list, call has no effect\.$#'
-			identifier: arrayValues.list
 			count: 1
 			path: ../../wp-content/plugins/iarf-network/inc/lms/class-lms-document-resources-migration-command.php
 
@@ -333,36 +291,6 @@ parameters:
 			path: ../../wp-content/plugins/iarf-network/inc/lms/class-lms-migration-command.php
 
 		-
-			message: '#^Offset ''course_id'' on array\{course_id\: int, revision_id\: int, version_id\: 0, reason\: ''missing_library…''\|''ready_track_without…'', source\: array\<mixed\>\}\|array\{course_id\: int, revision_id\: int, version_id\: int\<1, max\>, reason\: '''', source\: array\<mixed\>\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/lms/class-lms-migration-command.php
-
-		-
-			message: '#^Offset ''reason'' on array\{course_id\: int, revision_id\: int, version_id\: 0, reason\: ''missing_library…''\|''ready_track_without…'', source\: array\<mixed\>\}\|array\{course_id\: int, revision_id\: int, version_id\: int\<1, max\>, reason\: '''', source\: array\<mixed\>\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/lms/class-lms-migration-command.php
-
-		-
-			message: '#^Offset ''revision_id'' on array\{course_id\: int, revision_id\: int, version_id\: 0, reason\: ''missing_library…''\|''ready_track_without…'', source\: array\<mixed\>\}\|array\{course_id\: int, revision_id\: int, version_id\: int\<1, max\>, reason\: '''', source\: array\<mixed\>\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/lms/class-lms-migration-command.php
-
-		-
-			message: '#^Offset ''source'' on array\{course_id\: int, revision_id\: int, version_id\: 0, reason\: ''missing_library…''\|''ready_track_without…'', source\: array\<mixed\>\}\|array\{course_id\: int, revision_id\: int, version_id\: int\<1, max\>, reason\: '''', source\: array\<mixed\>\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/lms/class-lms-migration-command.php
-
-		-
-			message: '#^Offset ''version_id'' on array\{course_id\: int, revision_id\: int, version_id\: 0, reason\: ''missing_library…''\|''ready_track_without…'', source\: array\<mixed\>\}\|array\{course_id\: int, revision_id\: int, version_id\: int\<1, max\>, reason\: '''', source\: array\<mixed\>\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 2
-			path: ../../wp-content/plugins/iarf-network/inc/lms/class-lms-migration-command.php
-
-		-
 			message: '#^Parameter \#1 \$array \(list\<int\<1, max\>\>\) to function array_filter does not contain falsy values, the array will always stay the same\.$#'
 			identifier: arrayFilter.same
 			count: 1
@@ -371,62 +299,14 @@ parameters:
 		-
 			message: '#^Strict comparison using \!\=\= between '''' and '''' will always evaluate to false\.$#'
 			identifier: notIdentical.alwaysFalse
-			count: 2
+			count: 1
 			path: ../../wp-content/plugins/iarf-network/inc/lms/class-lms-migration-command.php
-
-		-
-			message: '#^Strict comparison using \!\=\= between '''' and '''' will always evaluate to false\.$#'
-			identifier: notIdentical.alwaysFalse
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/lms/class-lms-pandrator-schema-command.php
-
-		-
-			message: '#^Strict comparison using \=\=\= between '''' and '''' will always evaluate to true\.$#'
-			identifier: identical.alwaysTrue
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/lms/class-lms-pandrator-schema-command.php
-
-		-
-			message: '#^Left side of \|\| is always false\.$#'
-			identifier: booleanOr.leftAlwaysFalse
-			count: 7
-			path: ../../wp-content/plugins/iarf-network/inc/lms/class-lms-recording-plan-command.php
-
-		-
-			message: '#^Right side of \|\| is always false\.$#'
-			identifier: booleanOr.rightAlwaysFalse
-			count: 2
-			path: ../../wp-content/plugins/iarf-network/inc/lms/class-lms-recording-plan-command.php
 
 		-
 			message: '#^Left side of && is always true\.$#'
 			identifier: booleanAnd.leftAlwaysTrue
 			count: 2
 			path: ../../wp-content/plugins/iarf-network/inc/lms/class-lms-session-layout-command.php
-
-		-
-			message: '#^Strict comparison using \!\=\= between '''' and '''' will always evaluate to false\.$#'
-			identifier: notIdentical.alwaysFalse
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/lms/class-lms-share-link-schema-command.php
-
-		-
-			message: '#^Strict comparison using \!\=\= between '''' and '''' will always evaluate to false\.$#'
-			identifier: notIdentical.alwaysFalse
-			count: 2
-			path: ../../wp-content/plugins/iarf-network/inc/lms/class-lms-translation-access-command.php
-
-		-
-			message: '#^Strict comparison using \=\=\= between '''' and '''' will always evaluate to true\.$#'
-			identifier: identical.alwaysTrue
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/lms/class-lms-translation-access-command.php
-
-		-
-			message: '#^Ternary operator condition is always false\.$#'
-			identifier: ternary.alwaysFalse
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/lms/class-lms-translation-access-command.php
 
 		-
 			message: '#^Method IARF_LMS_DB_Installer\:\:check_version\(\) should return WP_Error\|true\|null but empty return statement found\.$#'
@@ -451,18 +331,6 @@ parameters:
 			identifier: return.type
 			count: 1
 			path: ../../wp-content/plugins/iarf-network/inc/lms/learning/class-learning-repository.php
-
-		-
-			message: '#^Call to function is_string\(\) with '''' will always evaluate to true\.$#'
-			identifier: function.alreadyNarrowedType
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/lms/services/class-contributor-service.php
-
-		-
-			message: '#^Strict comparison using \!\=\= between '''' and '''' will always evaluate to false\.$#'
-			identifier: notIdentical.alwaysFalse
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/lms/services/class-contributor-service.php
 
 		-
 			message: '#^Call to function is_wp_error\(\) with WP_Error will always evaluate to true\.$#'
@@ -497,24 +365,6 @@ parameters:
 		-
 			message: '#^Method IARF_Course_Service\:\:course_image_identity\(\) is unused\.$#'
 			identifier: method.unused
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/lms/services/class-course-service.php
-
-		-
-			message: '#^Negated boolean expression is always true\.$#'
-			identifier: booleanNot.alwaysTrue
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/lms/services/class-course-service.php
-
-		-
-			message: '#^Right side of \|\| is always false\.$#'
-			identifier: booleanOr.rightAlwaysFalse
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/lms/services/class-course-service.php
-
-		-
-			message: '#^Strict comparison using \!\=\= between '''' and '''' will always evaluate to false\.$#'
-			identifier: notIdentical.alwaysFalse
 			count: 1
 			path: ../../wp-content/plugins/iarf-network/inc/lms/services/class-course-service.php
 
@@ -597,12 +447,6 @@ parameters:
 			path: ../../wp-content/plugins/iarf-network/inc/lms/services/class-document-resource-resolver.php
 
 		-
-			message: '#^Strict comparison using \!\=\= between '''' and '''' will always evaluate to false\.$#'
-			identifier: notIdentical.alwaysFalse
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/lms/services/class-document-resource-resolver.php
-
-		-
 			message: '#^Call to function is_callable\(\) with array\{Free_Library_Version_TOC_Service, ''source_fingerprint''\} will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 1
@@ -617,12 +461,6 @@ parameters:
 		-
 			message: '#^Call to an undefined method Free_Library_Database\:\:ensure_author_role_index\(\)\.$#'
 			identifier: method.notFound
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/lms/services/class-library-sync-service.php
-
-		-
-			message: '#^Strict comparison using \!\=\= between '''' and '''' will always evaluate to false\.$#'
-			identifier: notIdentical.alwaysFalse
 			count: 1
 			path: ../../wp-content/plugins/iarf-network/inc/lms/services/class-library-sync-service.php
 
@@ -651,20 +489,8 @@ parameters:
 			path: ../../wp-content/plugins/iarf-network/inc/lms/services/class-page-translation-service.php
 
 		-
-			message: '#^Strict comparison using \!\=\= between '''' and '''' will always evaluate to false\.$#'
-			identifier: notIdentical.alwaysFalse
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/lms/services/class-page-translation-service.php
-
-		-
 			message: '#^Call to function method_exists\(\) with ''IARF_LMS…'' and ''normalize_language'' will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/lms/services/class-pandrator-binding-service.php
-
-		-
-			message: '#^Strict comparison using \!\=\= between '''' and '''' will always evaluate to false\.$#'
-			identifier: notIdentical.alwaysFalse
 			count: 1
 			path: ../../wp-content/plugins/iarf-network/inc/lms/services/class-pandrator-binding-service.php
 
@@ -761,13 +587,7 @@ parameters:
 		-
 			message: '#^Strict comparison using \!\=\= between '''' and '''' will always evaluate to false\.$#'
 			identifier: notIdentical.alwaysFalse
-			count: 5
-			path: ../../wp-content/plugins/iarf-network/inc/lms/services/class-share-link-schema.php
-
-		-
-			message: '#^Strict comparison using \=\=\= between '''' and '''' will always evaluate to true\.$#'
-			identifier: identical.alwaysTrue
-			count: 1
+			count: 2
 			path: ../../wp-content/plugins/iarf-network/inc/lms/services/class-share-link-schema.php
 
 		-
@@ -909,12 +729,6 @@ parameters:
 			path: ../../wp-content/plugins/iarf-network/inc/localization/class-pandrator-subtitle-service.php
 
 		-
-			message: '#^Strict comparison using \!\=\= between '''' and '''' will always evaluate to false\.$#'
-			identifier: notIdentical.alwaysFalse
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/localization/class-pandrator-subtitle-store.php
-
-		-
 			message: '#^Strict comparison using \!\=\= between null and mixed will always evaluate to true\.$#'
 			identifier: notIdentical.alwaysTrue
 			count: 4
@@ -966,12 +780,6 @@ parameters:
 			message: '#^Property WP_Post\:\:\$post_author \(string\) on left side of \?\? is not nullable\.$#'
 			identifier: nullCoalesce.property
 			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/modules/events/calendar/includes/class-iarf-cal-database.php
-
-		-
-			message: '#^Strict comparison using \!\=\= between '''' and '''' will always evaluate to false\.$#'
-			identifier: notIdentical.alwaysFalse
-			count: 8
 			path: ../../wp-content/plugins/iarf-network/inc/modules/events/calendar/includes/class-iarf-cal-database.php
 
 		-
@@ -1032,12 +840,6 @@ parameters:
 			message: '#^Parameter \#3 \$args of function wp_schedule_single_event expects list\<mixed\>, array\{event_id\: mixed\} given\.$#'
 			identifier: argument.type
 			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/modules/events/calendar/includes/rest-api/class-iarf-cal-rest-events-controller.php
-
-		-
-			message: '#^Strict comparison using \!\=\= between '''' and '''' will always evaluate to false\.$#'
-			identifier: notIdentical.alwaysFalse
-			count: 3
 			path: ../../wp-content/plugins/iarf-network/inc/modules/events/calendar/includes/rest-api/class-iarf-cal-rest-events-controller.php
 
 		-
@@ -1155,20 +957,8 @@ parameters:
 			path: ../../wp-content/plugins/iarf-network/inc/notifications/delivery.php
 
 		-
-			message: '#^Strict comparison using \!\=\= between '''' and '''' will always evaluate to false\.$#'
-			identifier: notIdentical.alwaysFalse
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/notifications/delivery.php
-
-		-
 			message: '#^Strict comparison using \!\=\= between null and mixed will always evaluate to true\.$#'
 			identifier: notIdentical.alwaysTrue
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/notifications/delivery.php
-
-		-
-			message: '#^Strict comparison using \=\=\= between '''' and '''' will always evaluate to true\.$#'
-			identifier: identical.alwaysTrue
 			count: 1
 			path: ../../wp-content/plugins/iarf-network/inc/notifications/delivery.php
 
@@ -1187,7 +977,7 @@ parameters:
 		-
 			message: '#^If condition is always false\.$#'
 			identifier: if.alwaysFalse
-			count: 12
+			count: 11
 			path: ../../wp-content/plugins/iarf-network/inc/notifications/digests.php
 
 		-
@@ -1245,12 +1035,6 @@ parameters:
 			path: ../../wp-content/plugins/iarf-network/inc/notifications/email/class-email-member-subscription-service.php
 
 		-
-			message: '#^Offset ''database_available'' on array\{version\: ''1\.0\.0'', option_version\: string, database_available\: true, schema_ready\: false, tables\: array\<array\{exists\: bool, columns\: list\<mixed\>, indexes\: array\<non\-empty\-string, array\{unique\: bool\}\>, required_columns\: list, required_indexes\: list, required_unique_indexes\: list, ready\: bool\}\>, query_error\: bool\} in empty\(\) always exists and is not falsy\.$#'
-			identifier: empty.offset
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/notifications/email/class-email-schema.php
-
-		-
 			message: '#^Call to function method_exists\(\) with ''IARF_Email_Brand'' and ''preference_center…'' will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 1
@@ -1267,12 +1051,6 @@ parameters:
 			identifier: function.alreadyNarrowedType
 			count: 1
 			path: ../../wp-content/plugins/iarf-network/inc/notifications/email/class-email-unsubscribe-controller.php
-
-		-
-			message: '#^Offset 1 on list\{0\: non\-falsy\-string, 1\: string, 2\?\: string, 3\?\: non\-empty\-string\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/notifications/email/class-outbound-email.php
 
 		-
 			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
@@ -1401,38 +1179,14 @@ parameters:
 			path: ../../wp-content/plugins/iarf-network/inc/notifications/roster-reminders.php
 
 		-
-			message: '#^Strict comparison using \!\=\= between '''' and '''' will always evaluate to false\.$#'
-			identifier: notIdentical.alwaysFalse
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/privacy/class-personal-data-lifecycle.php
-
-		-
 			message: '#^Left side of \|\| is always false\.$#'
 			identifier: booleanOr.leftAlwaysFalse
 			count: 1
 			path: ../../wp-content/plugins/iarf-network/inc/privacy/class-personal-data-register.php
 
 		-
-			message: '#^Strict comparison using \!\=\= between '''' and '''' will always evaluate to false\.$#'
-			identifier: notIdentical.alwaysFalse
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/privacy/class-social-privacy.php
-
-		-
 			message: '#^Match expression does not handle remaining value\: string$#'
 			identifier: match.unhandled
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/profiles/class-profile-cover-image.php
-
-		-
-			message: '#^Method IARF_Profile_Cover_Image\:\:build\(\) never returns array\<string, array\{path\: string, width\: int, height\: int, bytes\: int\}\> so it can be removed from the return type\.$#'
-			identifier: return.unusedType
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/profiles/class-profile-cover-image.php
-
-		-
-			message: '#^Method IARF_Profile_Cover_Image\:\:build\(\) should return array\<string, array\{path\: string, width\: int, height\: int, bytes\: int\}\>\|WP_Error but returns array\{2400\: array\{path\: non\-falsy\-string, width\: int\<1, 2400\>, height\: int\<1, max\>, bytes\: int\<1, max\>\}, 1200\: array\{path\: non\-falsy\-string, width\: int\<1, 1200\>, height\: int\<1, max\>, bytes\: int\<1, max\>\}, 640\: array\{path\: non\-falsy\-string, width\: int\<1, 640\>, height\: int\<1, max\>, bytes\: int\<1, max\>\}\}\.$#'
-			identifier: return.type
 			count: 1
 			path: ../../wp-content/plugins/iarf-network/inc/profiles/class-profile-cover-image.php
 
@@ -1498,12 +1252,6 @@ parameters:
 
 		-
 			message: '#^Parameter \#1 \$args of function get_posts expects array\{numberposts\?\: int, category\?\: int\|string, include\?\: array\<int\>, exclude\?\: array\<int\>, suppress_filters\?\: bool, attachment_id\?\: int, author\?\: int\|string, author_name\?\: string, \.\.\.\}\|null, array\{post_type\: ''bp_group_page'', post_status\: array\{''publish'', ''future'', ''draft'', ''pending'', ''private'', ''trash''\}, meta_key\: ''_bp_group_id'', meta_value\: int, posts_per_page\: \-1, suppress_filters\: true\} given\.$#'
-			identifier: argument.type
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/services/class-group-service.php
-
-		-
-			message: '#^Parameter \#2 \$user_id of function get_the_author_meta expects int\|false, ''''\|numeric\-string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: ../../wp-content/plugins/iarf-network/inc/services/class-group-service.php
@@ -1681,18 +1429,6 @@ parameters:
 			identifier: function.alreadyNarrowedType
 			count: 1
 			path: ../../wp-content/plugins/iarf-network/inc/services/class-polls-service.php
-
-		-
-			message: '#^Offset ''2400'' does not exist on array\<string, array\{path\: string, width\: int, height\: int, bytes\: int\}\>\.$#'
-			identifier: offsetAccess.notFound
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/services/class-profile-cover-picture-service.php
-
-		-
-			message: '#^Offset 640\|1200\|2400 does not exist on array\<string, array\{path\: string, width\: int, height\: int, bytes\: int\}\>\.$#'
-			identifier: offsetAccess.notFound
-			count: 1
-			path: ../../wp-content/plugins/iarf-network/inc/services/class-profile-cover-picture-service.php
 
 		-
 			message: '#^Call to function method_exists\(\) with ''IARF_Media_Registry'' and ''purge_object'' will always evaluate to true\.$#'

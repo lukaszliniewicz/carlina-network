@@ -594,7 +594,7 @@ final class IARF_Translation_Run_Service {
         $more = false;
         $after_id = is_int( $after ) ? $after : null;
         $within = isset( $selector['within'] );
-        while ( $examined < 1000 && $taken < $limit ) {
+        while ( $taken < $limit ) {
             if ( $within ) { $more = false; break; }
             $rows = IARF_Translation_Review_Provider::run_activity_page( $selector['language'], $states, $since, $after_id, 100 );
             if ( [] === $rows ) { $more = false; break; }

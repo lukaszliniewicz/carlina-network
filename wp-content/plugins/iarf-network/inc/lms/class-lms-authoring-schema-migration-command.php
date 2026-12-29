@@ -360,7 +360,7 @@ final class IARF_LMS_Authoring_Schema_Migration_Command {
         if ( '1' === (string) get_option( self::LEARNING_PENDING_OPTION, '1' ) ) {
             $blockers[] = 'learning migration still pending';
         }
-        return array_values( $blockers );
+        return $blockers;
     }
 
     private function unrelated_migrations_clear() {

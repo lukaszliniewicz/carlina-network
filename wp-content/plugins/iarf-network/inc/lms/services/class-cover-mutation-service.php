@@ -80,13 +80,14 @@ final class IARF_LMS_Cover_Mutation_Service {
         $revision = $params['expected_revision'] ?? null;
         $course = $this->preflight( $course_id, $target, $syllabus_id, $revision );
         if ( is_wp_error( $course ) ) return $course;
+        $is_session_cover = 'session_cover' === $target;
         if ( 'course_cover' !== $target && ( array_key_exists( 'cover_mode', $params ) || array_key_exists( 'header_image_fit', $params ) ) ) {
             return new WP_Error( 'invalid_cover_field', 'Mode and image fit are only valid for course_cover.', [ 'status' => 400 ] );
         }
         if ( 'catalogue_image' === $target && array_key_exists( 'header_layout', $params ) ) {
             return new WP_Error( 'invalid_cover_field', 'header_layout is only valid for course_cover or a parent session_cover.', [ 'status' => 400, 'path' => '/header_layout' ] );
         }
-        if ( 'session_cover' !== $target && array_key_exists( 'image_fit', $params ) ) {
+        if ( ! $is_session_cover && array_key_exists( 'image_fit', $params ) ) {
             return new WP_Error( 'image_fit_requires_session_cover', 'image_fit is only valid for a parent session cover.', [ 'status' => 400, 'path' => '/image_fit' ] );
         }
         if ( array_key_exists( 'image_fit', $params ) && null !== $params['image_fit']
@@ -108,7 +109,7 @@ final class IARF_LMS_Cover_Mutation_Service {
             // A course cover that changes is refused here, before any write. An image
             // already set is not checked again. A session cover is checked where it changes, in the plan save.
             $stored_attachment_id = (int) ( 'course_cover' === $target ? ( $course->image_attachment_id ?? 0 ) : ( $course->catalogue_image_attachment_id ?? 0 ) );
-            if ( 'session_cover' !== $target && $params['attachment_id'] > 0 && $params['attachment_id'] !== $stored_attachment_id ) {
+            if ( ! $is_session_cover && $params['attachment_id'] > 0 && $params['attachment_id'] !== $stored_attachment_id ) {
                 $validation = ( new IARF_LMS_Course_Image_Import_Service() )->validate_existing_attachment( $params['attachment_id'], (int) $actor_user_id );
                 if ( is_wp_error( $validation ) ) return $validation;
             }

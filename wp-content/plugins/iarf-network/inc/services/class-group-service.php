@@ -1747,7 +1747,7 @@ HTML;
                 return [
                     'id' => (int) $revision->ID,
                     'author_id' => (int) $revision->post_author,
-                    'author_name' => get_the_author_meta( 'display_name', $revision->post_author ),
+                    'author_name' => get_the_author_meta( 'display_name', (int) $revision->post_author ),
                     'created_at' => mysql2date( DATE_ATOM, $revision->post_date_gmt . ' GMT', false ),
                     'title' => (string) $revision->post_title,
                 ];

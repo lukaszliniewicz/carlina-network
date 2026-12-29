@@ -66,7 +66,7 @@ final class IARF_LMS_Course_Preview_Service {
         if ( $this->grants()->has_active_grant( (int) ( $course->id ?? 0 ), $user_id ) ) {
             return [ 'is_preview' => true, 'use_draft' => true, 'error' => null ];
         }
-        return [ 'is_preview' => true, 'use_draft' => false, 'error' => new WP_Error( 'preview_forbidden', 'This working draft preview is not available to your account.', [ 'status' => $user_id ? 403 : 401 ] ) ];
+        return [ 'is_preview' => true, 'use_draft' => false, 'error' => new WP_Error( 'preview_forbidden', 'This working draft preview is not available to your account.', [ 'status' => 403 ] ) ];
     }
 
     public function can_grant( $course, $actor_id ) {

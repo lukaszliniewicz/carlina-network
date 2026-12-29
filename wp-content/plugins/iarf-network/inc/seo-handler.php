@@ -1174,13 +1174,13 @@ if ( class_exists( 'WP_Sitemaps_Provider' ) ) {
 
 		public function get_object_subtypes() {
 			$subtypes = array(
-				'' => array( 'name' => $this->name ),
+				'' => (object) array( 'name' => $this->name ),
 			);
 			$languages = function_exists( 'iarf_network_public_content_languages' )
 				? iarf_network_public_content_languages()
 				: array();
 			if ( array() !== $languages ) {
-				$subtypes['course-translations'] = array( 'name' => 'course-translations' );
+				$subtypes['course-translations'] = (object) array( 'name' => 'course-translations' );
 			}
 			return $subtypes;
 		}
