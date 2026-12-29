@@ -1440,9 +1440,9 @@ for (const width of [1440, 390]) {
                 .click();
             if (width === 390)
                 await page.getByRole('button', { name: 'Show details panel', exact: true }).click();
-            await page
-                .getByLabel('Review notes', { exact: true })
-                .fill('Retained media intent note');
+            // The outline marks a saved note with an icon of the same name.
+            const notes = page.getByRole('textbox', { name: 'Review notes', exact: true });
+            await notes.fill('Retained media intent note');
             await page.route(`**/${file}`, async (route) => {
                 await held;
                 await route.continue();
@@ -1498,10 +1498,7 @@ for (const width of [1440, 390]) {
             await page.keyboard.press('Escape');
             await dialog.waitFor({ state: 'hidden' });
             assert.equal(await trigger.evaluate((node) => node === document.activeElement), true);
-            assert.equal(
-                await page.getByLabel('Review notes').inputValue(),
-                'Retained media intent note',
-            );
+            assert.equal(await notes.inputValue(), 'Retained media intent note');
             await page.getByRole('button', { name: 'Languages', exact: true }).click();
             assert.equal(
                 await card.getByRole('combobox', { name: 'Delivery', exact: true }).inputValue(),
