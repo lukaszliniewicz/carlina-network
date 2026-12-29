@@ -11,7 +11,7 @@
  */
 import { Node, mergeAttributes } from '@tiptap/core';
 import StarterKit, { type StarterKitOptions } from '@tiptap/starter-kit';
-import { TableKit } from '@tiptap/extension-table';
+import { TableCell, TableHeader, TableKit } from '@tiptap/extension-table';
 import Link from '@tiptap/extension-link';
 import Image from '@tiptap/extension-image';
 import Mention, { type MentionOptions } from '@tiptap/extension-mention';
@@ -118,8 +118,30 @@ export const richTextStarterKit = (overrides: Partial<StarterKitOptions> = {}) =
         ...overrides,
     });
 
+// Stored cells name their spans even when they are 1. Tiptap leaves those out since 3.31.4, so saving a text would
+// rewrite each of its tables. These cells keep writing what is stored.
+const StoredTableCell = TableCell.extend({
+    renderHTML({ HTMLAttributes }) {
+        return ['td', mergeAttributes(this.options.HTMLAttributes, HTMLAttributes), 0];
+    },
+});
+
+const StoredTableHeader = TableHeader.extend({
+    renderHTML({ HTMLAttributes }) {
+        return ['th', mergeAttributes(this.options.HTMLAttributes, HTMLAttributes), 0];
+    },
+});
+
 export const richTextTable = () =>
-    TableKit.configure({ table: { renderWrapper: true, cellMinWidth: 100 } });
+    TableKit.extend({
+        addExtensions() {
+            return [...(this.parent?.() ?? []), StoredTableCell, StoredTableHeader];
+        },
+    }).configure({
+        table: { renderWrapper: true, cellMinWidth: 100 },
+        tableCell: false,
+        tableHeader: false,
+    });
 
 export const richTextLink = () =>
     Link.configure({

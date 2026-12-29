@@ -325,7 +325,10 @@ test('two texts are Readings rows; the reading page renders every construct thro
         'h-cafe-conversations',
     );
     assert.equal(await copy.evaluate((element) => getComputedStyle(element).opacity), '0');
-    await copy.focus();
+    // By keyboard: after a mouse click, focus set by a script is not always shown.
+    await heading.focus();
+    await page.keyboard.press('Tab');
+    assert.ok(await copy.evaluate((element) => element === document.activeElement));
     assert.equal(await copy.evaluate((element) => getComputedStyle(element).opacity), '1');
     await copy.click();
     assert.equal(

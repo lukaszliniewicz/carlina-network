@@ -235,7 +235,8 @@ for (const theme of [false, true]) {
                 await page.keyboard.press('Tab');
                 await expect(sidebar).toHaveCSS('width', '260px');
                 await expect(link.locator('.sidebar-text')).toHaveCSS('opacity', '1');
-                await expect(link).toHaveCSS('justify-content', 'flex-start');
+                // Chromium 161 reports flex-start as flow-start.
+                await expect(link).toHaveCSS('justify-content', /^(flex|flow)-start$/);
                 await page.mouse.click(1200, 800);
                 await expect(sidebar).toHaveCSS('width', '84px');
             });

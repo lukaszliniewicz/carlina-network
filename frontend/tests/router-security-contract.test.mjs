@@ -14,15 +14,29 @@ function sourceFiles(directory) {
     });
 }
 
+/** Whether a caret range starts at this version or a later one of the same major version. */
+function startsAtOrAfter(range, floor) {
+    const [major, minor, patch] = range
+        .match(/^\^(\d+)\.(\d+)\.(\d+)$/)
+        .slice(1)
+        .map(Number);
+    return major === floor[0] && (minor > floor[1] || (minor === floor[1] && patch >= floor[2]));
+}
+
 test('frontend uses the patched React Router 8 package baseline', () => {
     const packageJson = JSON.parse(
         fs.readFileSync(path.join(frontendRoot, 'package.json'), 'utf8'),
     );
 
     assert.equal(packageJson.dependencies['react-router-dom'], undefined);
-    assert.equal(packageJson.dependencies['react-router'], '^8.5.3');
-    assert.equal(packageJson.dependencies.react, '^19.3.0');
-    assert.equal(packageJson.dependencies['react-dom'], '^19.3.0');
+    for (const [name, floor] of [
+        ['react-router', [8, 5, 3]],
+        ['react', [19, 3, 0]],
+        ['react-dom', [19, 3, 0]],
+    ]) {
+        const range = packageJson.dependencies[name];
+        assert.ok(startsAtOrAfter(range, floor), `${name} ${range} is below ${floor.join('.')}`);
+    }
 });
 
 test('source no longer imports the removed react-router-dom compatibility package', () => {
