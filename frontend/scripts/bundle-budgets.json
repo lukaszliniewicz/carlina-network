@@ -74,8 +74,8 @@
             "key": "src/features/groups/pages/GroupDiscussion.tsx",
             "alreadyLoaded": ["index.html"],
             "javascript": {
-                "rawBytes": 351232,
-                "gzipBytes": 113664
+                "rawBytes": 369664,
+                "gzipBytes": 118784
             },
             "css": {
                 "rawBytes": 4096,
@@ -122,7 +122,7 @@
             "key": "src/features/lms/pages/CourseManagementWorkspace/index.tsx",
             "alreadyLoaded": ["index.html"],
             "javascript": {
-                "rawBytes": 1161216,
+                "rawBytes": 1198080,
                 "gzipBytes": 355328
             },
             "css": {
@@ -231,7 +231,7 @@
             "alreadyLoaded": ["index.html"],
             "javascript": {
                 "rawBytes": 320512,
-                "gzipBytes": 98304
+                "gzipBytes": 104448
             },
             "css": {
                 "rawBytes": 4096,
