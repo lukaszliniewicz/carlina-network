@@ -122,7 +122,7 @@ final class IARF_Profile_Cover_Picture_Service {
 	}
 
 	/**
-	 * @param array<string, array{path:string, width:int, height:int, bytes:int}> $built
+	 * @param array<int, array{path:string, width:int, height:int, bytes:int}> $built
 	 * @param array{0:int|float, 1:int|float} $position
 	 * @return array{uuid:string, x:int|float, y:int|float}|WP_Error
 	 */
@@ -191,7 +191,7 @@ final class IARF_Profile_Cover_Picture_Service {
 	}
 
 	/**
-	 * @param array<string, array{path:string, width:int, height:int, bytes:int}> $profiles
+	 * @param array<int, array{path:string, width:int, height:int, bytes:int}> $profiles
 	 * @return array<string, mixed>|WP_Error
 	 */
 	private static function store_new_object( int $owner_id, array $profiles ): array|WP_Error {
@@ -199,7 +199,7 @@ final class IARF_Profile_Cover_Picture_Service {
 		if ( is_wp_error( $driver ) ) {
 			return new WP_Error( 'profile_cover_storage_unavailable', __( 'Your cover picture could not be stored. Please try again.', 'iarf-network' ), [ 'status' => 503 ] );
 		}
-		$largest = $profiles['2400'];
+		$largest = $profiles[2400];
 		$checksum = hash_file( 'sha256', $largest['path'] );
 		$object = IARF_Media_Registry::create_object( [
 			'owner_user_id'   => $owner_id,

@@ -411,7 +411,7 @@ class IARF_LMS_Migration_Command {
         if ( ! $references ) return [];
 
         $version_ids = array_values( array_unique( array_filter( array_map( static function ( $reference ) {
-            return (int) ( $reference['version_id'] ?? 0 );
+            return $reference['version_id'];
         }, $references ) ) ) );
         $version_map = [];
         if ( $version_ids ) {
@@ -434,17 +434,17 @@ class IARF_LMS_Migration_Command {
 
         $issues = [];
         foreach ( $references as $reference ) {
-            $reason = (string) ( $reference['reason'] ?? '' );
-            $version_id = (int) ( $reference['version_id'] ?? 0 );
+            $reason = $reference['reason'];
+            $version_id = $reference['version_id'];
             $version = $version_id > 0 ? ( $version_map[$version_id] ?? null ) : null;
             if ( ! $reason && ! $version ) $reason = 'missing_library_version';
             elseif ( ! $reason && 'ready' !== (string) ( $version['readiness_status'] ?? '' ) ) $reason = 'library_version_not_ready';
             elseif ( ! $reason && (int) ( $version['owner_id'] ?? 0 ) < 1 ) $reason = 'missing_library_owner';
-            elseif ( ! $reason ) $reason = $this->published_source_issue_reason( (array) ( $reference['source'] ?? [] ), (array) $version );
+            elseif ( ! $reason ) $reason = $this->published_source_issue_reason( $reference['source'], (array) $version );
             if ( ! $reason ) continue;
             $issues[] = [
-                'course_id' => (int) ( $reference['course_id'] ?? 0 ),
-                'revision_id' => (int) ( $reference['revision_id'] ?? 0 ),
+                'course_id' => $reference['course_id'],
+                'revision_id' => $reference['revision_id'],
                 'version_id' => $version_id,
                 'reason' => $reason,
             ];

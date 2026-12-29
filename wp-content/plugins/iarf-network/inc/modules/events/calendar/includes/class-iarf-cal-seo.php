@@ -721,10 +721,10 @@ if ( class_exists( 'WP_Sitemaps_Provider' ) ) {
 
 		public function get_object_subtypes() {
 			$subtypes = array(
-				'' => array( 'name' => $this->name ),
+				'' => (object) array( 'name' => $this->name ),
 			);
 			if ( iarf_cal_event_translation_sitemap_enabled() ) {
-				$subtypes['event-translations'] = array( 'name' => 'event-translations' );
+				$subtypes['event-translations'] = (object) array( 'name' => 'event-translations' );
 			}
 			return $subtypes;
 		}

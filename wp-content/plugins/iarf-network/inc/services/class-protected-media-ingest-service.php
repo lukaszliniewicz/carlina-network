@@ -153,7 +153,7 @@ final class IARF_Protected_Media_Ingest_Service {
                 'usage'             => sanitize_key( (string) $args['usage'] ),
                 'visibility'        => sanitize_key( (string) $args['visibility'] ),
                 'source_quarantined'=> true,
-            ], is_array( $args['metadata'] ) ? $args['metadata'] : [] );
+            ], $args['metadata'] );
             $updated = IARF_Media_Registry::update_object( (int) $object['id'], [
                 'kind'             => sanitize_key( (string) $args['kind'] ),
                 'owner_user_id'    => max( 0, (int) $args['owner_user_id'] ),

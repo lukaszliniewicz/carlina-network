@@ -118,7 +118,6 @@ final class IARF_Email_Schema {
         // `schema_ready` flag remains the diagnostic/application readiness
         // result exposed by this deep inspection path.
         $report['structural_ready'] = ! $report['query_error']
-            && ! empty( $report['database_available'] )
             && count( $report['tables'] ) === count( $contract )
             && ! in_array( false, array_column( $report['tables'], 'ready' ), true );
         $report['schema_ready'] = ! empty( $report['structural_ready'] )

@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return string
  */
 function iarf_network_site_link( string $filter, string $default = '', mixed ...$args ): string {
-	$url = apply_filters( $filter, $default, ...$args );
+	$url = apply_filters( $filter, $default, ...array_values( $args ) );
 	$url = is_string( $url ) ? trim( $url ) : '';
 	return 1 === preg_match( '#^(https://\S+|/(?!/)\S*)$#', $url ) ? $url : '';
 }

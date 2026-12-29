@@ -184,7 +184,7 @@ class IARF_Outbound_Email {
         $label = trim( strip_tags( $link[2] ) );
         $href = '';
         if ( preg_match( '/\shref\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s"\'>]+))/i', ' ' . $link[1], $found ) ) {
-            $href = trim( ( $found[1] ?? '' ) . ( $found[2] ?? '' ) . ( $found[3] ?? '' ) );
+            $href = trim( $found[1] . ( $found[2] ?? '' ) . ( $found[3] ?? '' ) );
         }
         if ( '' === $href || '#' === $href[0] || 1 === preg_match( '/\A(?:javascript|data|vbscript):/i', $href ) ) {
             return $label;
