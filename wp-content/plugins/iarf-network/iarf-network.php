@@ -3,7 +3,7 @@
  * Plugin Name: Carlina Network
  * Plugin URI: https://github.com/lukaszliniewicz/carlina-network
  * Description: A members' network for BuddyPress sites: feed, groups, messages, calendar, meetings, courses and a member directory in one app.
- * Version: 1.1.897
+ * Version: 1.1.898
  * Requires at least: 6.9
  * Requires PHP: 8.3
  * Requires Plugins: buddypress
@@ -18,7 +18,7 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 // The Network's version, and the number of its extension API: docs/EXTENDING.md lists the names that API stands for.
-define( 'IARF_NETWORK_VERSION', '1.1.897' );
+define( 'IARF_NETWORK_VERSION', '1.1.898' );
 define( 'IARF_NETWORK_API', 1 );
 
 require_once plugin_dir_path( __FILE__ ) . 'inc/rewrites.php';

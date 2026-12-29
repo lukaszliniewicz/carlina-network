@@ -1,6 +1,6 @@
 # Extending Carlina Network
 
-This page lists what other plugins and themes may call: the filters and actions whose names start with `iarf_`, and the classes and functions that the Network offers to other code. The Network's version is 1.1.897 and its extension API is 1 (`IARF_NETWORK_VERSION` and `IARF_NETWORK_API`).
+This page lists what other plugins and themes may call: the filters and actions whose names start with `iarf_`, and the classes and functions that the Network offers to other code. The Network's version is 1.1.898 and its extension API is 1 (`IARF_NETWORK_VERSION` and `IARF_NETWORK_API`).
 
 A name listed here keeps its meaning under the same API number. The API number changes only when a listed name is removed or changes its meaning. Any other class or function may change in any release. Check `IARF_NETWORK_API` before you depend on a name.
 
