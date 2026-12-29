@@ -31,6 +31,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     }
     componentDidUpdate(previousProps: ErrorBoundaryProps) {
         if (this.state.hasError && previousProps.resetKey !== this.props.resetKey) {
+            // eslint-disable-next-line @eslint-react/no-set-state-in-component-did-update -- runs once per new page: clearing the error ends the condition.
             this.setState({ hasError: false, chunkError: false });
         }
     }
