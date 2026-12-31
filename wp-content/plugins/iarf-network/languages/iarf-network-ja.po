@@ -3958,7 +3958,6 @@ msgstr "詳しく見る"
 msgid "Collapse"
 msgstr "折りたたむ"
 
-#: wp-content/plugins/iarf-network/inc/theme-member-navigation.php
 #: frontend/src/features/activity/components/ForumBreadcrumbs.tsx
 #: frontend/src/features/activity/pages/ActivityFeed.tsx
 #: frontend/src/features/activity/pages/FeedView.tsx
@@ -4211,7 +4210,6 @@ msgstr "共有先"
 msgid "My Profile"
 msgstr "マイプロフィール"
 
-#: wp-content/plugins/iarf-network/inc/theme-member-navigation.php
 #: frontend/src/features/activity/components/ShareModal.tsx
 #: frontend/src/features/directory/management/builder/ChoicePresentationEditor.tsx
 #: frontend/src/features/directory/profile/memberTabs.ts
@@ -6113,7 +6111,6 @@ msgid "Loading notifications..."
 msgstr "通知を読み込んでいます…"
 
 #: wp-content/plugins/iarf-network/inc/services/class-group-service.php
-#: wp-content/plugins/iarf-network/inc/theme-member-navigation.php
 #: frontend/src/features/directory/components/member-tabs/MemberNotifications.tsx
 #: frontend/src/features/directory/components/member-tabs/MemberPrivacySettings.tsx
 #: frontend/src/features/directory/pages/AdminEmail.tsx
@@ -14999,7 +14996,6 @@ msgstr "最大化"
 msgid "Back to conversations"
 msgstr "会話一覧に戻る"
 
-#: wp-content/plugins/iarf-network/inc/theme-member-navigation.php
 #: frontend/src/features/messaging/components/QuickMessagesWidget.tsx
 #: frontend/src/features/messaging/components/UniversalFloatingActionLauncher.tsx
 #: frontend/src/shared/components/sidebar/menu.ts
