@@ -13123,7 +13123,6 @@ msgid "Work logs"
 msgstr ""
 
 #: wp-content/plugins/iarf-network/inc/services/class-group-service.php
-#: wp-content/plugins/iarf-network/inc/theme-member-navigation.php
 #: frontend/src/features/directory/components/member-tabs/MemberNotifications.tsx
 #: frontend/src/features/directory/components/member-tabs/MemberPrivacySettings.tsx
 #: frontend/src/features/directory/pages/AdminEmail.tsx
@@ -15909,33 +15908,6 @@ msgstr ""
 msgid "%s Learning Certificate"
 msgstr ""
 
-#: wp-content/plugins/iarf-network/inc/theme-member-navigation.php
-#: frontend/src/features/activity/components/ForumBreadcrumbs.tsx
-#: frontend/src/features/activity/pages/ActivityFeed.tsx
-#: frontend/src/features/activity/pages/FeedView.tsx
-#: frontend/src/features/groups/pages/GroupDiscussion.tsx
-#: frontend/src/shared/components/sidebar/menu.ts
-msgid "All Activity"
-msgstr ""
-
-#: wp-content/plugins/iarf-network/inc/theme-member-navigation.php
-#: frontend/src/features/activity/components/ShareModal.tsx
-#: frontend/src/features/directory/management/builder/ChoicePresentationEditor.tsx
-#: frontend/src/features/directory/profile/memberTabs.ts
-#: frontend/src/features/groups/pages/GroupsList.tsx
-#: frontend/src/shared/components/sidebar/menu.ts
-#: frontend/src/shared/navigation/usePageTitle.ts
-msgid "Groups"
-msgstr ""
-
-#: wp-content/plugins/iarf-network/inc/theme-member-navigation.php
-#: frontend/src/features/messaging/components/QuickMessagesWidget.tsx
-#: frontend/src/features/messaging/components/UniversalFloatingActionLauncher.tsx
-#: frontend/src/shared/components/sidebar/menu.ts
-#: frontend/src/shared/navigation/usePageTitle.ts
-msgid "Messages"
-msgstr ""
-
 #: frontend/src/api/identity.ts
 msgid "The sign-in destination is unavailable."
 msgstr ""
@@ -16861,6 +16833,14 @@ msgid "See what reaches you by e-mail, and when."
 msgstr ""
 
 #: frontend/src/features/activity/components/ForumBreadcrumbs.tsx
+#: frontend/src/features/activity/pages/ActivityFeed.tsx
+#: frontend/src/features/activity/pages/FeedView.tsx
+#: frontend/src/features/groups/pages/GroupDiscussion.tsx
+#: frontend/src/shared/components/sidebar/menu.ts
+msgid "All Activity"
+msgstr ""
+
+#: frontend/src/features/activity/components/ForumBreadcrumbs.tsx
 msgid "Breadcrumb"
 msgstr ""
 
@@ -17109,6 +17089,15 @@ msgstr ""
 
 #: frontend/src/features/activity/components/ShareModal.tsx
 msgid "My Profile"
+msgstr ""
+
+#: frontend/src/features/activity/components/ShareModal.tsx
+#: frontend/src/features/directory/management/builder/ChoicePresentationEditor.tsx
+#: frontend/src/features/directory/profile/memberTabs.ts
+#: frontend/src/features/groups/pages/GroupsList.tsx
+#: frontend/src/shared/components/sidebar/menu.ts
+#: frontend/src/shared/navigation/usePageTitle.ts
+msgid "Groups"
 msgstr ""
 
 #: frontend/src/features/activity/components/ShareModal.tsx
@@ -46488,6 +46477,13 @@ msgstr ""
 
 #: frontend/src/features/messaging/components/QuickMessagesWidget.tsx
 msgid "Back to conversations"
+msgstr ""
+
+#: frontend/src/features/messaging/components/QuickMessagesWidget.tsx
+#: frontend/src/features/messaging/components/UniversalFloatingActionLauncher.tsx
+#: frontend/src/shared/components/sidebar/menu.ts
+#: frontend/src/shared/navigation/usePageTitle.ts
+msgid "Messages"
 msgstr ""
 
 #: frontend/src/features/messaging/components/QuickMessagesWidget.tsx

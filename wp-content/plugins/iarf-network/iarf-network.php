@@ -25,7 +25,6 @@ require_once plugin_dir_path( __FILE__ ) . 'inc/rewrites.php';
 require_once plugin_dir_path( __FILE__ ) . 'inc/buddypress-components.php';
 require_once plugin_dir_path( __FILE__ ) . 'inc/lifecycle.php';
 require_once plugin_dir_path( __FILE__ ) . 'inc/app-chrome.php';
-require_once plugin_dir_path( __FILE__ ) . 'inc/theme-member-navigation.php';
 require_once plugin_dir_path( __FILE__ ) . 'inc/appearance.php';
 require_once plugin_dir_path( __FILE__ ) . 'inc/localisation.php';
 

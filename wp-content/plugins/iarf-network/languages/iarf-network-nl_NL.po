@@ -3974,7 +3974,6 @@ msgstr "Verkennen"
 msgid "Collapse"
 msgstr "Inklappen"
 
-#: wp-content/plugins/iarf-network/inc/theme-member-navigation.php
 #: frontend/src/features/activity/components/ForumBreadcrumbs.tsx
 #: frontend/src/features/activity/pages/ActivityFeed.tsx
 #: frontend/src/features/activity/pages/FeedView.tsx
@@ -4228,7 +4227,6 @@ msgstr "Delen met"
 msgid "My Profile"
 msgstr "Mijn profiel"
 
-#: wp-content/plugins/iarf-network/inc/theme-member-navigation.php
 #: frontend/src/features/activity/components/ShareModal.tsx
 #: frontend/src/features/directory/management/builder/ChoicePresentationEditor.tsx
 #: frontend/src/features/directory/profile/memberTabs.ts
@@ -6140,7 +6138,6 @@ msgid "Loading notifications..."
 msgstr "Meldingen laden…"
 
 #: wp-content/plugins/iarf-network/inc/services/class-group-service.php
-#: wp-content/plugins/iarf-network/inc/theme-member-navigation.php
 #: frontend/src/features/directory/components/member-tabs/MemberNotifications.tsx
 #: frontend/src/features/directory/components/member-tabs/MemberPrivacySettings.tsx
 #: frontend/src/features/directory/pages/AdminEmail.tsx
@@ -15063,7 +15060,6 @@ msgstr "Vergroten"
 msgid "Back to conversations"
 msgstr "Terug naar gesprekken"
 
-#: wp-content/plugins/iarf-network/inc/theme-member-navigation.php
 #: frontend/src/features/messaging/components/QuickMessagesWidget.tsx
 #: frontend/src/features/messaging/components/UniversalFloatingActionLauncher.tsx
 #: frontend/src/shared/components/sidebar/menu.ts
